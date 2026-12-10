@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Private source sheet (contains trash talk) and cached API/LLM responses
+data/raw/
+cache/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor
+.idea/

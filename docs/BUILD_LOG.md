@@ -407,3 +407,15 @@ by the tests written alongside the code.
   deploy step was racing the upload inside one job. Split into a `build` job
   and a `deploy` job that waits for it. (Entry 1 in the list above was half
   right after all: it was never the action versions, but it was our workflow.)
+
+## 2026-12-10: Week 13 graded by the agent
+
+- `grade --week 13 --download`: 7 ungraded legs, 7 verdicts (4 HIT, 3 MISS),
+  none sent to review. Lowest scorer: Nico (69.76), who buys week 14.
+- Checked against the settled week 13 slip: 6 of the 7 match the sportsbook's
+  marks exactly.
+- The 7th is a wrong pick in the sheet, not a wrong grade. The sheet has Nico on
+  "Bears ML" and the agent correctly says the Bears won. But the slip has no
+  Bears moneyline: its tenth leg is "Jaxon Smith-Njigba to score 1+ TDs", which
+  lost. `read-slips` had flagged this earlier ("No Bears ML on slip") and left
+  it alone. The agent can only grade the text it is given.

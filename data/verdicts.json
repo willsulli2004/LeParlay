@@ -5725,6 +5725,227 @@
     ],
     "model": "claude-sonnet-5-5"
   },
+  "2026-w13-r1-avery": {
+    "leg_id": "2026-w13-r1-avery",
+    "week": 13,
+    "raw_text": "Bears -3",
+    "parsed": {
+      "type": "spread",
+      "subject": "Chicago Bears",
+      "stat": "margin",
+      "line": -3,
+      "direction": "cover"
+    },
+    "verdict": "HIT",
+    "confidence": 0.96,
+    "evidence": {
+      "value": 18,
+      "source": "ESPN scoreboard",
+      "game": "JAX @ CHI week 13, final 27-9"
+    },
+    "reasoning": "Bears won 27-9, a margin of 18, so they cover -3 (18 - 3 > 0).",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Bears"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "CHI",
+          "week": 13
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w13-r1-billy": {
+    "leg_id": "2026-w13-r1-billy",
+    "week": 13,
+    "raw_text": "Chris Rodriguez Jr. anytime TD",
+    "parsed": {
+      "type": "player_td",
+      "subject": "Chris Rodriguez Jr.",
+      "stat": "anytime_td",
+      "line": 0.5,
+      "direction": "over"
+    },
+    "verdict": "MISS",
+    "confidence": 0.96,
+    "evidence": {
+      "value": 0,
+      "source": "Sleeper weekly stats (anytime_tds)",
+      "game": "JAX @ CHI week 13"
+    },
+    "reasoning": "Rodriguez played in week 13 (JAX @ CHI, final 9-27) and scored 0 touchdowns (7 carries for 17 yards, 1 catch for 5 yards).",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Chris Rodriguez Jr."
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "10219",
+          "week": 13
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "JAX",
+          "week": 13
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w13-r1-brando": {
+    "leg_id": "2026-w13-r1-brando",
+    "week": 13,
+    "raw_text": "Malik Nabers o57.5 rec yds",
+    "parsed": {
+      "type": "player_over_under",
+      "subject": "Malik Nabers",
+      "stat": "rec_yd",
+      "line": 57.5,
+      "direction": "over"
+    },
+    "verdict": "MISS",
+    "confidence": 0.97,
+    "evidence": {
+      "value": 27,
+      "source": "Sleeper weekly stats",
+      "game": "SF @ NYG week 13"
+    },
+    "reasoning": "Nabers had 27 receiving yards in week 13 (2 catches), well under the 57.5 line.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Malik Nabers"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "11632",
+          "week": 13
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "NYG",
+          "week": 13
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w13-r1-devon": {
+    "leg_id": "2026-w13-r1-devon",
+    "week": 13,
+    "raw_text": "Joe Milton III o1.5 pass TDs",
+    "parsed": {
+      "type": "player_over_under",
+      "subject": "Joe Milton",
+      "stat": "pass_td",
+      "line": 1.5,
+      "direction": "over"
+    },
+    "verdict": "HIT",
+    "confidence": 0.9,
+    "evidence": {
+      "value": 2,
+      "source": "Sleeper weekly stats via get_player_stats",
+      "game": "PHI @ ARI week 13"
+    },
+    "reasoning": "Joe Milton threw 2 passing TDs in week 13 (final), which is over the 1.5 line.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Joe Milton III"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "11557",
+          "week": 13
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w13-r1-ethan": {
+    "leg_id": "2026-w13-r1-ethan",
+    "week": 13,
+    "raw_text": "Matthew Golden o71.5 rec yds",
+    "parsed": {
+      "type": "player_over_under",
+      "subject": "Matthew Golden",
+      "stat": "rec_yd",
+      "line": 71.5,
+      "direction": "over"
+    },
+    "verdict": "HIT",
+    "confidence": 0.97,
+    "evidence": {
+      "value": 136,
+      "source": "Sleeper weekly stats",
+      "game": "GB @ NO week 13"
+    },
+    "reasoning": "Golden had 136 receiving yards in week 13 (GB @ NO, final), well over 71.5.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Matthew Golden"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "12501",
+          "week": 13
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "GB",
+          "week": 13
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
   "2026-w13-r1-neil": {
     "leg_id": "2026-w13-r1-neil",
     "week": 13,
@@ -5772,6 +5993,46 @@
     ],
     "model": "claude-sonnet-5-5"
   },
+  "2026-w13-r1-nico": {
+    "leg_id": "2026-w13-r1-nico",
+    "week": 13,
+    "raw_text": "Bears ML",
+    "parsed": {
+      "type": "moneyline",
+      "subject": "Chicago Bears",
+      "stat": "margin",
+      "line": 0,
+      "direction": "win"
+    },
+    "verdict": "HIT",
+    "confidence": 0.97,
+    "evidence": {
+      "value": 18,
+      "source": "ESPN scoreboard via get_game_result",
+      "game": "JAX @ CHI week 13"
+    },
+    "reasoning": "Bears beat the Jaguars 27-9 in week 13, a margin of +18, so the moneyline hits.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Bears"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "CHI",
+          "week": 13
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
   "2026-w13-r1-quilan": {
     "leg_id": "2026-w13-r1-quilan",
     "week": 13,
@@ -5813,6 +6074,53 @@
         "tool": "get_game_result",
         "input": {
           "team": "NE",
+          "week": 13
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w13-r1-will": {
+    "leg_id": "2026-w13-r1-will",
+    "week": 13,
+    "raw_text": "Bijan Robinson anytime TD",
+    "parsed": {
+      "type": "player_td",
+      "subject": "Bijan Robinson",
+      "stat": "anytime_td",
+      "line": 0.5,
+      "direction": "over"
+    },
+    "verdict": "MISS",
+    "confidence": 0.97,
+    "evidence": {
+      "value": 0,
+      "source": "Sleeper weekly stats",
+      "game": "DET @ ATL week 13"
+    },
+    "reasoning": "Bijan Robinson played in week 13 (DET @ ATL, final) and scored 0 touchdowns. He had 18 rush yards and 74 receiving yards, so the anytime TD pick missed.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Bijan Robinson"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "9509",
+          "week": 13
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "ATL",
           "week": 13
         }
       }

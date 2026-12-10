@@ -121,6 +121,7 @@ function noteCard(row) {
     el("p", "", "Sheet: " + row.sheet + " · Agent: " + row.agent.replace("_", " ")),
     el("p", "muted", row.reasoning)
   );
+  if (row.human_check) card.append(el("p", "human-check", row.human_check));
   return card;
 }
 

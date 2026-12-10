@@ -83,6 +83,7 @@ def run_backtest(weeks, fresh=False):
         results = list(pool.map(lambda job: agent.grade_leg(job[2], job[0]["week"], fresh=fresh), jobs))
 
     verdicts = grading.load_json(config.VERDICTS)
+    notes = grading.load_json(config.BACKTEST_NOTES)  # leg id -> what a human found on checking
     rows = []
     for (rnd, leg, text), verdict in zip(jobs, results):
         grading.record_aliases(verdict.pop("new_aliases", []))
@@ -101,6 +102,7 @@ def run_backtest(weeks, fresh=False):
             "member": leg["member"], "text": text, "sheet": "W" if sheet_win else "L",
             "agent": verdict["verdict"], "bucket": bucket, "confidence": verdict["confidence"],
             "reasoning": verdict["reasoning"], "evidence": verdict["evidence"],
+            "human_check": notes.get(leg["leg_id"]),
         })
     grading.save_json(config.VERDICTS, dict(sorted(verdicts.items())))
 
@@ -147,6 +149,8 @@ def print_report(report):
     for row in report["disagreements"]:
         print(f"  {row['leg_id']}: {row['text']!r} sheet={row['sheet']} agent={row['agent']}")
         print(f"      {row['reasoning']}")
+        if row["human_check"]:
+            print(f"      CHECK: {row['human_check']}")
     print("\nAbstained:")
     for row in report["abstained"]:
         print(f"  {row['leg_id']}: {row['text']!r} sheet={row['sheet']} agent={row['agent']}")

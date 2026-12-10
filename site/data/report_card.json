@@ -4,238 +4,196 @@
   "prompt_version": "v1",
   "confidence_threshold": 0.75,
   "summary": {
-    "human_graded_legs": 128,
-    "no_line": 29,
-    "sent_to_agent": 99,
-    "agent_decided": 86,
-    "agent_abstained": 13,
-    "agree": 83,
-    "disagree": 3,
-    "accuracy": 0.9651162790697675,
-    "auto_graded_correctly": 0.6484375,
+    "human_graded_legs": 129,
+    "no_line": 3,
+    "sent_to_agent": 126,
+    "agent_decided": 124,
+    "agent_abstained": 2,
+    "agree": 116,
+    "disagree": 8,
+    "accuracy": 0.9354838709677419,
+    "auto_graded_correctly": 0.8992248062015504,
     "confusion": {
       "W": {
-        "HIT": 51,
-        "MISS": 1,
+        "HIT": 68,
+        "MISS": 4,
         "PUSH": 1,
         "VOID": 0,
-        "NEEDS_REVIEW": 4
+        "NEEDS_REVIEW": 0
       },
       "L": {
-        "HIT": 1,
-        "MISS": 31,
+        "HIT": 3,
+        "MISS": 47,
         "PUSH": 0,
         "VOID": 1,
-        "NEEDS_REVIEW": 9
+        "NEEDS_REVIEW": 2
       }
     }
   },
   "disagreements": [
     {
+      "leg_id": "2026-w01-r1-brando",
+      "week": 1,
+      "round_label": "Week 1",
+      "member": "Brando",
+      "text": "George Pickens o67.5 rec yds",
+      "sheet": "W",
+      "agent": "MISS",
+      "bucket": "disagree",
+      "confidence": 0.97,
+      "reasoning": "Pickens had 28 receiving yards in Week 1, well under the 67.5 line.",
+      "evidence": {
+        "value": 28,
+        "source": "Sleeper weekly stats",
+        "game": "DAL @ NYG week 1"
+      },
+      "human_check": "Checked against the sportsbook slip: it marks this leg lost. The agent is right; the sheet's W was entered for a different pick."
+    },
+    {
+      "leg_id": "2026-w05-r1-devon",
+      "week": 5,
+      "round_label": "Week 5",
+      "member": "Devon",
+      "text": "Kyren TD",
+      "sheet": "L",
+      "agent": "HIT",
+      "bucket": "disagree",
+      "confidence": 0.95,
+      "reasoning": "Kyren Williams scored 1 rushing TD in week 5 (anytime_tds = 1), so the anytime TD pick hit.",
+      "evidence": {
+        "value": 1,
+        "source": "Sleeper weekly stats",
+        "game": "BUF @ LAR week 5"
+      },
+      "human_check": "Checked against the sportsbook slip: it marks this leg won. The agent is right."
+    },
+    {
       "leg_id": "2026-w05-r1-brando",
       "week": 5,
       "round_label": "Week 5",
       "member": "Brando",
-      "text": "Nabers 70+ receiving yards",
+      "text": "Malik Nabers 75+ rec yds",
       "sheet": "L",
       "agent": "HIT",
       "bucket": "disagree",
-      "confidence": 0.96,
-      "reasoning": "Malik Nabers had 121 receiving yards in week 5, which is over the 70+ line (69.5).",
+      "confidence": 0.97,
+      "reasoning": "Nabers had 121 receiving yards in week 5, over the 74.5 line (75+).",
       "evidence": {
-        "value": 121,
+        "game": "NYG @ WSH week 5",
         "source": "Sleeper weekly stats",
-        "game": "NYG @ WSH week 5"
-      }
+        "value": 121
+      },
+      "human_check": "Checked against the sportsbook slip: it marks this leg won. The agent is right."
     },
     {
       "leg_id": "2026-w05-r1-neil",
       "week": 5,
       "round_label": "Week 5",
       "member": "Neil",
-      "text": "Marvin Harrison Jr. o 30.5 receiving",
+      "text": "Marvin Harrison Jr. o34.5 rec yds",
       "sheet": "L",
       "agent": "VOID",
       "bucket": "disagree",
       "confidence": 0.9,
-      "reasoning": "Marvin Harrison Jr. has no game recorded in week 5 (played: false), so the leg is void. I read \"receiving\" as receiving yards, over 30.5.",
+      "reasoning": "Marvin Harrison Jr. has no game recorded in week 5 (HOU @ TEN, final), so the leg is void.",
       "evidence": {
         "value": null,
-        "source": "Sleeper weekly stats via get_player_stats",
+        "source": "Sleeper weekly stats",
         "game": "HOU @ TEN week 5"
-      }
+      },
+      "human_check": "Checked against the sportsbook slip: the book cancelled this leg (he did not play). The agent's VOID is right, and a void counts as a win."
     },
     {
-      "leg_id": "2026-w10-r1-aiden",
-      "week": 10,
-      "round_label": "Week 10",
-      "member": "Aiden",
-      "text": "Maye 1.5 passing td over",
+      "leg_id": "2026-w05-r1-will",
+      "week": 5,
+      "round_label": "Week 5",
+      "member": "Will",
+      "text": "Bijan Robinson 125+ rush+rec yds",
       "sheet": "W",
       "agent": "MISS",
       "bucket": "disagree",
-      "confidence": 0.93,
-      "reasoning": "Drake Maye played in Week 10 (NE lost 35-10 to DET) and threw 0 passing TDs, so he did not go over 1.5. He had only 4 attempts, which suggests he left the game early, but he did play.",
+      "confidence": 0.96,
+      "reasoning": "Used rush + rec yards: 86 rushing + 32 receiving = 118, short of 125.",
       "evidence": {
-        "value": 0,
+        "value": 118,
         "source": "Sleeper weekly stats",
-        "game": "NE VS DET week 10"
-      }
-    }
-  ],
-  "abstained": [
-    {
-      "leg_id": "2026-w03-r1-ethan",
-      "week": 3,
-      "round_label": "Week 3",
-      "member": "Ethan",
-      "text": "Herbert over 2 tds",
-      "sheet": "L",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.5,
-      "reasoning": "\"Herbert\" matches three players: Justin (LAC QB), Patrick (LAC TE) and Khalil (ATL RB). If it's Justin, he had 1 pass TD and 0 other TDs in week 3, so it would be a miss. I'm not sure which Herbert was meant, so the human commissioner should confirm.",
-      "evidence": {
-        "value": 1,
-        "source": "Sleeper weekly stats, Justin Herbert week 3",
-        "game": "LAC @ BUF"
-      }
-    },
-    {
-      "leg_id": "2026-w04-r1-devon",
-      "week": 4,
-      "round_label": "Week 4",
-      "member": "Devon",
-      "text": "Michael Penix over pass TD",
-      "sheet": "L",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.5,
-      "reasoning": "The pick is on passing TDs, not an anytime TD, and it gives no number. Penix threw 1 pass TD in Week 4. That would hit at 0.5 but miss at 1.5, so the line needs the commissioner.",
-      "evidence": {
-        "value": 1,
-        "source": "Sleeper weekly stats",
-        "game": "ATL @ NO, Week 4"
-      }
-    },
-    {
-      "leg_id": "2026-w04-r1-ethan",
-      "week": 4,
-      "round_label": "Week 4",
-      "member": "Ethan",
-      "text": "Montgomery Td",
-      "sheet": "L",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.9,
-      "reasoning": "\"Montgomery\" matches four players (David, Myles, D.J. and Tyren Montgomery) and the text gives no first name or team. I can't tell which one was meant, so a human needs to decide.",
-      "evidence": {
-        "value": null,
-        "source": "resolve_player",
-        "game": "week 4"
-      }
-    },
-    {
-      "leg_id": "2026-w05-r1-aiden",
-      "week": 5,
-      "round_label": "Week 5",
-      "member": "Aiden",
-      "text": "Please God let JAKE FERGESON go for 20+",
-      "sheet": "L",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.5,
-      "reasoning": "The pick says \"20+\" but doesn't name a stat. It could mean receiving yards (he had 19, which would miss) or fantasy points, so I can't grade it with confidence.",
-      "evidence": {
-        "value": 19,
-        "source": "Sleeper weekly stats, week 5",
-        "game": "TB @ DAL"
-      }
-    },
-    {
-      "leg_id": "2026-w06-r1-will",
-      "week": 6,
-      "round_label": "Week 6",
-      "member": "Will",
-      "text": "Bijan 125+",
-      "sheet": "L",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.9,
-      "reasoning": "The pick \"Bijan 125+\" doesn't say which stat it covers. It could be rush yards, rush+rec yards or receiving yards, so I can't grade it without guessing. The commissioner needs to confirm the stat.",
-      "evidence": {
-        "value": null,
-        "source": "none",
-        "game": "Week 6"
-      }
-    },
-    {
-      "leg_id": "2026-w07-r1-billy",
-      "week": 7,
-      "round_label": "Week 7",
-      "member": "Billy",
-      "text": "McCaffery TD",
-      "sheet": "W",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.3,
-      "reasoning": "\"McCaffery\" matches both Christian McCaffrey (SF) and Luke McCaffrey (WAS) at equal confidence, so I can't tell which player was meant. Sending to the commissioner.",
-      "evidence": {
-        "value": null,
-        "source": "resolve_player",
-        "game": "Week 7"
-      }
+        "game": "BAL @ ATL week 5"
+      },
+      "human_check": "Checked against the sportsbook slip: it marks this leg lost. The agent is right; the sheet remembered the line as 117+, the bet was 125+."
     },
     {
       "leg_id": "2026-w07-r1-ethan",
       "week": 7,
       "round_label": "Week 7",
       "member": "Ethan",
-      "text": "K9 20+ receiving yards",
+      "text": "Kenneth Walker o21.5 rec yds",
       "sheet": "W",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.3,
-      "reasoning": "The lookup found no player for \"K9\". It might mean Kenneth Walker III, but I can't confirm that, so I didn't grade it. The pick is 20+ receiving yards (line 19.5).",
+      "agent": "MISS",
+      "bucket": "disagree",
+      "confidence": 0.9,
+      "reasoning": "Kenneth Walker III had 21 receiving yards in week 7, which is under the 21.5 line.",
       "evidence": {
-        "value": null,
-        "source": "resolve_player returned no match for 'K9'",
-        "game": "week 7"
-      }
+        "value": 21,
+        "source": "Sleeper weekly stats via get_player_stats",
+        "game": "KC @ SEA, week 7"
+      },
+      "human_check": "Checked against the sportsbook slip: it marks this leg lost (21 yards against a 21.5 line). The agent is right."
     },
     {
-      "leg_id": "2026-w07-r1-will",
-      "week": 7,
-      "round_label": "Week 7",
-      "member": "Will",
-      "text": "Warren o 93.5 all purpose",
+      "leg_id": "2026-w10-r1-aiden",
+      "week": 10,
+      "round_label": "Week 10",
+      "member": "Aiden",
+      "text": "Drake Maye o1.5 pass TDs",
       "sheet": "W",
+      "agent": "MISS",
+      "bucket": "disagree",
+      "confidence": 0.93,
+      "reasoning": "Maye played in week 10 (NE lost 35-10 to DET) and threw 0 passing TDs on 4 attempts, so he didn't reach 2 or more.",
+      "evidence": {
+        "value": 0,
+        "source": "Sleeper weekly stats",
+        "game": "NE VS DET week 10"
+      },
+      "human_check": "Checked against the sportsbook slip: the book CANCELLED this leg after Maye left the game early, and a void counts as a win. The sheet is right and the agent is wrong: it saw that he threw 4 passes and graded it as played."
+    },
+    {
+      "leg_id": "2026-w12-r2-brando",
+      "week": 12,
+      "round_label": "Week 12.2",
+      "member": "Brando",
+      "text": "Josh Cameron o41.5 rec yds",
+      "sheet": "L",
+      "agent": "HIT",
+      "bucket": "disagree",
+      "confidence": 0.96,
+      "reasoning": "Josh Cameron (JAX) had 58 receiving yards in week 12, over the 41.5 line.",
+      "evidence": {
+        "value": 58,
+        "source": "Sleeper weekly stats",
+        "game": "TEN @ JAX week 12"
+      },
+      "human_check": "No settled slip for this one. Sleeper and ESPN both show 58 yards against a 41.5 line, so the agent looks right; the sheet's L matches the 75+ line it had written from memory."
+    }
+  ],
+  "abstained": [
+    {
+      "leg_id": "2026-w06-r1-brando",
+      "week": 6,
+      "round_label": "Week 6",
+      "member": "Brando",
+      "text": "Cam Skattebo o68.5 rush+rec yds",
+      "sheet": "L",
       "agent": "NEEDS_REVIEW",
       "bucket": "abstained",
       "confidence": 0.5,
-      "reasoning": "\"Warren\" could be Jaylen Warren (PIT RB), Tyler Warren (IND TE) or Michael Warren (DET RB). The pick doesn't say which, so I can't choose one.",
+      "reasoning": "Skattebo is marked played: true but has no rushes, targets or yards (0 rush+rec yds), which looks like he may have been inactive or the data is incomplete. It would be a MISS if he really played, or a VOID if he didn't, so a human should check.",
       "evidence": {
-        "value": null,
-        "source": "resolve_player",
-        "game": "Week 7"
-      }
-    },
-    {
-      "leg_id": "2026-w09-r1-billy",
-      "week": 9,
-      "round_label": "Week 9",
-      "member": "Billy",
-      "text": "McCaffery TD",
-      "sheet": "W",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.5,
-      "reasoning": "\"McCaffery\" matches both Christian McCaffrey (SF) and Luke McCaffrey (WAS) at equal confidence (0.4), so I can't tell which player was meant. Sending it to the commissioner.",
-      "evidence": {
-        "value": null,
-        "source": "resolve_player",
-        "game": "Week 9"
-      }
+        "value": 0,
+        "source": "get_player_stats Sleeper week 6",
+        "game": "NO @ NYG"
+      },
+      "human_check": null
     },
     {
       "leg_id": "2026-w09-r1-ethan",
@@ -252,200 +210,20 @@
         "value": null,
         "source": "resolve_player returned no candidates for 'Jettas', 'Jetta' or 'Jetter'",
         "game": "Week 9"
-      }
-    },
-    {
-      "leg_id": "2026-w09-r1-will",
-      "week": 9,
-      "round_label": "Week 9",
-      "member": "Will",
-      "text": "JJ td",
-      "sheet": "L",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.9,
-      "reasoning": "\"JJ\" is ambiguous: it could be Justin Jefferson or J.J. McCarthy, and the lookup also returned Josh Jacobs, Juwan Johnson and Jerry Jeudy at equal confidence. I can't pick one player, so the human commissioner needs to decide.",
-      "evidence": {
-        "value": null,
-        "source": "resolve_player",
-        "game": "unknown"
-      }
-    },
-    {
-      "leg_id": "2026-w12-r1-will",
-      "week": 12,
-      "round_label": "Week 12",
-      "member": "Will",
-      "text": "JJ 100+",
-      "sheet": "L",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.95,
-      "reasoning": "\"JJ\" could be Justin Jefferson, J.J. McCarthy, or others, and the stat isn't stated (100+ could be receiving, passing or rushing yards). I can't grade it without knowing which player and which stat.",
-      "evidence": {
-        "value": null,
-        "source": "resolve_player",
-        "game": "unknown"
-      }
-    },
-    {
-      "leg_id": "2026-w12-r2-will",
-      "week": 12,
-      "round_label": "Week 12.2",
-      "member": "Will",
-      "text": "Jj 100+",
-      "sheet": "L",
-      "agent": "NEEDS_REVIEW",
-      "bucket": "abstained",
-      "confidence": 0.95,
-      "reasoning": "\"Jj\" is ambiguous: it could be J.J. McCarthy, Justin Jefferson or Jerry Jeudy, among others. The stat isn't stated either, so 100+ could be passing, rushing or receiving yards.",
-      "evidence": {
-        "value": null,
-        "source": "resolve_player",
-        "game": "week 12"
-      }
+      },
+      "human_check": null
     }
   ],
   "no_line": [
-    {
-      "leg_id": "2026-w01-r1-billy",
-      "member": "Billy",
-      "text": "Devonta Smith over"
-    },
-    {
-      "leg_id": "2026-w01-r1-avery",
-      "member": "Avery",
-      "text": "Laad Over"
-    },
-    {
-      "leg_id": "2026-w01-r1-quilan",
-      "member": "Quilan",
-      "text": "Likely Over"
-    },
-    {
-      "leg_id": "2026-w01-r1-devon",
-      "member": "Devon",
-      "text": "Geno Smith over"
-    },
-    {
-      "leg_id": "2026-w01-r1-brando",
-      "member": "Brando",
-      "text": "Nabers over"
-    },
-    {
-      "leg_id": "2026-w01-r1-neil",
-      "member": "Neil",
-      "text": "Cam ward over🤨"
-    },
-    {
-      "leg_id": "2026-w02-r1-billy",
-      "member": "Billy",
-      "text": "Josh Allen rushing over"
-    },
-    {
-      "leg_id": "2026-w02-r1-quilan",
-      "member": "Quilan",
-      "text": "Parker Washington over"
-    },
-    {
-      "leg_id": "2026-w02-r1-brando",
-      "member": "Brando",
-      "text": "CMC receiving over"
-    },
-    {
-      "leg_id": "2026-w02-r1-ethan",
-      "member": "Ethan",
-      "text": "Higgins over receptions"
-    },
-    {
-      "leg_id": "2026-w02-r1-neil",
-      "member": "Neil",
-      "text": "Baker over"
-    },
-    {
-      "leg_id": "2026-w02-r1-nico",
-      "member": "Nico",
-      "text": "Texans"
-    },
-    {
-      "leg_id": "2026-w02-r1-will",
-      "member": "Will",
-      "text": "Bijan receiving over"
-    },
-    {
-      "leg_id": "2026-w04-r1-quilan",
-      "member": "Quilan",
-      "text": "CMC all purpose yards over"
-    },
-    {
-      "leg_id": "2026-w04-r1-aiden",
-      "member": "Aiden",
-      "text": "Josh Allen over rush yards"
-    },
-    {
-      "leg_id": "2026-w05-r1-quilan",
-      "member": "Quilan",
-      "text": "Derrick Henry over yards"
-    },
-    {
-      "leg_id": "2026-w05-r2-quilan",
-      "member": "Quilan",
-      "text": "Henny yards"
-    },
-    {
-      "leg_id": "2026-w05-r2-devon",
-      "member": "Devon",
-      "text": "Makai Lemon over receiving yards"
-    },
-    {
-      "leg_id": "2026-w06-r1-quilan",
-      "member": "Quilan",
-      "text": "Kenneth walker over rushing yards"
-    },
-    {
-      "leg_id": "2026-w06-r1-brando",
-      "member": "Brando",
-      "text": "Skat over all purpose yards over"
-    },
-    {
-      "leg_id": "2026-w07-r1-quilan",
-      "member": "Quilan",
-      "text": "Likely over yards"
-    },
-    {
-      "leg_id": "2026-w08-r1-billy",
-      "member": "Billy",
-      "text": "Flowers over yards"
-    },
-    {
-      "leg_id": "2026-w08-r1-quilan",
-      "member": "Quilan",
-      "text": "Jamaar over yards"
-    },
-    {
-      "leg_id": "2026-w09-r1-quilan",
-      "member": "Quilan",
-      "text": "Ceedee over yards"
-    },
     {
       "leg_id": "2026-w10-r1-quilan",
       "member": "Quilan",
       "text": "Jettas over yards"
     },
     {
-      "leg_id": "2026-w10-r1-devon",
-      "member": "Devon",
-      "text": "Vikings to cover"
-    },
-    {
       "leg_id": "2026-w12-r1-quilan",
       "member": "Quilan",
       "text": "Cedarius over yards"
-    },
-    {
-      "leg_id": "2026-w12-r2-quilan",
-      "member": "Quilan",
-      "text": "Zay flowers over yards"
     },
     {
       "leg_id": "2026-w12-r2-nico",

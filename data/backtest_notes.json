@@ -1,0 +1,10 @@
+{
+  "2026-w01-r1-brando": "Checked against the sportsbook slip: it marks this leg lost. The agent is right; the sheet's W was entered for a different pick.",
+  "2026-w05-r1-devon": "Checked against the sportsbook slip: it marks this leg won. The agent is right.",
+  "2026-w05-r1-brando": "Checked against the sportsbook slip: it marks this leg won. The agent is right.",
+  "2026-w05-r1-neil": "Checked against the sportsbook slip: the book cancelled this leg (he did not play). The agent's VOID is right, and a void counts as a win.",
+  "2026-w05-r1-will": "Checked against the sportsbook slip: it marks this leg lost. The agent is right; the sheet remembered the line as 117+, the bet was 125+.",
+  "2026-w07-r1-ethan": "Checked against the sportsbook slip: it marks this leg lost (21 yards against a 21.5 line). The agent is right.",
+  "2026-w10-r1-aiden": "Checked against the sportsbook slip: the book CANCELLED this leg after Maye left the game early, and a void counts as a win. The sheet is right and the agent is wrong: it saw that he threw 4 passes and graded it as played.",
+  "2026-w12-r2-brando": "No settled slip for this one. Sleeper and ESPN both show 58 yards against a 41.5 line, so the agent looks right; the sheet's L matches the 75+ line it had written from memory."
+}

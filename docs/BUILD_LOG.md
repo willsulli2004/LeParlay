@@ -260,3 +260,54 @@ Will connected Drive, pulled 26 screenshots (13 slips) and ran the dry runs.
   an odds boost. "What it would have paid" has to say which number it uses.
 - "My Bets" screenshots show the sportsbook's own tick/cross per leg, which
   is a better answer key than the sheet. Not used yet.
+
+## 2026-12-10: Sheet overhauled, backtest re-run
+
+Will ran `sheet-overhaul` and `read-slips` for real. Verified after a fresh
+download: formulas, the W/L/P/V dropdown, 107 rewritten picks and 11 odds all
+landed; a second `sheet-overhaul --dry-run` plans 0 changes.
+
+**Backtest, before -> after the rewrite (same model, same prompt v1)**
+
+|                               | Before (memory text) | After (slip lines) |
+|-------------------------------|----------------------|--------------------|
+| Human-graded legs             | 128                  | 129                |
+| No line, agent never asked    | 29                   | 3                  |
+| Agent agreed with sheet       | 83                   | 116                |
+| Agent disagreed with sheet    | 3                    | 8                  |
+| Agent abstained               | 13                   | 2                  |
+| Agreement when it gave a verdict | 96.5% (83/86)     | 93.5% (116/124)    |
+| Graded with no human help     | 65% (83/128)         | 90% (116/129)      |
+
+Agreement with the sheet went *down* while the agent got more useful. The
+reason: the sheet is not a perfect answer key.
+
+**All 8 disagreements, checked by hand** (notes in `data/backtest_notes.json`,
+shown on the dashboard under each one)
+- 6 are sheet errors. The sportsbook's own tick/cross on the "My Bets"
+  screenshots agrees with the agent: Pickens o67.5 (wk1), Kyren Williams TD,
+  Nabers 75+, Marvin Harrison Jr. cancelled, Bijan 125+ (all wk5), Kenneth
+  Walker o21.5 (wk7, 21 yards).
+- 1 is probably a sheet error with no settled slip to prove it: Josh Cameron
+  o41.5 (wk12.2), 58 yards on both Sleeper and ESPN.
+- 1 is a real agent mistake: Drake Maye o1.5 pass TDs (wk10). The sportsbook
+  CANCELLED the leg after he left the game early, and a void is a win. The agent
+  saw 4 pass attempts, decided he "played", and graded MISS. The data sources
+  cannot tell the agent what the book voided.
+- So against the sportsbook rather than the sheet, the agent is right on at
+  least 122 of 124 verdicts. I did not check the 116 agreeing legs by hand, so
+  that is a floor on the sheet's errors, not a full audit.
+
+**Bug: a stale display override silently replaced a corrected pick**
+- `data/display_overrides.json` still mapped week 4 Devon to "Michael Penix
+  over pass TD". After the sheet was fixed to "Michael Penix Jr. o1.5 pass TDs",
+  the override kept feeding the agent the old lineless text, so it abstained.
+  Overrides are keyed by leg id, not by the text they were written for.
+  The sheet text is clean now (the filter flags 0 legs), so the file is emptied.
+
+**Still open**
+- 3 legs with no line: "Jettas over yards" (the slip shows it is Justin
+  Jefferson o81.5), "Cedarius over yards" (CeeDee Lamb o88.5), "jt over"
+  (Jonathan Taylor o68.5 rush yds). `read-slips` proposes some of these now.
+- Cam Skattebo wk6: Sleeper says he played but has zero stats; agent abstained.
+- Week 1 and week 3 odds in the sheet differ from the slips (boosted vs not).

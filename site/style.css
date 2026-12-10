@@ -93,3 +93,4 @@ h3 { margin: 20px 0 8px; font-size: 0.95rem; }
 .note-title { font-weight: 600; font-size: 0.95rem; }
 .plain-list { margin: 0; padding-left: 18px; font-size: 0.875rem; }
 #confusion th:first-child, #confusion td:first-child { color: var(--text); font-weight: 600; }
+.human-check { margin-top: 6px !important; padding-top: 6px; border-top: 1px solid var(--line); font-weight: 600; }

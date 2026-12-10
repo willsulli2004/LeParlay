@@ -62,9 +62,21 @@ summary::-webkit-details-marker { display: none; }
 .PENDING { color: var(--pending); }
 
 .legs { margin: 0; padding: 0 12px 6px; list-style: none; }
-.legs li { display: flex; gap: 8px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.legs li { border-top: 1px solid var(--line); }
+.leg-row { display: flex; gap: 8px; align-items: baseline; padding: 8px 0; min-height: 0; }
 .leg-member { flex: 0 0 64px; font-weight: 600; font-size: 0.875rem; }
 .leg-text { flex: 1; overflow-wrap: anywhere; }
-.leg-result { flex: 0 0 auto; font-weight: 700; }
+.leg-result { flex: 0 0 auto; font-weight: 700; text-align: right; }
 .graded-by { display: block; font-size: 0.7rem; font-weight: 400; color: var(--muted); }
+.PUSH, .VOID { color: var(--muted); }
+.NEEDS_REVIEW { color: var(--pending); }
+
+/* A leg the agent looked at: tap to open its reasoning */
+.leg-details { border: 0; background: none; margin: 0; border-radius: 0; }
+.leg-details .leg-text::after { content: " ▾"; color: var(--muted); }
+.leg-details[open] .leg-text::after { content: " ▴"; }
+.agent-box { margin: 0 0 10px; padding: 10px 12px; background: var(--bg); border-radius: 8px; font-size: 0.875rem; }
+.agent-box p { margin: 0 0 6px; }
+.agent-box p:last-child { margin-bottom: 0; }
+.agent-title { font-weight: 700; }
 .empty-note { padding: 0 12px 12px; margin: 0; }

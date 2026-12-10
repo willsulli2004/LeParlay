@@ -152,12 +152,32 @@ def parse_sheet(path=None):
     }
 
 
-def public_season(parsed, overrides):
+SHEET_TO_VERDICT = {"W": "HIT", "L": "MISS"}
+VERDICT_TO_RESULT = {"HIT": "W", "MISS": "L"}  # PUSH, VOID and NEEDS_REVIEW count as neither
+
+
+def final_verdict(leg, agent_verdict, override):
+    """Decide a leg's official verdict. Returns (verdict, graded_by).
+
+    Order of authority: my review decision, then the sheet's W/L, then the agent.
+    The agent can never overwrite a human.
+    """
+    if override:
+        return override["verdict"], "review"
+    if leg["result"]:
+        return SHEET_TO_VERDICT[leg["result"]], "human"
+    if agent_verdict:
+        return agent_verdict["verdict"], "agent"
+    return None, None
+
+
+def public_season(parsed, display_overrides, verdicts=None, overrides=None, week_results=None):
     """Build the dict written to site/data/season.json.
 
     Raw pick text is replaced by cleaned display text. Returns (season, flagged)
     where flagged lists every leg the profanity filter touched.
     """
+    verdicts, overrides, week_results = verdicts or {}, overrides or {}, week_results or {}
     flagged = []
     rounds = []
     for rnd in parsed["rounds"]:
@@ -165,25 +185,42 @@ def public_season(parsed, overrides):
         for leg in rnd["legs"]:
             text = None
             if leg["raw_text"]:
-                text, words = profanity.clean_for_display(leg["leg_id"], leg["raw_text"], overrides)
+                text, words = profanity.clean_for_display(leg["leg_id"], leg["raw_text"], display_overrides)
                 if words:
                     flagged.append({"leg_id": leg["leg_id"], "raw_text": leg["raw_text"],
                                     "words": words, "shown_as": text,
-                                    "override": leg["leg_id"] in overrides})
-            legs.append({
+                                    "override": leg["leg_id"] in display_overrides})
+            agent_verdict = verdicts.get(leg["leg_id"])
+            verdict, graded_by = final_verdict(leg, agent_verdict, overrides.get(leg["leg_id"]))
+            public_leg = {
                 "leg_id": leg["leg_id"],
                 "member": leg["member"],
                 "text": text,
-                "result": leg["result"],
-                # Every result in the sheet was entered by a person.
-                "graded_by": "human" if leg["result"] else None,
-            })
+                "verdict": verdict,
+                "result": VERDICT_TO_RESULT.get(verdict),  # W / L / None, used by the leaderboard
+                "graded_by": graded_by,
+            }
+            if agent_verdict:
+                # Shown when a leg is tapped, even if a human has the final say.
+                public_leg["agent"] = {
+                    "verdict": agent_verdict["verdict"],
+                    "confidence": agent_verdict["confidence"],
+                    "parsed": agent_verdict["parsed"],
+                    "evidence": agent_verdict["evidence"],
+                    "reasoning": profanity.mask(agent_verdict["reasoning"]),
+                }
+            legs.append(public_leg)
         public_round = {key: rnd[key] for key in
-                        ("round_id", "week", "round_number", "round_label", "paid_by", "odds", "status")}
+                        ("round_id", "week", "round_number", "round_label", "paid_by", "odds")}
+        public_round["status"] = round_status(legs, config.LEGS_PER_ROUND)
+        # Last week's lowest fantasy scorer buys this week's first parlay.
+        previous = week_results.get(str(rnd["week"] - 1))
+        if previous and rnd["round_number"] == 1:
+            public_round["sleeper_lowest_scorer"] = previous["lowest_scorer"]
         public_round["legs"] = legs
         rounds.append(public_round)
 
-    leaderboard = build_leaderboard(parsed["members"], parsed["rounds"], config.BUY_IN)
+    leaderboard = build_leaderboard(parsed["members"], rounds, config.BUY_IN)
     paid_rounds = sum(1 for rnd in rounds if rnd["paid_by"])
     season = {
         "season": config.SEASON,

@@ -66,3 +66,53 @@ Decisions, dead ends, bugs and things the AI got wrong, newest at the bottom.
   re-running the same job did, so it was a timing hiccup on GitHub's side and
   the version bump was a wrong diagnosis (harmless, and kept). If a deploy fails
   this way again: re-run it.
+
+## 2026-12-10: Milestone 2, the agent grades a week
+
+**Rules confirmed by Will**
+- The lowest fantasy scorer in week N buys the parlay for week N+1 (weeks are offset).
+- Who pays a second round is random and comes from the sheet. No logic is built on it.
+- Sleeper roster -> member mapping confirmed. Only roster numbers are stored in
+  `data/members.json`; Sleeper usernames stay out of the public repo.
+
+**Decisions**
+- Model: `claude-sonnet-5-5` by default (`COMMISH_MODEL` overrides it), medium effort.
+- The loop is written by hand (`agent.run_agent`, ~40 lines) instead of using the
+  SDK's tool-runner helper, because the loop has to stop at `submit_verdict` and
+  because it is the part of the project I most need to be able to explain.
+- This model does not allow forcing a tool call, so the prompt tells it to finish
+  with `submit_verdict`, and the loop reminds it if it answers in plain text.
+- Three safety nets around the model, all plain Python:
+  1. `parser.parse_line` runs first. No line in the text -> NEEDS_REVIEW
+     ("no line recorded") and the model is never called.
+  2. `agent.check_verdict` redoes the arithmetic from the model's own line and
+     evidence. A HIT that the numbers say is a MISS becomes NEEDS_REVIEW.
+  3. Confidence under 0.75 becomes NEEDS_REVIEW.
+- Authority order lives in one function, `sheet.final_verdict`: my review
+  decision, then the sheet's W/L, then the agent.
+- Switched to Sleeper's larger stats endpoint after all (Milestone 0 chose the
+  small one). The large one records which team a player was on *that week*,
+  which matters for traded players.
+- A finished week is cached forever; an unfinished week for one hour. Otherwise
+  stats fetched on Sunday would hide Monday night's players for good.
+- Verdicts are cached by (model, prompt version, season, week, pick text). A
+  second `grade --week 12` takes 3 seconds and makes no API calls.
+- Refusal fallbacks (a beta API option that retries on another model) were left
+  out to keep the loop simple. A refusal just becomes NEEDS_REVIEW.
+- Pick text stored in `data/verdicts.json` is the cleaned display text, since
+  that file is committed to a public repo.
+
+**Bugs**
+- `resolve_player("JJ")` returned only J.J. McCarthy. The first version stopped
+  at the first kind of match (first name) and never checked initials, so Justin
+  Jefferson was missing: exactly the example the brief warned about. Fixed by
+  checking surname, first name and initials together. Caught by trying the
+  resolver by hand before letting the model use it.
+
+**Week 12 demo (both rounds, 20 legs, including ones a human already graded)**
+- 14 legs had a human result and a gradeable line: the agent agreed on all 14.
+- 3 legs were blank in the sheet and the agent graded them (Hubbard TD twice,
+  Patriots ML): all HIT.
+- 4 legs had no line -> "no line recorded".
+- "JJ 100+" (twice) -> NEEDS_REVIEW: ambiguous player and no stat.
+- It worked out "Skatt" = Cam Skattebo by itself and proposed the alias.

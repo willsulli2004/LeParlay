@@ -1,0 +1,104 @@
+"""Tests for the agent's safety nets. No real API calls: the model is faked."""
+from types import SimpleNamespace
+
+import pytest
+
+from commish import agent, config, sheet
+from commish.leaderboard import round_status
+
+
+@pytest.mark.parametrize("direction, line, value, expected", [
+    ("over", 56.5, 77, "HIT"), ("over", 56.5, 40, "MISS"), ("over", 2, 2, "PUSH"),
+    ("under", 52.5, 50, "HIT"), ("under", 52.5, 60, "MISS"),
+    ("cover", -7, 3, "MISS"), ("cover", -3, 3, "PUSH"), ("cover", 13.5, -10, "HIT"),
+    ("win", 0, 4, "HIT"), ("win", 0, -1, "MISS"),
+    ("over", 0.5, 1, "HIT"), ("over", 116.5, 117, "HIT"),  # anytime TD, and "117+"
+])
+def test_settle(direction, line, value, expected):
+    assert agent.settle(direction, line, value) == expected
+
+
+def verdict(verdict="HIT", confidence=0.95, line=56.5, direction="over", value=77):
+    return {"parsed": {"type": "player_over_under", "subject": "x", "stat": "rec_yd",
+                       "line": line, "direction": direction},
+            "verdict": verdict, "confidence": confidence,
+            "evidence": {"value": value, "source": "s", "game": "g"}, "reasoning": "because"}
+
+
+def test_check_verdict_passes_a_consistent_answer():
+    assert agent.check_verdict(verdict())["verdict"] == "HIT"
+    assert agent.check_verdict(verdict("VOID", value=None))["verdict"] == "VOID"
+
+
+def test_check_verdict_catches_bad_arithmetic():
+    checked = agent.check_verdict(verdict("HIT", value=40))  # 40 is not over 56.5
+    assert checked["verdict"] == "NEEDS_REVIEW" and "MISS" in checked["reasoning"]
+
+
+def test_check_verdict_sends_low_confidence_to_review():
+    assert agent.check_verdict(verdict(confidence=0.5))["verdict"] == "NEEDS_REVIEW"
+
+
+def test_check_verdict_needs_numbers():
+    assert agent.check_verdict(verdict(value=None))["verdict"] == "NEEDS_REVIEW"
+    assert agent.check_verdict(verdict(line=None))["verdict"] == "NEEDS_REVIEW"
+
+
+def test_no_line_never_reaches_the_model():
+    class ExplodingClient:
+        def __getattr__(self, name):
+            raise AssertionError("the model must not be called for a leg with no line")
+    result = agent.grade_leg("Nabers over", 1, client=ExplodingClient())
+    assert result["verdict"] == "NEEDS_REVIEW" and result["reasoning"] == "no line recorded"
+
+
+class FakeClient:
+    """Replays canned model responses and records what it was sent."""
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.requests = []
+        self.messages = SimpleNamespace(create=self._create)
+
+    def _create(self, **kwargs):
+        self.requests.append(kwargs)
+        return self.responses.pop(0)
+
+
+def tool_use(name, tool_input, call_id="t1"):
+    block = SimpleNamespace(type="tool_use", name=name, input=tool_input, id=call_id)
+    return SimpleNamespace(stop_reason="tool_use", content=[block])
+
+
+def test_agent_loop_runs_tools_then_returns_the_verdict():
+    submitted = verdict("HIT", line=0, direction="win", value=4)
+    client = FakeClient([
+        tool_use("resolve_team", {"name_text": "Bears"}),
+        tool_use("submit_verdict", submitted, "t2"),
+    ])
+    result, trace = agent.run_agent("Bears ML", 12, {"kind": "moneyline", "line": 0.0}, client)
+    assert result == submitted
+    assert trace == [{"tool": "resolve_team", "input": {"name_text": "Bears"}}]
+    # The tool result went back to the model, tied to the call that asked for it.
+    tool_result = client.requests[1]["messages"][-1]["content"][0]
+    assert tool_result["tool_use_id"] == "t1" and "CHI" in tool_result["content"]
+
+
+def test_agent_loop_gives_up_after_the_turn_limit():
+    endless = [tool_use("resolve_team", {"name_text": "Bears"}) for _ in range(config.MAX_AGENT_TURNS)]
+    result, _ = agent.run_agent("Bears ML", 12, None, FakeClient(endless))
+    assert result["verdict"] == "NEEDS_REVIEW"
+
+
+def test_humans_always_beat_the_agent():
+    agent_says = {"verdict": "HIT"}
+    assert sheet.final_verdict({"result": "L"}, agent_says, None) == ("MISS", "human")
+    assert sheet.final_verdict({"result": None}, agent_says, None) == ("HIT", "agent")
+    assert sheet.final_verdict({"result": "L"}, agent_says, {"verdict": "PUSH"}) == ("PUSH", "review")
+    assert sheet.final_verdict({"result": None}, None, None) == (None, None)
+
+
+def test_push_and_void_do_not_sink_a_parlay():
+    legs = [{"result": "W"}] * 8 + [{"result": None, "verdict": "PUSH"}, {"result": None, "verdict": "VOID"}]
+    assert round_status(legs) == "HIT"
+    legs[0] = {"result": None, "verdict": "NEEDS_REVIEW"}
+    assert round_status(legs) == "PENDING"

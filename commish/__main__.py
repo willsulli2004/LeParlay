@@ -3,38 +3,65 @@ import argparse
 import json
 import sys
 
-from . import config, profanity, sheet
+from . import config, grading, profanity, sheet
 
 
-def cmd_import_sheet(args):
-    """xlsx -> site/data/season.json. Safe to re-run: it rebuilds the file from scratch."""
-    if config.SHEET_ID and not args.no_download:
-        print("Downloading the Google Sheet...")
-        sheet.download_sheet()
+def build_site(show_details=False):
+    """Sheet + agent verdicts + my overrides -> site/data/season.json.
+
+    Rebuilds the file from scratch every time, so it is always safe to re-run.
+    """
     if not config.RAW_SHEET.exists():
         sys.exit(f"No sheet found at {config.RAW_SHEET}. Set SHEET_ID in .env or put the file there.")
-
     parsed = sheet.parse_sheet()
-    season, flagged = sheet.public_season(parsed, profanity.load_overrides())
-
+    season, flagged = sheet.public_season(
+        parsed,
+        profanity.load_overrides(),
+        verdicts=grading.load_json(config.VERDICTS),
+        overrides=grading.load_json(config.OVERRIDES),
+        week_results=grading.load_json(config.WEEK_RESULTS),
+    )
     config.SITE_DATA.mkdir(parents=True, exist_ok=True)
     config.SEASON_JSON.write_text(json.dumps(season, indent=2, ensure_ascii=False) + "\n",
                                   encoding="utf-8")
 
     legs = [leg for rnd in season["rounds"] for leg in rnd["legs"]]
-    print(f"Wrote {config.SEASON_JSON.relative_to(config.ROOT)}: "
-          f"{len(season['rounds'])} rounds, "
-          f"{sum(1 for leg in legs if leg['text'])} picks, "
-          f"{sum(1 for leg in legs if leg['result'])} graded.")
+    counts = {who: sum(1 for leg in legs if leg["graded_by"] == who) for who in ("human", "agent", "review")}
+    waiting = sum(1 for leg in legs if leg["verdict"] == "NEEDS_REVIEW")
+    print(f"Wrote {config.SEASON_JSON.relative_to(config.ROOT)}: {len(season['rounds'])} rounds, "
+          f"{sum(1 for leg in legs if leg['text'])} picks. Graded by human: {counts['human']}, "
+          f"by my review: {counts['review']}, by agent: {counts['agent']} "
+          f"({waiting} of those waiting for review).")
 
-    print(f"\nImport warnings ({len(parsed['warnings'])}):")
-    for warning in parsed["warnings"]:
-        print("  -", warning)
+    if show_details:
+        print(f"\nImport warnings ({len(parsed['warnings'])}):")
+        for warning in parsed["warnings"]:
+            print("  -", warning)
+        print(f"\nProfanity filter flagged {len(flagged)} leg(s):")
+        for item in flagged:
+            how = "override" if item["override"] else "auto-masked"
+            print(f"  - {item['leg_id']}: {item['raw_text']!r} -> {item['shown_as']!r} ({how})")
 
-    print(f"\nProfanity filter flagged {len(flagged)} leg(s):")
-    for item in flagged:
-        how = "override" if item["override"] else "auto-masked"
-        print(f"  - {item['leg_id']}: {item['raw_text']!r} -> {item['shown_as']!r} ({how})")
+
+def cmd_import_sheet(args):
+    if config.SHEET_ID and not args.no_download:
+        print("Downloading the Google Sheet...")
+        sheet.download_sheet()
+    build_site(show_details=True)
+
+
+def cmd_build(args):
+    build_site()
+
+
+def cmd_grade(args):
+    grading.grade_week(args.week, include_graded=args.include_graded, fresh=args.fresh)
+    print()
+    build_site()
+
+
+def cmd_review(args):
+    grading.review_week(args.week)
 
 
 def main():
@@ -44,10 +71,23 @@ def main():
     parser = argparse.ArgumentParser(prog="commish", description="LeParlay Commish")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    import_parser = commands.add_parser("import-sheet", help="xlsx -> site/data/season.json")
-    import_parser.add_argument("--no-download", action="store_true",
-                               help="use the local xlsx even if SHEET_ID is set")
-    import_parser.set_defaults(func=cmd_import_sheet)
+    p = commands.add_parser("import-sheet", help="read the sheet (downloading it if SHEET_ID is set) and rebuild the site data")
+    p.add_argument("--no-download", action="store_true", help="use the local xlsx even if SHEET_ID is set")
+    p.set_defaults(func=cmd_import_sheet)
+
+    p = commands.add_parser("build", help="rebuild site/data from the sheet, verdicts and overrides")
+    p.set_defaults(func=cmd_build)
+
+    p = commands.add_parser("grade", help="run the agent on a week's ungraded legs")
+    p.add_argument("--week", type=int, required=True)
+    p.add_argument("--include-graded", action="store_true",
+                   help="also grade legs a human already graded (the human result still wins)")
+    p.add_argument("--fresh", action="store_true", help="ignore cached verdicts and ask the model again")
+    p.set_defaults(func=cmd_grade)
+
+    p = commands.add_parser("review", help="decide the legs the agent queued for review")
+    p.add_argument("--week", type=int, required=True)
+    p.set_defaults(func=cmd_review)
 
     args = parser.parse_args()
     args.func(args)

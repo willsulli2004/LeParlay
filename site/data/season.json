@@ -76,21 +76,21 @@
       "rank": 6
     },
     {
+      "member": "Aiden",
+      "correct": 8,
+      "wrong": 6,
+      "graded": 14,
+      "win_pct": 0.5714285714285714,
+      "times_paid": 1,
+      "dollars_paid": 10,
+      "rank": 6
+    },
+    {
       "member": "Billy",
       "correct": 7,
       "wrong": 5,
       "graded": 12,
       "win_pct": 0.5833333333333334,
-      "times_paid": 1,
-      "dollars_paid": 10,
-      "rank": 7
-    },
-    {
-      "member": "Aiden",
-      "correct": 7,
-      "wrong": 6,
-      "graded": 13,
-      "win_pct": 0.5384615384615384,
       "times_paid": 1,
       "dollars_paid": 10,
       "rank": 8
@@ -107,10 +107,10 @@
     },
     {
       "member": "Devon",
-      "correct": 3,
+      "correct": 5,
       "wrong": 8,
-      "graded": 11,
-      "win_pct": 0.2727272727272727,
+      "graded": 13,
+      "win_pct": 0.38461538461538464,
       "times_paid": 1,
       "dollars_paid": 10,
       "rank": 10
@@ -136,6 +136,7 @@
           "leg_id": "2026-w01-r1-billy",
           "member": "Billy",
           "text": "Devonta Smith over",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -143,6 +144,7 @@
           "leg_id": "2026-w01-r1-avery",
           "member": "Avery",
           "text": "Laad Over",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -150,6 +152,7 @@
           "leg_id": "2026-w01-r1-quilan",
           "member": "Quilan",
           "text": "Likely Over",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -157,6 +160,7 @@
           "leg_id": "2026-w01-r1-devon",
           "member": "Devon",
           "text": "Geno Smith over",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -164,6 +168,7 @@
           "leg_id": "2026-w01-r1-brando",
           "member": "Brando",
           "text": "Nabers over",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -171,6 +176,7 @@
           "leg_id": "2026-w01-r1-ethan",
           "member": "Ethan",
           "text": "Raiders ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -178,6 +184,7 @@
           "leg_id": "2026-w01-r1-neil",
           "member": "Neil",
           "text": "Cam ward over🤨",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -185,6 +192,7 @@
           "leg_id": "2026-w01-r1-nico",
           "member": "Nico",
           "text": "Bears ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -192,6 +200,7 @@
           "leg_id": "2026-w01-r1-will",
           "member": "Will",
           "text": "Bijan tuddy",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -199,6 +208,7 @@
           "leg_id": "2026-w01-r1-aiden",
           "member": "Aiden",
           "text": "Tampa Bay ML",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         }
@@ -217,6 +227,7 @@
           "leg_id": "2026-w02-r1-billy",
           "member": "Billy",
           "text": "Josh Allen rushing over",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -224,6 +235,7 @@
           "leg_id": "2026-w02-r1-avery",
           "member": "Avery",
           "text": "Eagles -7",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -231,6 +243,7 @@
           "leg_id": "2026-w02-r1-quilan",
           "member": "Quilan",
           "text": "Parker Washington over",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -238,6 +251,7 @@
           "leg_id": "2026-w02-r1-devon",
           "member": "Devon",
           "text": "Rico Dowdle td🤨",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -245,6 +259,7 @@
           "leg_id": "2026-w02-r1-brando",
           "member": "Brando",
           "text": "CMC receiving over",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -252,6 +267,7 @@
           "leg_id": "2026-w02-r1-ethan",
           "member": "Ethan",
           "text": "Higgins over receptions",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -259,6 +275,7 @@
           "leg_id": "2026-w02-r1-neil",
           "member": "Neil",
           "text": "Baker over",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -266,6 +283,7 @@
           "leg_id": "2026-w02-r1-nico",
           "member": "Nico",
           "text": "Texans",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -273,6 +291,7 @@
           "leg_id": "2026-w02-r1-will",
           "member": "Will",
           "text": "Bijan receiving over",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -280,6 +299,7 @@
           "leg_id": "2026-w02-r1-aiden",
           "member": "Aiden",
           "text": "Packers -3.5",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         }
@@ -298,6 +318,7 @@
           "leg_id": "2026-w03-r1-billy",
           "member": "Billy",
           "text": "Devonta smith 70+ receiving",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -305,6 +326,7 @@
           "leg_id": "2026-w03-r1-avery",
           "member": "Avery",
           "text": "Rams -3.5",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -312,6 +334,7 @@
           "leg_id": "2026-w03-r1-quilan",
           "member": "Quilan",
           "text": "Ceedee Lamb TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -319,6 +342,7 @@
           "leg_id": "2026-w03-r1-devon",
           "member": "Devon",
           "text": "Aaron Jones TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -326,6 +350,7 @@
           "leg_id": "2026-w03-r1-brando",
           "member": "Brando",
           "text": "Tuten TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -333,6 +358,7 @@
           "leg_id": "2026-w03-r1-ethan",
           "member": "Ethan",
           "text": "Herbert over 2 tds",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -340,6 +366,7 @@
           "leg_id": "2026-w03-r1-neil",
           "member": "Neil",
           "text": "Chargers Bills over 49.5",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -347,6 +374,7 @@
           "leg_id": "2026-w03-r1-nico",
           "member": "Nico",
           "text": "Colts +3.5 Alt line",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -354,6 +382,7 @@
           "leg_id": "2026-w03-r1-will",
           "member": "Will",
           "text": "Tet over 65.5",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -361,6 +390,7 @@
           "leg_id": "2026-w03-r1-aiden",
           "member": "Aiden",
           "text": "Pats -3.5 (alt) 🥀",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         }
@@ -379,6 +409,7 @@
           "leg_id": "2026-w04-r1-billy",
           "member": "Billy",
           "text": "Derrick Henry TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -386,6 +417,7 @@
           "leg_id": "2026-w04-r1-avery",
           "member": "Avery",
           "text": "Vikings -10 1/2",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -393,6 +425,7 @@
           "leg_id": "2026-w04-r1-quilan",
           "member": "Quilan",
           "text": "CMC all purpose yards over",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -400,6 +433,7 @@
           "leg_id": "2026-w04-r1-devon",
           "member": "Devon",
           "text": "Michael Penix over pass TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -407,6 +441,7 @@
           "leg_id": "2026-w04-r1-brando",
           "member": "Brando",
           "text": "Skattebo TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -414,6 +449,7 @@
           "leg_id": "2026-w04-r1-ethan",
           "member": "Ethan",
           "text": "Montgomery Td",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -421,6 +457,7 @@
           "leg_id": "2026-w04-r1-neil",
           "member": "Neil",
           "text": "Bryce Young o 190 passing yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -428,6 +465,7 @@
           "leg_id": "2026-w04-r1-nico",
           "member": "Nico",
           "text": "Cowboys +3",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -435,6 +473,7 @@
           "leg_id": "2026-w04-r1-will",
           "member": "Will",
           "text": "Bijan td",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -442,6 +481,7 @@
           "leg_id": "2026-w04-r1-aiden",
           "member": "Aiden",
           "text": "Josh Allen over rush yards",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         }
@@ -460,6 +500,7 @@
           "leg_id": "2026-w05-r1-billy",
           "member": "Billy",
           "text": "Javonte TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -467,6 +508,7 @@
           "leg_id": "2026-w05-r1-avery",
           "member": "Avery",
           "text": "Gibbs anytime td",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -474,6 +516,7 @@
           "leg_id": "2026-w05-r1-quilan",
           "member": "Quilan",
           "text": "Derrick Henry over yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -481,6 +524,7 @@
           "leg_id": "2026-w05-r1-devon",
           "member": "Devon",
           "text": null,
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -488,6 +532,7 @@
           "leg_id": "2026-w05-r1-brando",
           "member": "Brando",
           "text": "Nabers 70+ receiving yards",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -495,6 +540,7 @@
           "leg_id": "2026-w05-r1-ethan",
           "member": "Ethan",
           "text": "Bucky 3+ receptions",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -502,6 +548,7 @@
           "leg_id": "2026-w05-r1-neil",
           "member": "Neil",
           "text": "Marvin Harrison Jr. o 30.5 receiving",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -509,6 +556,7 @@
           "leg_id": "2026-w05-r1-nico",
           "member": "Nico",
           "text": "Bucs kicker over 1.5 XPM",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -516,6 +564,7 @@
           "leg_id": "2026-w05-r1-will",
           "member": "Will",
           "text": "Bijan 117+ all purpose",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -523,6 +572,7 @@
           "leg_id": "2026-w05-r1-aiden",
           "member": "Aiden",
           "text": "Please God let JAKE FERGESON go for 20+",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         }
@@ -541,6 +591,7 @@
           "leg_id": "2026-w05-r2-billy",
           "member": "Billy",
           "text": "Jonathan Taylor TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -548,6 +599,7 @@
           "leg_id": "2026-w05-r2-avery",
           "member": "Avery",
           "text": "Gibbs anytime td",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -555,6 +607,7 @@
           "leg_id": "2026-w05-r2-quilan",
           "member": "Quilan",
           "text": "Henny yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -562,6 +615,7 @@
           "leg_id": "2026-w05-r2-devon",
           "member": "Devon",
           "text": "Makai Lemon over receiving yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -569,6 +623,7 @@
           "leg_id": "2026-w05-r2-brando",
           "member": "Brando",
           "text": "Nabers receiving over 56.5",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -576,6 +631,7 @@
           "leg_id": "2026-w05-r2-ethan",
           "member": "Ethan",
           "text": "Davante Adams o 4.5 receptions",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -583,6 +639,7 @@
           "leg_id": "2026-w05-r2-neil",
           "member": "Neil",
           "text": "Jacoby Brisset o 250 passing yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -590,6 +647,7 @@
           "leg_id": "2026-w05-r2-nico",
           "member": "Nico",
           "text": "Jake Elliot over 1.5 XPM",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -597,6 +655,7 @@
           "leg_id": "2026-w05-r2-will",
           "member": "Will",
           "text": "Bijan 117+ all purpose",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -604,6 +663,7 @@
           "leg_id": "2026-w05-r2-aiden",
           "member": "Aiden",
           "text": "Cinci-7",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         }
@@ -622,6 +682,7 @@
           "leg_id": "2026-w06-r1-billy",
           "member": "Billy",
           "text": "Shough over 1.5 pass TDs",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -629,6 +690,7 @@
           "leg_id": "2026-w06-r1-avery",
           "member": "Avery",
           "text": "Steelers -2.5",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -636,6 +698,7 @@
           "leg_id": "2026-w06-r1-quilan",
           "member": "Quilan",
           "text": "Kenneth walker over rushing yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -643,6 +706,7 @@
           "leg_id": "2026-w06-r1-devon",
           "member": "Devon",
           "text": "Kyren TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -650,6 +714,7 @@
           "leg_id": "2026-w06-r1-brando",
           "member": "Brando",
           "text": "Skat over all purpose yards over",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -657,6 +722,7 @@
           "leg_id": "2026-w06-r1-ethan",
           "member": "Ethan",
           "text": "Jeanty anytime TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -664,6 +730,7 @@
           "leg_id": "2026-w06-r1-neil",
           "member": "Neil",
           "text": "Javonte Williams anytime TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -671,6 +738,7 @@
           "leg_id": "2026-w06-r1-nico",
           "member": "Nico",
           "text": "Bears ml",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -678,6 +746,7 @@
           "leg_id": "2026-w06-r1-will",
           "member": "Will",
           "text": "Bijan 125+",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -685,6 +754,7 @@
           "leg_id": "2026-w06-r1-aiden",
           "member": "Aiden",
           "text": "Bills ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         }
@@ -703,6 +773,7 @@
           "leg_id": "2026-w07-r1-billy",
           "member": "Billy",
           "text": "McCaffery TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -710,6 +781,7 @@
           "leg_id": "2026-w07-r1-avery",
           "member": "Avery",
           "text": "Giants +10.5",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -717,6 +789,7 @@
           "leg_id": "2026-w07-r1-quilan",
           "member": "Quilan",
           "text": "Likely over yards",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -724,6 +797,7 @@
           "leg_id": "2026-w07-r1-devon",
           "member": "Devon",
           "text": "Kamara over 14 rushing yards",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -731,6 +805,7 @@
           "leg_id": "2026-w07-r1-brando",
           "member": "Brando",
           "text": "Nabers over 70 receiving yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -738,6 +813,7 @@
           "leg_id": "2026-w07-r1-ethan",
           "member": "Ethan",
           "text": "K9 20+ receiving yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -745,6 +821,7 @@
           "leg_id": "2026-w07-r1-neil",
           "member": "Neil",
           "text": "Brandon Aubrey o 2.5 XPM",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -752,6 +829,7 @@
           "leg_id": "2026-w07-r1-nico",
           "member": "Nico",
           "text": "Cardinals ML",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -759,6 +837,7 @@
           "leg_id": "2026-w07-r1-will",
           "member": "Will",
           "text": "Warren o 93.5 all purpose",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -766,6 +845,7 @@
           "leg_id": "2026-w07-r1-aiden",
           "member": "Aiden",
           "text": "Browns ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         }
@@ -784,6 +864,7 @@
           "leg_id": "2026-w08-r1-billy",
           "member": "Billy",
           "text": "Flowers over yards",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -791,6 +872,7 @@
           "leg_id": "2026-w08-r1-avery",
           "member": "Avery",
           "text": "Kyren Williams anytime td",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -798,6 +880,7 @@
           "leg_id": "2026-w08-r1-quilan",
           "member": "Quilan",
           "text": "Jamaar over yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -805,6 +888,7 @@
           "leg_id": "2026-w08-r1-devon",
           "member": "Devon",
           "text": "Browns ML",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -812,6 +896,7 @@
           "leg_id": "2026-w08-r1-brando",
           "member": "Brando",
           "text": "Michael Wilson TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -819,6 +904,7 @@
           "leg_id": "2026-w08-r1-ethan",
           "member": "Ethan",
           "text": "Tuten TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -826,6 +912,7 @@
           "leg_id": "2026-w08-r1-neil",
           "member": "Neil",
           "text": "Javonte Williams anytime TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -833,6 +920,7 @@
           "leg_id": "2026-w08-r1-nico",
           "member": "Nico",
           "text": "Bears ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -840,6 +928,7 @@
           "leg_id": "2026-w08-r1-will",
           "member": "Will",
           "text": "Bijan TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -847,6 +936,7 @@
           "leg_id": "2026-w08-r1-aiden",
           "member": "Aiden",
           "text": "Raiders ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         }
@@ -865,6 +955,7 @@
           "leg_id": "2026-w09-r1-billy",
           "member": "Billy",
           "text": "McCaffery TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -872,6 +963,7 @@
           "leg_id": "2026-w09-r1-avery",
           "member": "Avery",
           "text": "Bengals -3",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -879,6 +971,7 @@
           "leg_id": "2026-w09-r1-quilan",
           "member": "Quilan",
           "text": "Ceedee over yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -886,6 +979,7 @@
           "leg_id": "2026-w09-r1-devon",
           "member": "Devon",
           "text": "Ollie TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -893,6 +987,7 @@
           "leg_id": "2026-w09-r1-brando",
           "member": "Brando",
           "text": "Jonah Coleman TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -900,6 +995,7 @@
           "leg_id": "2026-w09-r1-ethan",
           "member": "Ethan",
           "text": "Jettas 90+ rec yards",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -907,6 +1003,7 @@
           "leg_id": "2026-w09-r1-neil",
           "member": "Neil",
           "text": "Chiefs ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -914,6 +1011,7 @@
           "leg_id": "2026-w09-r1-nico",
           "member": "Nico",
           "text": "Broncos ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -921,6 +1019,7 @@
           "leg_id": "2026-w09-r1-will",
           "member": "Will",
           "text": "JJ td",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -928,6 +1027,7 @@
           "leg_id": "2026-w09-r1-aiden",
           "member": "Aiden",
           "text": "Bengals/Falcons under 52.5",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         }
@@ -946,6 +1046,7 @@
           "leg_id": "2026-w10-r1-billy",
           "member": "Billy",
           "text": "Chiefs ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -953,6 +1054,7 @@
           "leg_id": "2026-w10-r1-avery",
           "member": "Avery",
           "text": "Jsn anytime td",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -960,6 +1062,7 @@
           "leg_id": "2026-w10-r1-quilan",
           "member": "Quilan",
           "text": "Jettas over yards",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -967,6 +1070,7 @@
           "leg_id": "2026-w10-r1-devon",
           "member": "Devon",
           "text": "Vikings to cover",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -974,6 +1078,7 @@
           "leg_id": "2026-w10-r1-brando",
           "member": "Brando",
           "text": "JSN 100+ receiving yards",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -981,6 +1086,7 @@
           "leg_id": "2026-w10-r1-ethan",
           "member": "Ethan",
           "text": "Dj Moore 50+ receiving",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -988,6 +1094,7 @@
           "leg_id": "2026-w10-r1-neil",
           "member": "Neil",
           "text": "Seahawks ML",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -995,6 +1102,7 @@
           "leg_id": "2026-w10-r1-nico",
           "member": "Nico",
           "text": "Mendoza 1 passing TD",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         },
@@ -1002,6 +1110,7 @@
           "leg_id": "2026-w10-r1-will",
           "member": "Will",
           "text": "Bijan TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -1009,6 +1118,7 @@
           "leg_id": "2026-w10-r1-aiden",
           "member": "Aiden",
           "text": "Maye 1.5 passing td over",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         }
@@ -1027,6 +1137,7 @@
           "leg_id": "2026-w11-r1-billy",
           "member": "Billy",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1034,6 +1145,7 @@
           "leg_id": "2026-w11-r1-avery",
           "member": "Avery",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1041,6 +1153,7 @@
           "leg_id": "2026-w11-r1-quilan",
           "member": "Quilan",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1048,6 +1161,7 @@
           "leg_id": "2026-w11-r1-devon",
           "member": "Devon",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1055,6 +1169,7 @@
           "leg_id": "2026-w11-r1-brando",
           "member": "Brando",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1062,6 +1177,7 @@
           "leg_id": "2026-w11-r1-ethan",
           "member": "Ethan",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1069,6 +1185,7 @@
           "leg_id": "2026-w11-r1-neil",
           "member": "Neil",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1076,6 +1193,7 @@
           "leg_id": "2026-w11-r1-nico",
           "member": "Nico",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1083,6 +1201,7 @@
           "leg_id": "2026-w11-r1-will",
           "member": "Will",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1090,6 +1209,7 @@
           "leg_id": "2026-w11-r1-aiden",
           "member": "Aiden",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         }
@@ -1108,71 +1228,245 @@
           "leg_id": "2026-w12-r1-billy",
           "member": "Billy",
           "text": "Skatt td",
+          "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.88,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Cam Skattebo",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats",
+              "game": "NYG @ IND week 12"
+            },
+            "reasoning": "Skatt is read as Cam Skattebo. He played in week 12 and scored 0 touchdowns (53 rush yds, 10 rec yds), so the anytime TD missed."
+          }
         },
         {
           "leg_id": "2026-w12-r1-avery",
           "member": "Avery",
           "text": "Houston -7",
+          "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "spread",
+              "subject": "Houston Texans",
+              "stat": "margin",
+              "line": -7,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "BAL @ HOU week 12, HOU 26-23"
+            },
+            "reasoning": "Houston beat Baltimore 26-23, a margin of 3. That doesn't cover -7, since 3 - 7 = -4."
+          }
         },
         {
           "leg_id": "2026-w12-r1-quilan",
           "member": "Quilan",
           "text": "Cedarius over yards",
+          "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w12-r1-devon",
           "member": "Devon",
           "text": "Hubbard TD",
-          "result": null,
-          "graded_by": null
+          "verdict": "HIT",
+          "result": "W",
+          "graded_by": "agent",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.88,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Chuba Hubbard",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "Sleeper weekly stats via get_player_stats",
+              "game": "CAR @ TB, week 12"
+            },
+            "reasoning": "Chuba Hubbard (the only matching player) scored 3 touchdowns in week 12 against TB, so the anytime TD pick hit."
+          }
         },
         {
           "leg_id": "2026-w12-r1-brando",
           "member": "Brando",
           "text": "Nabers TD",
+          "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Malik Nabers",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "NYG @ IND week 12"
+            },
+            "reasoning": "Malik Nabers played in week 12 (NYG @ IND, final) and scored 0 touchdowns (4 rec, 77 yds), so the anytime TD pick missed."
+          }
         },
         {
           "leg_id": "2026-w12-r1-ethan",
           "member": "Ethan",
           "text": "Caleb Williams 280+ pass yds",
+          "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Caleb Williams",
+              "stat": "pass_yd",
+              "line": 279.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 345,
+              "source": "Sleeper weekly stats",
+              "game": "CHI @ DET week 12"
+            },
+            "reasoning": "Caleb Williams threw for 345 yards in week 12 (CHI @ DET, final), which is over the 279.5 line."
+          }
         },
         {
           "leg_id": "2026-w12-r1-neil",
           "member": "Neil",
           "text": "Cowboys ML",
+          "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Dallas Cowboys",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": -1,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "PHI @ DAL week 12, PHI 39 - DAL 38"
+            },
+            "reasoning": "Dallas lost 38-39 to Philadelphia in week 12, so the moneyline missed (margin -1)."
+          }
         },
         {
           "leg_id": "2026-w12-r1-nico",
           "member": "Nico",
           "text": "Bears ML",
+          "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Chicago Bears",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 4,
+              "source": "ESPN scoreboard",
+              "game": "CHI @ DET week 12, 39-35"
+            },
+            "reasoning": "The Bears beat the Lions 39-35 in week 12, so they won the game by 4 and the moneyline hits."
+          }
         },
         {
           "leg_id": "2026-w12-r1-will",
           "member": "Will",
           "text": "JJ 100+",
+          "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.95,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "JJ (ambiguous)",
+              "stat": "unknown",
+              "line": 99.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "resolve_player",
+              "game": "unknown"
+            },
+            "reasoning": "\"JJ\" could be Justin Jefferson, J.J. McCarthy, or others, and the stat isn't stated (100+ could be receiving, passing or rushing yards). I can't grade it without knowing which player and which stat."
+          }
         },
         {
           "leg_id": "2026-w12-r1-aiden",
           "member": "Aiden",
           "text": "Patriots ML",
-          "result": null,
-          "graded_by": null
+          "verdict": "HIT",
+          "result": "W",
+          "graded_by": "agent",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "New England Patriots",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 25,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "NE @ LAC week 12"
+            },
+            "reasoning": "The Patriots beat the Chargers 35-10 in week 12, so the moneyline pick won by 25."
+          }
         }
       ]
     },
@@ -1189,71 +1483,233 @@
           "leg_id": "2026-w12-r2-billy",
           "member": "Billy",
           "text": "Skatt over yards",
+          "verdict": "NEEDS_REVIEW",
           "result": null,
-          "graded_by": null
+          "graded_by": "agent",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w12-r2-avery",
           "member": "Avery",
           "text": "Houston -7",
+          "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "spread",
+              "subject": "Houston Texans",
+              "stat": "margin",
+              "line": -7,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "BAL @ HOU week 12, HOU 26-23"
+            },
+            "reasoning": "Houston beat Baltimore 26-23, a margin of 3. That doesn't cover -7, since 3 - 7 = -4."
+          }
         },
         {
           "leg_id": "2026-w12-r2-quilan",
           "member": "Quilan",
           "text": "Zay flowers over yards",
+          "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w12-r2-devon",
           "member": "Devon",
           "text": "Hubbard TD",
-          "result": null,
-          "graded_by": null
+          "verdict": "HIT",
+          "result": "W",
+          "graded_by": "agent",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.88,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Chuba Hubbard",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "Sleeper weekly stats via get_player_stats",
+              "game": "CAR @ TB, week 12"
+            },
+            "reasoning": "Chuba Hubbard (the only matching player) scored 3 touchdowns in week 12 against TB, so the anytime TD pick hit."
+          }
         },
         {
           "leg_id": "2026-w12-r2-brando",
           "member": "Brando",
           "text": "Josh Cameron over 75+ receiving yards",
+          "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.95,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Josh Cameron",
+              "stat": "rec_yd",
+              "line": 74.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 58,
+              "source": "Sleeper weekly stats",
+              "game": "TEN @ JAX week 12"
+            },
+            "reasoning": "\"75+\" means at least 75 receiving yards. Josh Cameron had 58 receiving yards in week 12, so the pick missed."
+          }
         },
         {
           "leg_id": "2026-w12-r2-ethan",
           "member": "Ethan",
           "text": "Titans +13.5",
+          "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "spread",
+              "subject": "Tennessee Titans",
+              "stat": "margin",
+              "line": 13.5,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": -17,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "TEN @ JAX week 12, 20-37"
+            },
+            "reasoning": "Titans lost 20-37 at Jacksonville, a margin of -17. With +13.5 that is -3.5, so they did not cover."
+          }
         },
         {
           "leg_id": "2026-w12-r2-neil",
           "member": "Neil",
           "text": "Giants ML",
+          "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "New York Giants",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "game": "NYG @ IND week 12",
+              "source": "ESPN scoreboard",
+              "value": 4
+            },
+            "reasoning": "The Giants beat the Colts 34-30 in week 12, so the moneyline pick won by 4."
+          }
         },
         {
           "leg_id": "2026-w12-r2-nico",
           "member": "Nico",
           "text": "jt over",
+          "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w12-r2-will",
           "member": "Will",
           "text": "Jj 100+",
+          "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.95,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Unknown (JJ)",
+              "stat": "unknown",
+              "line": 99.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "resolve_player",
+              "game": "week 12"
+            },
+            "reasoning": "\"Jj\" is ambiguous: it could be J.J. McCarthy, Justin Jefferson or Jerry Jeudy, among others. The stat isn't stated either, so 100+ could be passing, rushing or receiving yards."
+          }
         },
         {
           "leg_id": "2026-w12-r2-aiden",
           "member": "Aiden",
           "text": "Pats moneyline",
+          "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "New England Patriots",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 25,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "NE @ LAC week 12, final 35-10"
+            },
+            "reasoning": "The Patriots beat the Chargers 35-10 in week 12, a margin of +25, so the moneyline hits."
+          }
         }
       ]
     },
@@ -1265,11 +1721,13 @@
       "paid_by": "Will",
       "odds": null,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Avery",
       "legs": [
         {
           "leg_id": "2026-w13-r1-billy",
           "member": "Billy",
           "text": "C ROD TD",
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1277,6 +1735,7 @@
           "leg_id": "2026-w13-r1-avery",
           "member": "Avery",
           "text": "Chicago -3",
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1284,6 +1743,7 @@
           "leg_id": "2026-w13-r1-quilan",
           "member": "Quilan",
           "text": "Devonta smith over hard",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -1291,6 +1751,7 @@
           "leg_id": "2026-w13-r1-devon",
           "member": "Devon",
           "text": "Joe Milton over passing TD's",
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1298,6 +1759,7 @@
           "leg_id": "2026-w13-r1-brando",
           "member": "Brando",
           "text": "Nabers over reviving yards",
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1305,6 +1767,7 @@
           "leg_id": "2026-w13-r1-ethan",
           "member": "Ethan",
           "text": "Golden over yards",
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1312,6 +1775,7 @@
           "leg_id": "2026-w13-r1-neil",
           "member": "Neil",
           "text": "Bucky Irving TD",
+          "verdict": "HIT",
           "result": "W",
           "graded_by": "human"
         },
@@ -1319,6 +1783,7 @@
           "leg_id": "2026-w13-r1-nico",
           "member": "Nico",
           "text": "Bears ML",
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1326,6 +1791,7 @@
           "leg_id": "2026-w13-r1-will",
           "member": "Will",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1333,6 +1799,7 @@
           "leg_id": "2026-w13-r1-aiden",
           "member": "Aiden",
           "text": "Bengals ML",
+          "verdict": "MISS",
           "result": "L",
           "graded_by": "human"
         }
@@ -1351,6 +1818,7 @@
           "leg_id": "2026-w14-r1-billy",
           "member": "Billy",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1358,6 +1826,7 @@
           "leg_id": "2026-w14-r1-avery",
           "member": "Avery",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1365,6 +1834,7 @@
           "leg_id": "2026-w14-r1-quilan",
           "member": "Quilan",
           "text": "Aaron jones over yards",
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1372,6 +1842,7 @@
           "leg_id": "2026-w14-r1-devon",
           "member": "Devon",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1379,6 +1850,7 @@
           "leg_id": "2026-w14-r1-brando",
           "member": "Brando",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1386,6 +1858,7 @@
           "leg_id": "2026-w14-r1-ethan",
           "member": "Ethan",
           "text": "Bowers TD",
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1393,6 +1866,7 @@
           "leg_id": "2026-w14-r1-neil",
           "member": "Neil",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1400,6 +1874,7 @@
           "leg_id": "2026-w14-r1-nico",
           "member": "Nico",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1407,6 +1882,7 @@
           "leg_id": "2026-w14-r1-will",
           "member": "Will",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1414,6 +1890,7 @@
           "leg_id": "2026-w14-r1-aiden",
           "member": "Aiden",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         }
@@ -1432,6 +1909,7 @@
           "leg_id": "2026-w15-r1-billy",
           "member": "Billy",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1439,6 +1917,7 @@
           "leg_id": "2026-w15-r1-avery",
           "member": "Avery",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1446,6 +1925,7 @@
           "leg_id": "2026-w15-r1-quilan",
           "member": "Quilan",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1453,6 +1933,7 @@
           "leg_id": "2026-w15-r1-devon",
           "member": "Devon",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1460,6 +1941,7 @@
           "leg_id": "2026-w15-r1-brando",
           "member": "Brando",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1467,6 +1949,7 @@
           "leg_id": "2026-w15-r1-ethan",
           "member": "Ethan",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1474,6 +1957,7 @@
           "leg_id": "2026-w15-r1-neil",
           "member": "Neil",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1481,6 +1965,7 @@
           "leg_id": "2026-w15-r1-nico",
           "member": "Nico",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1488,6 +1973,7 @@
           "leg_id": "2026-w15-r1-will",
           "member": "Will",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1495,6 +1981,7 @@
           "leg_id": "2026-w15-r1-aiden",
           "member": "Aiden",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         }
@@ -1513,6 +2000,7 @@
           "leg_id": "2026-w16-r1-billy",
           "member": "Billy",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1520,6 +2008,7 @@
           "leg_id": "2026-w16-r1-avery",
           "member": "Avery",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1527,6 +2016,7 @@
           "leg_id": "2026-w16-r1-quilan",
           "member": "Quilan",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1534,6 +2024,7 @@
           "leg_id": "2026-w16-r1-devon",
           "member": "Devon",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1541,6 +2032,7 @@
           "leg_id": "2026-w16-r1-brando",
           "member": "Brando",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1548,6 +2040,7 @@
           "leg_id": "2026-w16-r1-ethan",
           "member": "Ethan",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1555,6 +2048,7 @@
           "leg_id": "2026-w16-r1-neil",
           "member": "Neil",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1562,6 +2056,7 @@
           "leg_id": "2026-w16-r1-nico",
           "member": "Nico",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1569,6 +2064,7 @@
           "leg_id": "2026-w16-r1-will",
           "member": "Will",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1576,6 +2072,7 @@
           "leg_id": "2026-w16-r1-aiden",
           "member": "Aiden",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         }
@@ -1594,6 +2091,7 @@
           "leg_id": "2026-w17-r1-billy",
           "member": "Billy",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1601,6 +2099,7 @@
           "leg_id": "2026-w17-r1-avery",
           "member": "Avery",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1608,6 +2107,7 @@
           "leg_id": "2026-w17-r1-quilan",
           "member": "Quilan",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1615,6 +2115,7 @@
           "leg_id": "2026-w17-r1-devon",
           "member": "Devon",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1622,6 +2123,7 @@
           "leg_id": "2026-w17-r1-brando",
           "member": "Brando",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1629,6 +2131,7 @@
           "leg_id": "2026-w17-r1-ethan",
           "member": "Ethan",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1636,6 +2139,7 @@
           "leg_id": "2026-w17-r1-neil",
           "member": "Neil",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1643,6 +2147,7 @@
           "leg_id": "2026-w17-r1-nico",
           "member": "Nico",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1650,6 +2155,7 @@
           "leg_id": "2026-w17-r1-will",
           "member": "Will",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         },
@@ -1657,6 +2163,7 @@
           "leg_id": "2026-w17-r1-aiden",
           "member": "Aiden",
           "text": null,
+          "verdict": null,
           "result": null,
           "graded_by": null
         }

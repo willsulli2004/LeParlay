@@ -11,11 +11,15 @@ Sheet formulas being copied:
 
 
 def round_status(legs, legs_per_round=10):
-    """HIT = every leg won, MISS = any leg lost, otherwise PENDING. Blank is not a loss."""
-    results = [leg["result"] for leg in legs]
-    if "L" in results:
+    """HIT = every leg settled with no loss, MISS = any leg lost, otherwise PENDING.
+
+    Blank is not a loss. A PUSH or VOID leg is settled but is not a win or a loss.
+    """
+    if any(leg["result"] == "L" for leg in legs):
         return "MISS"
-    if results.count("W") == legs_per_round:
+    wins = sum(1 for leg in legs if leg["result"] == "W")
+    neutral = sum(1 for leg in legs if leg.get("verdict") in ("PUSH", "VOID"))
+    if wins and wins + neutral == legs_per_round:
         return "HIT"
     return "PENDING"
 

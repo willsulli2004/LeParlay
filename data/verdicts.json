@@ -1,0 +1,718 @@
+{
+  "2026-w12-r1-aiden": {
+    "leg_id": "2026-w12-r1-aiden",
+    "week": 12,
+    "raw_text": "Patriots ML",
+    "parsed": {
+      "type": "moneyline",
+      "subject": "New England Patriots",
+      "stat": "margin",
+      "line": 0,
+      "direction": "win"
+    },
+    "verdict": "HIT",
+    "confidence": 0.97,
+    "evidence": {
+      "value": 25,
+      "source": "ESPN scoreboard via get_game_result",
+      "game": "NE @ LAC week 12"
+    },
+    "reasoning": "The Patriots beat the Chargers 35-10 in week 12, so the moneyline pick won by 25.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Patriots"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "NE",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r1-avery": {
+    "leg_id": "2026-w12-r1-avery",
+    "week": 12,
+    "raw_text": "Houston -7",
+    "parsed": {
+      "type": "spread",
+      "subject": "Houston Texans",
+      "stat": "margin",
+      "line": -7,
+      "direction": "cover"
+    },
+    "verdict": "MISS",
+    "confidence": 0.96,
+    "evidence": {
+      "value": 3,
+      "source": "ESPN scoreboard via get_game_result",
+      "game": "BAL @ HOU week 12, HOU 26-23"
+    },
+    "reasoning": "Houston beat Baltimore 26-23, a margin of 3. That doesn't cover -7, since 3 - 7 = -4.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Houston"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "HOU",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r1-billy": {
+    "leg_id": "2026-w12-r1-billy",
+    "week": 12,
+    "raw_text": "Skatt td",
+    "parsed": {
+      "type": "player_td",
+      "subject": "Cam Skattebo",
+      "stat": "anytime_td",
+      "line": 0.5,
+      "direction": "over"
+    },
+    "verdict": "MISS",
+    "confidence": 0.88,
+    "evidence": {
+      "value": 0,
+      "source": "Sleeper weekly stats",
+      "game": "NYG @ IND week 12"
+    },
+    "reasoning": "Skatt is read as Cam Skattebo. He played in week 12 and scored 0 touchdowns (53 rush yds, 10 rec yds), so the anytime TD missed.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Skatt"
+        }
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Cam Skattebo"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "12481",
+          "week": 12
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "NYG",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r1-brando": {
+    "leg_id": "2026-w12-r1-brando",
+    "week": 12,
+    "raw_text": "Nabers TD",
+    "parsed": {
+      "type": "player_td",
+      "subject": "Malik Nabers",
+      "stat": "anytime_td",
+      "line": 0.5,
+      "direction": "over"
+    },
+    "verdict": "MISS",
+    "confidence": 0.93,
+    "evidence": {
+      "value": 0,
+      "source": "Sleeper weekly stats (anytime_tds)",
+      "game": "NYG @ IND week 12"
+    },
+    "reasoning": "Malik Nabers played in week 12 (NYG @ IND, final) and scored 0 touchdowns (4 rec, 77 yds), so the anytime TD pick missed.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Nabers"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "11632",
+          "week": 12
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "NYG",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r1-devon": {
+    "leg_id": "2026-w12-r1-devon",
+    "week": 12,
+    "raw_text": "Hubbard TD",
+    "parsed": {
+      "type": "player_td",
+      "subject": "Chuba Hubbard",
+      "stat": "anytime_td",
+      "line": 0.5,
+      "direction": "over"
+    },
+    "verdict": "HIT",
+    "confidence": 0.88,
+    "evidence": {
+      "value": 3,
+      "source": "Sleeper weekly stats via get_player_stats",
+      "game": "CAR @ TB, week 12"
+    },
+    "reasoning": "Chuba Hubbard (the only matching player) scored 3 touchdowns in week 12 against TB, so the anytime TD pick hit.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Hubbard"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "7594",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r1-ethan": {
+    "leg_id": "2026-w12-r1-ethan",
+    "week": 12,
+    "raw_text": "Caleb Williams 280+ pass yds",
+    "parsed": {
+      "type": "player_over_under",
+      "subject": "Caleb Williams",
+      "stat": "pass_yd",
+      "line": 279.5,
+      "direction": "over"
+    },
+    "verdict": "HIT",
+    "confidence": 0.97,
+    "evidence": {
+      "value": 345,
+      "source": "Sleeper weekly stats",
+      "game": "CHI @ DET week 12"
+    },
+    "reasoning": "Caleb Williams threw for 345 yards in week 12 (CHI @ DET, final), which is over the 279.5 line.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Caleb Williams"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "11560",
+          "week": 12
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "CHI",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r1-neil": {
+    "leg_id": "2026-w12-r1-neil",
+    "week": 12,
+    "raw_text": "Cowboys ML",
+    "parsed": {
+      "type": "moneyline",
+      "subject": "Dallas Cowboys",
+      "stat": "margin",
+      "line": 0,
+      "direction": "win"
+    },
+    "verdict": "MISS",
+    "confidence": 0.97,
+    "evidence": {
+      "value": -1,
+      "source": "ESPN scoreboard via get_game_result",
+      "game": "PHI @ DAL week 12, PHI 39 - DAL 38"
+    },
+    "reasoning": "Dallas lost 38-39 to Philadelphia in week 12, so the moneyline missed (margin -1).",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Cowboys"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "DAL",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r1-nico": {
+    "leg_id": "2026-w12-r1-nico",
+    "week": 12,
+    "raw_text": "Bears ML",
+    "parsed": {
+      "type": "moneyline",
+      "subject": "Chicago Bears",
+      "stat": "margin",
+      "line": 0,
+      "direction": "win"
+    },
+    "verdict": "HIT",
+    "confidence": 0.97,
+    "evidence": {
+      "value": 4,
+      "source": "ESPN scoreboard",
+      "game": "CHI @ DET week 12, 39-35"
+    },
+    "reasoning": "The Bears beat the Lions 39-35 in week 12, so they won the game by 4 and the moneyline hits.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Bears"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "CHI",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r1-quilan": {
+    "leg_id": "2026-w12-r1-quilan",
+    "week": 12,
+    "raw_text": "Cedarius over yards",
+    "parsed": null,
+    "verdict": "NEEDS_REVIEW",
+    "confidence": 0.0,
+    "evidence": {
+      "value": null,
+      "source": "",
+      "game": ""
+    },
+    "reasoning": "no line recorded"
+  },
+  "2026-w12-r1-will": {
+    "leg_id": "2026-w12-r1-will",
+    "week": 12,
+    "raw_text": "JJ 100+",
+    "parsed": {
+      "type": "player_over_under",
+      "subject": "JJ (ambiguous)",
+      "stat": "unknown",
+      "line": 99.5,
+      "direction": "over"
+    },
+    "verdict": "NEEDS_REVIEW",
+    "confidence": 0.95,
+    "evidence": {
+      "value": null,
+      "source": "resolve_player",
+      "game": "unknown"
+    },
+    "reasoning": "\"JJ\" could be Justin Jefferson, J.J. McCarthy, or others, and the stat isn't stated (100+ could be receiving, passing or rushing yards). I can't grade it without knowing which player and which stat.",
+    "tool_calls": [
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "JJ"
+        }
+      },
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r2-aiden": {
+    "leg_id": "2026-w12-r2-aiden",
+    "week": 12,
+    "raw_text": "Pats moneyline",
+    "parsed": {
+      "type": "moneyline",
+      "subject": "New England Patriots",
+      "stat": "margin",
+      "line": 0,
+      "direction": "win"
+    },
+    "verdict": "HIT",
+    "confidence": 0.97,
+    "evidence": {
+      "value": 25,
+      "source": "ESPN scoreboard via get_game_result",
+      "game": "NE @ LAC week 12, final 35-10"
+    },
+    "reasoning": "The Patriots beat the Chargers 35-10 in week 12, a margin of +25, so the moneyline hits.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Pats"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "NE",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r2-avery": {
+    "leg_id": "2026-w12-r2-avery",
+    "week": 12,
+    "raw_text": "Houston -7",
+    "parsed": {
+      "type": "spread",
+      "subject": "Houston Texans",
+      "stat": "margin",
+      "line": -7,
+      "direction": "cover"
+    },
+    "verdict": "MISS",
+    "confidence": 0.96,
+    "evidence": {
+      "value": 3,
+      "source": "ESPN scoreboard via get_game_result",
+      "game": "BAL @ HOU week 12, HOU 26-23"
+    },
+    "reasoning": "Houston beat Baltimore 26-23, a margin of 3. That doesn't cover -7, since 3 - 7 = -4.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Houston"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "HOU",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r2-billy": {
+    "leg_id": "2026-w12-r2-billy",
+    "week": 12,
+    "raw_text": "Skatt over yards",
+    "parsed": null,
+    "verdict": "NEEDS_REVIEW",
+    "confidence": 0.0,
+    "evidence": {
+      "value": null,
+      "source": "",
+      "game": ""
+    },
+    "reasoning": "no line recorded"
+  },
+  "2026-w12-r2-brando": {
+    "leg_id": "2026-w12-r2-brando",
+    "week": 12,
+    "raw_text": "Josh Cameron over 75+ receiving yards",
+    "parsed": {
+      "type": "player_over_under",
+      "subject": "Josh Cameron",
+      "stat": "rec_yd",
+      "line": 74.5,
+      "direction": "over"
+    },
+    "verdict": "MISS",
+    "confidence": 0.95,
+    "evidence": {
+      "value": 58,
+      "source": "Sleeper weekly stats",
+      "game": "TEN @ JAX week 12"
+    },
+    "reasoning": "\"75+\" means at least 75 receiving yards. Josh Cameron had 58 receiving yards in week 12, so the pick missed.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Josh Cameron"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "13394",
+          "week": 12
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "JAX",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r2-devon": {
+    "leg_id": "2026-w12-r2-devon",
+    "week": 12,
+    "raw_text": "Hubbard TD",
+    "parsed": {
+      "type": "player_td",
+      "subject": "Chuba Hubbard",
+      "stat": "anytime_td",
+      "line": 0.5,
+      "direction": "over"
+    },
+    "verdict": "HIT",
+    "confidence": 0.88,
+    "evidence": {
+      "value": 3,
+      "source": "Sleeper weekly stats via get_player_stats",
+      "game": "CAR @ TB, week 12"
+    },
+    "reasoning": "Chuba Hubbard (the only matching player) scored 3 touchdowns in week 12 against TB, so the anytime TD pick hit.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Hubbard"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "7594",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r2-ethan": {
+    "leg_id": "2026-w12-r2-ethan",
+    "week": 12,
+    "raw_text": "Titans +13.5",
+    "parsed": {
+      "type": "spread",
+      "subject": "Tennessee Titans",
+      "stat": "margin",
+      "line": 13.5,
+      "direction": "cover"
+    },
+    "verdict": "MISS",
+    "confidence": 0.96,
+    "evidence": {
+      "value": -17,
+      "source": "ESPN scoreboard via get_game_result",
+      "game": "TEN @ JAX week 12, 20-37"
+    },
+    "reasoning": "Titans lost 20-37 at Jacksonville, a margin of -17. With +13.5 that is -3.5, so they did not cover.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Titans"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "TEN",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r2-neil": {
+    "leg_id": "2026-w12-r2-neil",
+    "week": 12,
+    "raw_text": "Giants ML",
+    "parsed": {
+      "type": "moneyline",
+      "subject": "New York Giants",
+      "stat": "margin",
+      "line": 0,
+      "direction": "win"
+    },
+    "verdict": "HIT",
+    "confidence": 0.97,
+    "evidence": {
+      "game": "NYG @ IND week 12",
+      "source": "ESPN scoreboard",
+      "value": 4
+    },
+    "reasoning": "The Giants beat the Colts 34-30 in week 12, so the moneyline pick won by 4.",
+    "tool_calls": [
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      },
+      {
+        "tool": "resolve_team",
+        "input": {
+          "name_text": "Giants"
+        }
+      },
+      {
+        "tool": "get_game_result",
+        "input": {
+          "team": "NYG",
+          "week": 12
+        }
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  },
+  "2026-w12-r2-nico": {
+    "leg_id": "2026-w12-r2-nico",
+    "week": 12,
+    "raw_text": "jt over",
+    "parsed": null,
+    "verdict": "NEEDS_REVIEW",
+    "confidence": 0.0,
+    "evidence": {
+      "value": null,
+      "source": "",
+      "game": ""
+    },
+    "reasoning": "no line recorded"
+  },
+  "2026-w12-r2-quilan": {
+    "leg_id": "2026-w12-r2-quilan",
+    "week": 12,
+    "raw_text": "Zay flowers over yards",
+    "parsed": null,
+    "verdict": "NEEDS_REVIEW",
+    "confidence": 0.0,
+    "evidence": {
+      "value": null,
+      "source": "",
+      "game": ""
+    },
+    "reasoning": "no line recorded"
+  },
+  "2026-w12-r2-will": {
+    "leg_id": "2026-w12-r2-will",
+    "week": 12,
+    "raw_text": "Jj 100+",
+    "parsed": {
+      "type": "player_over_under",
+      "subject": "Unknown (JJ)",
+      "stat": "unknown",
+      "line": 99.5,
+      "direction": "over"
+    },
+    "verdict": "NEEDS_REVIEW",
+    "confidence": 0.95,
+    "evidence": {
+      "value": null,
+      "source": "resolve_player",
+      "game": "week 12"
+    },
+    "reasoning": "\"Jj\" is ambiguous: it could be J.J. McCarthy, Justin Jefferson or Jerry Jeudy, among others. The stat isn't stated either, so 100+ could be passing, rushing or receiving yards.",
+    "tool_calls": [
+      {
+        "tool": "resolve_player",
+        "input": {
+          "name_text": "Jj"
+        }
+      },
+      {
+        "tool": "get_nfl_state",
+        "input": {}
+      }
+    ],
+    "model": "claude-sonnet-5-5"
+  }
+}

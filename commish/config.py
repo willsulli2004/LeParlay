@@ -25,3 +25,17 @@ LEGS_PER_ROUND = 10
 # Optional: the Google Sheet's id (the long string in its URL). When set,
 # import-sheet downloads a fresh copy first, so nothing is downloaded by hand.
 SHEET_ID = os.getenv("SHEET_ID") or ""
+
+# --- Agent settings ---
+SLEEPER_LEAGUE_ID = os.getenv("SLEEPER_LEAGUE_ID") or ""
+MODEL = os.getenv("COMMISH_MODEL") or "claude-sonnet-5-5"
+# Verdicts the agent is less sure of than this go to human review.
+CONFIDENCE_THRESHOLD = 0.75
+MAX_AGENT_TURNS = 10  # safety stop for the tool-use loop
+
+# Committed, hand-editable data used by the agent
+MEMBERS_JSON = ROOT / "data" / "members.json"      # Sleeper roster id -> member
+ALIASES = ROOT / "data" / "aliases.json"           # nickname -> player
+VERDICTS = ROOT / "data" / "verdicts.json"         # what the agent decided
+OVERRIDES = ROOT / "data" / "overrides.json"       # my review decisions (beat the agent)
+WEEK_RESULTS = ROOT / "data" / "week_results.json" # lowest fantasy scorer per week

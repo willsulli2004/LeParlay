@@ -59,3 +59,7 @@ Decisions, dead ends, bugs and things the AI got wrong, newest at the bottom.
   The CLI now switches stdout to UTF-8.
 - One test failed on first run, and the bug was in the AI-written test helper,
   not the importer: it silently dropped the bad "?" result the test was about.
+- First Pages deploy failed: the AI wrote the workflow with action versions from
+  memory (`upload-pages-artifact@v3`, `deploy-pages@v4`) and they were out of
+  date, so the deploy step couldn't find the uploaded artifact. Fixed by looking
+  up the current releases (v5) instead of guessing.

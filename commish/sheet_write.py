@@ -5,9 +5,10 @@ Rules it enforces:
   - Nothing is written until I type "yes".
   - Just before writing, each cell is read back from the live sheet. If any
     cell no longer holds what the plan expected, nothing at all is written.
-  - A result in column C is only ever changed by fix-results, and only to a
-    value listed in data/result_corrections.json, a file I review by hand.
-    The agent's own verdicts can never reach column C.
+  - An existing result in column C is only ever changed by fix-results, and
+    only to a value listed in data/result_corrections.json, which I review by hand.
+  - push-grades fills in BLANK result cells with the agent's verdicts (or my
+    review decisions). It can never replace a result that is already there.
 
 Access is through a Google service account whose key file is gitignored.
 Setup steps: docs/SHEET_WRITE_SETUP.md
@@ -61,6 +62,37 @@ def plan_overhaul(parsed, current):
         if old != new:
             changes.append(change("Leaderboard", cell, old, new, "Correct = W + P + V"))
     return changes, dropdown_ranges
+
+
+VERDICT_TO_LETTER = {"HIT": "W", "MISS": "L", "PUSH": "P", "VOID": "V"}
+
+
+def plan_grade_push(parsed, verdicts, overrides, week):
+    """Plan writing grades into the week's blank Result cells.
+
+    Returns (changes, pushed, waiting). pushed maps leg id -> {"result", "by"}
+    for the record of who graded what. waiting lists legs still needing review.
+    A cell that already holds a result is never included.
+    """
+    changes, pushed, waiting = [], {}, []
+    for rnd in parsed["rounds"]:
+        if rnd["week"] != week:
+            continue
+        for leg in rnd["legs"]:
+            if not leg["raw_text"] or leg["result"]:
+                continue  # no pick, or a result is already there: leave it alone
+            override = overrides.get(leg["leg_id"])
+            verdict = override["verdict"] if override else verdicts.get(leg["leg_id"], {}).get("verdict")
+            if verdict not in VERDICT_TO_LETTER:
+                waiting.append(f"{rnd['round_label']} {leg['member']} ({leg['raw_text']}): "
+                               + ("needs review" if verdict else "not graded yet"))
+                continue
+            by = "review" if override else "agent"
+            letter = VERDICT_TO_LETTER[verdict]
+            changes.append(change("Picks", f"C{leg['row']}", None, letter,
+                                  f"{rnd['round_label']} {leg['member']} ({leg['raw_text']}): {verdict}, graded by {by}"))
+            pushed[leg["leg_id"]] = {"result": letter, "by": by}
+    return changes, pushed, waiting
 
 
 def plan_result_fixes(parsed, corrections):

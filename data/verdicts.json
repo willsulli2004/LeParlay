@@ -5996,37 +5996,44 @@
   "2026-w13-r1-nico": {
     "leg_id": "2026-w13-r1-nico",
     "week": 13,
-    "raw_text": "Bears ML",
+    "raw_text": "JSN TD",
     "parsed": {
-      "type": "moneyline",
-      "subject": "Chicago Bears",
-      "stat": "margin",
-      "line": 0,
-      "direction": "win"
+      "type": "player_td",
+      "subject": "Jaxon Smith-Njigba",
+      "stat": "anytime_td",
+      "line": 0.5,
+      "direction": "over"
     },
-    "verdict": "HIT",
-    "confidence": 0.97,
+    "verdict": "MISS",
+    "confidence": 0.93,
     "evidence": {
-      "value": 18,
-      "source": "ESPN scoreboard via get_game_result",
-      "game": "JAX @ CHI week 13"
+      "value": 0,
+      "source": "Sleeper weekly stats (anytime_tds)",
+      "game": "DAL @ SEA week 13"
     },
-    "reasoning": "Bears beat the Jaguars 27-9 in week 13, a margin of +18, so the moneyline hits.",
+    "reasoning": "Jaxon Smith-Njigba played in week 13 (DAL @ SEA, final) and scored 0 touchdowns. He had 2 catches for 32 yards.",
     "tool_calls": [
       {
         "tool": "get_nfl_state",
         "input": {}
       },
       {
-        "tool": "resolve_team",
+        "tool": "resolve_player",
         "input": {
-          "name_text": "Bears"
+          "name_text": "Jaxon Smith-Njigba"
+        }
+      },
+      {
+        "tool": "get_player_stats",
+        "input": {
+          "player_id": "9488",
+          "week": 13
         }
       },
       {
         "tool": "get_game_result",
         "input": {
-          "team": "CHI",
+          "team": "SEA",
           "week": 13
         }
       }

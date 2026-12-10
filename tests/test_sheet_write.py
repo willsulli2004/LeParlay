@@ -156,6 +156,34 @@ def test_result_fixes_come_only_from_the_reviewed_file():
     assert sheet_write.plan_result_fixes(parsed, corrections)[0] == []
 
 
+def test_grade_push_only_fills_blank_cells():
+    rnd = make_round()
+    for leg, result in zip(rnd["legs"], [None, "L", None]):
+        leg["leg_id"] = "2026-w05-r1-" + leg["member"].lower()
+        leg["result"] = result
+    verdicts = {"2026-w05-r1-billy": {"verdict": "HIT"},
+                "2026-w05-r1-avery": {"verdict": "HIT"},        # sheet already says L: untouched
+                "2026-w05-r1-quilan": {"verdict": "NEEDS_REVIEW"}}
+    changes, pushed, waiting = sheet_write.plan_grade_push({"rounds": [rnd]}, verdicts, {}, 5)
+    assert [(c["cell"], c["old"], c["new"]) for c in changes] == [("C58", None, "W")]
+    assert pushed == {"2026-w05-r1-billy": {"result": "W", "by": "agent"}}
+    assert len(waiting) == 1 and "needs review" in waiting[0]
+    # My review decision fills the cell the agent would not, and gets the credit.
+    changes, pushed, waiting = sheet_write.plan_grade_push(
+        {"rounds": [rnd]}, verdicts, {"2026-w05-r1-quilan": {"verdict": "VOID"}}, 5)
+    assert ("C60", None, "V") in [(c["cell"], c["old"], c["new"]) for c in changes] and waiting == []
+    assert pushed["2026-w05-r1-quilan"] == {"result": "V", "by": "review"}
+    assert sheet_write.plan_grade_push({"rounds": [rnd]}, verdicts, {}, 6)[0] == []  # other weeks untouched
+
+
+def test_pushed_grades_keep_their_credit_until_a_human_changes_them():
+    from commish import sheet
+    pushed = {"result": "W", "by": "agent"}
+    assert sheet.final_verdict({"result": "W"}, {"verdict": "HIT"}, None, pushed) == ("HIT", "agent")
+    # Someone changed the cell to L by hand afterwards: now it is a human result.
+    assert sheet.final_verdict({"result": "L"}, {"verdict": "HIT"}, None, pushed) == ("MISS", "human")
+
+
 def test_live_check_treats_numbers_and_blanks_sensibly():
     assert sheet_write._same(43166, "43166") and sheet_write._same("", None)
     assert not sheet_write._same("W", "L")

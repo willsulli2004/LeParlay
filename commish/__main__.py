@@ -23,6 +23,7 @@ def build_site(show_details=False):
         verdicts=grading.load_json(config.VERDICTS),
         overrides=grading.load_json(config.OVERRIDES),
         week_results=grading.load_json(config.WEEK_RESULTS),
+        pushed_grades=grading.load_json(config.PUSHED_GRADES),
     )
     config.SITE_DATA.mkdir(parents=True, exist_ok=True)
     config.SEASON_JSON.write_text(json.dumps(season, indent=2, ensure_ascii=False) + "\n",
@@ -87,6 +88,9 @@ def cmd_grade(args):
     grading.grade_week(args.week, include_graded=args.include_graded, fresh=args.fresh)
     print()
     build_site()
+    if args.push:
+        print()
+        push_grades(args.week)
 
 
 def cmd_review(args):
@@ -129,6 +133,34 @@ def cmd_sheet_overhaul(args):
         sheet_write.apply_changes(changes, dropdowns)
     else:
         print("Nothing written.")
+
+
+def push_grades(week, dry_run=False):
+    """Write the week's grades into the sheet's blank Result cells, after showing the plan."""
+    parsed = fresh_sheet()
+    changes, pushed, waiting = sheet_write.plan_grade_push(
+        parsed, grading.load_json(config.VERDICTS), grading.load_json(config.OVERRIDES), week)
+    print(f"Week {week}: {len(changes)} blank result(s) to fill in:")
+    sheet_write.print_plan(changes)
+    for line in waiting:
+        print("  left blank:", line)
+    if not changes:
+        print("Nothing to write.")
+    elif dry_run:
+        print("\nDry run: nothing written.")
+    elif sheet_write.confirm(len(changes)):
+        sheet_write.apply_changes(changes)
+        record = grading.load_json(config.PUSHED_GRADES)
+        record.update(pushed)
+        grading.save_json(config.PUSHED_GRADES, dict(sorted(record.items())))
+        sheet.download_sheet()  # pull the sheet back so the site matches it
+        build_site()
+    else:
+        print("Nothing written.")
+
+
+def cmd_push_grades(args):
+    push_grades(week_number(args.week), dry_run=args.dry_run)
 
 
 def cmd_fix_results(args):
@@ -230,6 +262,8 @@ def main():
     p = commands.add_parser("grade", help="run the agent on a week's ungraded legs")
     p.add_argument("--week", required=True, help='a week number, or "last" for the latest finished week')
     p.add_argument("--download", action="store_true", help="download the Google Sheet first")
+    p.add_argument("--push", action="store_true",
+                   help="then write the grades into the sheet's blank Result cells (asks first)")
     p.add_argument("--include-graded", action="store_true",
                    help="also grade legs a human already graded (the human result still wins)")
     p.add_argument("--fresh", action="store_true", help="ignore cached verdicts and ask the model again")
@@ -251,6 +285,11 @@ def main():
     p = commands.add_parser("sheet-overhaul", help="one-time: add P/V to the Google Sheet's dropdown and formulas")
     p.add_argument("--dry-run", action="store_true", help="show the plan and stop")
     p.set_defaults(func=cmd_sheet_overhaul)
+
+    p = commands.add_parser("push-grades", help="write a week's grades into the sheet's blank Result cells")
+    p.add_argument("--week", required=True, help='a week number, or "last"')
+    p.add_argument("--dry-run", action="store_true", help="show the plan and stop")
+    p.set_defaults(func=cmd_push_grades)
 
     p = commands.add_parser("fix-results", help="apply my reviewed result corrections to the Google Sheet")
     p.add_argument("--dry-run", action="store_true", help="show the plan and stop")

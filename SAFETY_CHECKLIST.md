@@ -67,6 +67,7 @@ made-up example address (`commish@leparlay-123456.iam.gserviceaccount.com`).
 |---|---|
 | Moves money, places bets, sends messages | No. None of that exists in the code |
 | Can change a human's W/L by itself | No. Only `fix-results` can, and only from a hand-reviewed file |
+| Can write its own grades to the sheet | Only into blank Result cells, through `push-grades`, after the plan is shown and approved |
 | Writes to the Google Sheet without showing the plan | No. Every write prints the plan and waits for "yes" |
 | Guesses when a pick has no line | No. It is marked "no line recorded" before the model is called |
 

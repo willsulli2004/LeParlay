@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "data_updated": "2026-12-10T23:03:22Z",
+  "data_updated": "2026-12-10T23:11:12Z",
   "buy_in": 10,
   "members": [
     "Billy",
@@ -16,16 +16,6 @@
   ],
   "leaderboard": [
     {
-      "member": "Nico",
-      "correct": 11,
-      "wrong": 3,
-      "graded": 14,
-      "win_pct": 0.7857142857142857,
-      "times_paid": 1,
-      "dollars_paid": 10,
-      "rank": 1
-    },
-    {
       "member": "Quilan",
       "correct": 10,
       "wrong": 4,
@@ -33,7 +23,17 @@
       "win_pct": 0.7142857142857143,
       "times_paid": 1,
       "dollars_paid": 10,
-      "rank": 2
+      "rank": 1
+    },
+    {
+      "member": "Nico",
+      "correct": 10,
+      "wrong": 4,
+      "graded": 14,
+      "win_pct": 0.7142857142857143,
+      "times_paid": 1,
+      "dollars_paid": 10,
+      "rank": 1
     },
     {
       "member": "Avery",
@@ -235,7 +235,7 @@
           "status": "MISS",
           "odds": 34424,
           "payout": 3452.4,
-          "losses": 4,
+          "losses": 5,
           "complete": true
         }
       ],
@@ -312,7 +312,7 @@
       ],
       "overall": {
         "ML": {
-          "w": 16,
+          "w": 15,
           "l": 6
         },
         "Spread": {
@@ -329,7 +329,7 @@
         },
         "TD": {
           "w": 21,
-          "l": 15
+          "l": 16
         },
         "Other": {
           "w": 2,
@@ -529,7 +529,7 @@
         {
           "member": "Nico",
           "ML": {
-            "w": 6,
+            "w": 5,
             "l": 2
           },
           "Spread": {
@@ -546,7 +546,7 @@
           },
           "TD": {
             "w": 0,
-            "l": 0
+            "l": 1
           },
           "Other": {
             "w": 1,
@@ -4270,26 +4270,26 @@
         {
           "leg_id": "2026-w13-r1-nico",
           "member": "Nico",
-          "text": "Bears ML",
-          "verdict": "HIT",
-          "result": "W",
+          "text": "JSN TD",
+          "verdict": "MISS",
+          "result": "L",
           "graded_by": "agent",
           "agent": {
-            "verdict": "HIT",
-            "confidence": 0.97,
+            "verdict": "MISS",
+            "confidence": 0.93,
             "parsed": {
-              "type": "moneyline",
-              "subject": "Chicago Bears",
-              "stat": "margin",
-              "line": 0,
-              "direction": "win"
+              "type": "player_td",
+              "subject": "Jaxon Smith-Njigba",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
             },
             "evidence": {
-              "value": 18,
-              "source": "ESPN scoreboard via get_game_result",
-              "game": "JAX @ CHI week 13"
+              "value": 0,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "DAL @ SEA week 13"
             },
-            "reasoning": "Bears beat the Jaguars 27-9 in week 13, a margin of +18, so the moneyline hits."
+            "reasoning": "Jaxon Smith-Njigba played in week 13 (DAL @ SEA, final) and scored 0 touchdowns. He had 2 catches for 32 yards."
           }
         },
         {

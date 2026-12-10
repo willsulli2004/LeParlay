@@ -161,28 +161,36 @@ SHEET_TO_VERDICT = {"W": "HIT", "L": "MISS", "P": "PUSH", "V": "VOID"}
 VERDICT_TO_RESULT = {"HIT": "W", "MISS": "L", "PUSH": "W", "VOID": "W"}
 
 
-def final_verdict(leg, agent_verdict, override):
+def final_verdict(leg, agent_verdict, override, pushed=None):
     """Decide a leg's official verdict. Returns (verdict, graded_by).
 
     Order of authority: my review decision, then the sheet's W/L, then the agent.
     The agent can never overwrite a human.
+
+    pushed = what push-grades wrote into this leg's cell, if anything. While the
+    sheet still shows that same letter, the credit stays with whoever graded it.
+    If someone has since changed the cell by hand, it counts as human-graded.
     """
     if override:
         return override["verdict"], "review"
     if leg["result"]:
+        if pushed and pushed["result"] == leg["result"]:
+            return SHEET_TO_VERDICT[leg["result"]], pushed["by"]
         return SHEET_TO_VERDICT[leg["result"]], "human"
     if agent_verdict:
         return agent_verdict["verdict"], "agent"
     return None, None
 
 
-def public_season(parsed, display_overrides, verdicts=None, overrides=None, week_results=None):
+def public_season(parsed, display_overrides, verdicts=None, overrides=None, week_results=None,
+                  pushed_grades=None):
     """Build the dict written to site/data/season.json.
 
     Raw pick text is replaced by cleaned display text. Returns (season, flagged)
     where flagged lists every leg the profanity filter touched.
     """
     verdicts, overrides, week_results = verdicts or {}, overrides or {}, week_results or {}
+    pushed_grades = pushed_grades or {}
     flagged = []
     rounds = []
     for rnd in parsed["rounds"]:
@@ -196,7 +204,8 @@ def public_season(parsed, display_overrides, verdicts=None, overrides=None, week
                                     "words": words, "shown_as": text,
                                     "override": leg["leg_id"] in display_overrides})
             agent_verdict = verdicts.get(leg["leg_id"])
-            verdict, graded_by = final_verdict(leg, agent_verdict, overrides.get(leg["leg_id"]))
+            verdict, graded_by = final_verdict(leg, agent_verdict, overrides.get(leg["leg_id"]),
+                                               pushed_grades.get(leg["leg_id"]))
             public_leg = {
                 "leg_id": leg["leg_id"],
                 "member": leg["member"],

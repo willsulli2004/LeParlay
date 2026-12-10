@@ -49,6 +49,8 @@ MAX_AGENT_TURNS = 10  # safety stop for the tool-use loop
 MEMBERS_JSON = ROOT / "data" / "members.json"      # Sleeper roster id -> member
 ALIASES = ROOT / "data" / "aliases.json"           # nickname -> player
 VERDICTS = ROOT / "data" / "verdicts.json"         # what the agent decided
+# Results that push-grades wrote into the sheet, so the page can still say who graded them.
+PUSHED_GRADES = ROOT / "data" / "pushed_grades.json"
 # Result corrections I have checked by hand; the only source fix-results writes from.
 RESULT_CORRECTIONS = ROOT / "data" / "result_corrections.json"
 BACKTEST_NOTES = ROOT / "data" / "backtest_notes.json"  # my hand-written check of each disagreement

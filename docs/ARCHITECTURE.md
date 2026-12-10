@@ -82,7 +82,7 @@ Take Ethan's week 12 pick, `Caleb Williams o256.5 pass yds`.
 | `payouts.py` | One function: American odds + stake → payout. |
 | `stats.py` | The dashboard's stats block: who sank the parlay, one-leg-away rounds, payouts, hit rate by leg type. |
 | `recap.py` | Fills in a group-chat message from `season.json`. No AI, sends nothing. |
-| `sheet_write.py` | **The only file that writes to the Google Sheet.** Builds a plan, prints it, waits for "yes", re-reads every target cell live, then writes. |
+| `sheet_write.py` | **The only file that writes to the Google Sheet.** Builds a plan, prints it, waits for "yes", re-reads every target cell live, then writes. Covers the one-time overhaul, filling blank results (`push-grades`) and reviewed corrections (`fix-results`). |
 | `slips.py` | Sends bet-slip screenshots to Claude and turns its reading into planned sheet changes. Refuses low-confidence or still-lineless rewrites. |
 | `drive.py` | Copies screenshots from one shared Drive folder to `data/raw/slips/`. Read-only access. |
 
@@ -95,6 +95,7 @@ Take Ethan's week 12 pick, `Caleb Williams o256.5 pass yds`.
 | `verdicts.json` | Everything the agent decided, with its reasoning, evidence and the tool calls it made. |
 | `week_results.json` | Each week's lowest fantasy scorer and who they buy for. |
 | `overrides.json` | My answers from `review`. Created the first time I review a leg. |
+| `pushed_grades.json` | Which results `push-grades` wrote into the sheet and who graded them, so the page can still badge them "agent-graded". If I change the cell by hand later, it shows as human-graded. |
 | `result_corrections.json` | Sheet results I confirmed were wrong, with the reason. The only input to `fix-results`. |
 | `backtest_notes.json` | What I found when I checked each backtest disagreement by hand. |
 | `display_overrides.json` | Optional clean display text per leg. Empty now that the sheet text is clean. |

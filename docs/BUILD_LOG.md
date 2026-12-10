@@ -419,3 +419,23 @@ by the tests written alongside the code.
   Bears moneyline: its tenth leg is "Jaxon Smith-Njigba to score 1+ TDs", which
   lost. `read-slips` had flagged this earlier ("No Bears ML on slip") and left
   it alone. The agent can only grade the text it is given.
+
+## 2026-12-10: push-grades, closing the loop back to the sheet
+
+- Will ran `grade --week 13` and expected the results to appear in the Google
+  Sheet. They didn't: by design the agent only wrote JSON. That design missed
+  the point of the project, which was to stop updating the sheet by hand.
+- New `push-grades --week N` (and `grade --push`): fills the week's **blank**
+  Result cells with the agent's verdicts or my review decisions. A cell that
+  already has a result is never in the plan, so a human answer still can't be
+  overwritten. NEEDS_REVIEW legs are left blank.
+- Problem this created: once a grade is in the sheet it looks like any other
+  sheet result, so the dashboard would have relabelled it "human-graded".
+  `data/pushed_grades.json` records what was pushed and by whom. While the
+  cell still holds that letter the badge stays "agent-graded"; if I change it
+  by hand, it becomes a human result.
+- Week 13: Will corrected Nico's pick to "JSN TD" first, the agent regraded it
+  MISS, and 7 results were written (4 L, 3 W). A fresh download afterwards
+  plans 0 changes. All 7 match the sportsbook's marks on the settled slip.
+- Not done: the weekly GitHub Action does not push grades. It has no Google
+  key, and an unattended write with nobody to approve the plan is a bad idea.

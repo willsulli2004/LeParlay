@@ -87,7 +87,8 @@ All run as `python -m commish <command>`.
 | `sheet-overhaul` | One-time: W/L/P/V dropdown, HIT/MISS and leaderboard formulas that count push/void as wins. |
 | `pull-slips` | Copy bet-slip screenshots from the Drive folder to `data/raw/slips/`. |
 | `read-slips` | Claude reads the screenshots and rewrites each pick with the real name and exact line. |
-| `fix-results` | Apply the hand-reviewed corrections in `data/result_corrections.json`. The only command that can change a W/L. |
+| `push-grades --week N` | Write that week's grades (the agent's, or my review decisions) into the sheet's **blank** Result cells. Never replaces a result that is already there. `grade --week N --push` does both steps. |
+| `fix-results` | Apply the hand-reviewed corrections in `data/result_corrections.json`. The only command that can change an existing W/L. |
 
 Tests: `python -m pytest` (93 tests, no network or API calls).
 
@@ -96,6 +97,7 @@ Tests: `python -m pytest` (93 tests, no network or API calls).
     python -m commish import-sheet          # pull the latest picks
     python -m commish grade --week last     # agent grades, finds who buys next
     python -m commish review --week 13      # I decide anything it was unsure of
+    python -m commish push-grades --week 13 # write the grades into the sheet
     python -m commish recap --week 13       # draft the group-chat message
     git add data site && git commit -m "Week 13" && git push    # site redeploys
 

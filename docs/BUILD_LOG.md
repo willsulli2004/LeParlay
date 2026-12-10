@@ -245,7 +245,7 @@ Will connected Drive, pulled 26 screenshots (13 slips) and ran the dry runs.
   whichever reading was shown, so what I approve is what gets written.
 
 **New safety: lines that differ from the sheet are flagged**
-- 20 of 118 planned changes replace a line the sheet already had with a
+- 19 of 118 planned changes replace a line the sheet already had with a
   different one from the slip (e.g. "Rams -3.5" -> -2.5, "Caleb Williams 280+"
   -> o256.5, "Josh Cameron 75+" -> o41.5). They print with ** LINE DIFFERS **.
 - Spot-checked by eye against the screenshots for weeks 3, 12 and 12.2: every

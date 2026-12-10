@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>LeParlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>LeParlay</h1>
+    <p id="summary" class="muted">Loading…</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Leaderboard</h2>
+      <div class="table-scroll">
+        <table id="leaderboard">
+          <thead>
+            <tr>
+              <th>#</th><th class="left">Member</th><th>W</th><th>L</th>
+              <th>Win %</th><th>Paid</th><th>$</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Weeks</h2>
+      <div id="rounds"></div>
+    </section>
+  </main>
+
+  <footer class="muted">
+    <p>Real results from our league's parlay sheet. <span id="updated"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

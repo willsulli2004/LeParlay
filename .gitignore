@@ -13,3 +13,6 @@ __pycache__/
 
 # Editor
 .idea/
+
+# Claude Code local preview settings
+.claude/

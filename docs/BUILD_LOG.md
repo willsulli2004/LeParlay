@@ -24,3 +24,38 @@ Decisions, dead ends, bugs and things the AI got wrong, newest at the bottom.
 **Not done / open**
 - Sleeper league endpoints (matchups, users, rosters) are unverified: no league id yet.
 - `data/raw/LeParlay.xlsx` is not in place yet, so nothing sheet-related was checked.
+
+## 2026-12-10: Milestone 1, import + basic dashboard
+
+**Decisions**
+- Sleeper league endpoints confirmed with the real league id (users, rosters,
+  matchups all return what `DATA_SOURCES.md` expected). Gap 1 there is closed.
+- `season.json` never contains raw pick text, only cleaned display text. The raw
+  text stays in memory (and in the private sheet) for the agent to read later.
+- "Data updated" is the sheet file's modified time, not the time the command ran,
+  so re-running `import-sheet` on an unchanged sheet produces an identical file.
+- The sheet is a Google Sheet, so `import-sheet` can download it itself when
+  `SHEET_ID` is set in `.env`. Falls back to the local file when it is not.
+- GitHub Pages can only serve a branch's root or `/docs`, not `/site`, so a
+  12-line Actions workflow uploads `site/` instead. No build step, just a copy.
+- The page builds everything with `textContent`, never `innerHTML`, so odd
+  characters in a pick can't break or inject into the page.
+
+**What the import found in the real sheet**
+- Leaderboard matches the sheet's own calculated values for all 10 members
+  (there is a test for this that runs whenever the private sheet is present).
+- The sheet says 12 parlays missed, we say 14. The sheet is the one that is off:
+  Week 5 and Week 12.2 have no HIT/MISS formula, so its COUNTIF skips them.
+- Week 5, Devon: result `L` with no pick text. Counted as a loss, same as the
+  sheet does, and listed as an import warning.
+- Week 3 odds are `10185.1`. Kept and warned.
+- Profanity filter flagged 2 legs; both now have hand-written overrides in
+  `data/display_overrides.json`.
+
+**Bugs**
+- First Sleeper check crashed: `load_dotenv()` with no path fails when Python
+  reads the script from stdin. `config.py` passes the path explicitly.
+- Printing the sheet crashed on Windows (`cp1252` can't encode emoji/arrows).
+  The CLI now switches stdout to UTF-8.
+- One test failed on first run, and the bug was in the AI-written test helper,
+  not the importer: it silently dropped the bad "?" result the test was about.

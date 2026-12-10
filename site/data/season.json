@@ -1,0 +1,1666 @@
+{
+  "season": 2026,
+  "data_updated": "2026-12-10T20:54:01Z",
+  "buy_in": 10,
+  "members": [
+    "Billy",
+    "Avery",
+    "Quilan",
+    "Devon",
+    "Brando",
+    "Ethan",
+    "Neil",
+    "Nico",
+    "Will",
+    "Aiden"
+  ],
+  "leaderboard": [
+    {
+      "member": "Nico",
+      "correct": 10,
+      "wrong": 3,
+      "graded": 13,
+      "win_pct": 0.7692307692307693,
+      "times_paid": 0,
+      "dollars_paid": 0,
+      "rank": 1
+    },
+    {
+      "member": "Quilan",
+      "correct": 10,
+      "wrong": 4,
+      "graded": 14,
+      "win_pct": 0.7142857142857143,
+      "times_paid": 1,
+      "dollars_paid": 10,
+      "rank": 2
+    },
+    {
+      "member": "Avery",
+      "correct": 8,
+      "wrong": 5,
+      "graded": 13,
+      "win_pct": 0.6153846153846154,
+      "times_paid": 5,
+      "dollars_paid": 50,
+      "rank": 3
+    },
+    {
+      "member": "Brando",
+      "correct": 8,
+      "wrong": 5,
+      "graded": 13,
+      "win_pct": 0.6153846153846154,
+      "times_paid": 1,
+      "dollars_paid": 10,
+      "rank": 3
+    },
+    {
+      "member": "Ethan",
+      "correct": 8,
+      "wrong": 5,
+      "graded": 13,
+      "win_pct": 0.6153846153846154,
+      "times_paid": 1,
+      "dollars_paid": 10,
+      "rank": 3
+    },
+    {
+      "member": "Neil",
+      "correct": 8,
+      "wrong": 6,
+      "graded": 14,
+      "win_pct": 0.5714285714285714,
+      "times_paid": 0,
+      "dollars_paid": 0,
+      "rank": 6
+    },
+    {
+      "member": "Billy",
+      "correct": 7,
+      "wrong": 5,
+      "graded": 12,
+      "win_pct": 0.5833333333333334,
+      "times_paid": 1,
+      "dollars_paid": 10,
+      "rank": 7
+    },
+    {
+      "member": "Aiden",
+      "correct": 7,
+      "wrong": 6,
+      "graded": 13,
+      "win_pct": 0.5384615384615384,
+      "times_paid": 1,
+      "dollars_paid": 10,
+      "rank": 8
+    },
+    {
+      "member": "Will",
+      "correct": 6,
+      "wrong": 7,
+      "graded": 13,
+      "win_pct": 0.46153846153846156,
+      "times_paid": 4,
+      "dollars_paid": 40,
+      "rank": 9
+    },
+    {
+      "member": "Devon",
+      "correct": 3,
+      "wrong": 8,
+      "graded": 11,
+      "win_pct": 0.2727272727272727,
+      "times_paid": 1,
+      "dollars_paid": 10,
+      "rank": 10
+    }
+  ],
+  "summary": {
+    "parlays_hit": 0,
+    "parlays_missed": 14,
+    "rounds_paid": 15,
+    "total_spent": 150
+  },
+  "rounds": [
+    {
+      "round_id": "2026-w01-r1",
+      "week": 1,
+      "round_number": 1,
+      "round_label": "Week 1",
+      "paid_by": "Will",
+      "odds": 43166,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w01-r1-billy",
+          "member": "Billy",
+          "text": "Devonta Smith over",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w01-r1-avery",
+          "member": "Avery",
+          "text": "Laad Over",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w01-r1-quilan",
+          "member": "Quilan",
+          "text": "Likely Over",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w01-r1-devon",
+          "member": "Devon",
+          "text": "Geno Smith over",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w01-r1-brando",
+          "member": "Brando",
+          "text": "Nabers over",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w01-r1-ethan",
+          "member": "Ethan",
+          "text": "Raiders ML",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w01-r1-neil",
+          "member": "Neil",
+          "text": "Cam ward over🤨",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w01-r1-nico",
+          "member": "Nico",
+          "text": "Bears ML",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w01-r1-will",
+          "member": "Will",
+          "text": "Bijan tuddy",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w01-r1-aiden",
+          "member": "Aiden",
+          "text": "Tampa Bay ML",
+          "result": "L",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w02-r1",
+      "week": 2,
+      "round_number": 1,
+      "round_label": "Week 2",
+      "paid_by": "Quilan",
+      "odds": 32248,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w02-r1-billy",
+          "member": "Billy",
+          "text": "Josh Allen rushing over",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w02-r1-avery",
+          "member": "Avery",
+          "text": "Eagles -7",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w02-r1-quilan",
+          "member": "Quilan",
+          "text": "Parker Washington over",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w02-r1-devon",
+          "member": "Devon",
+          "text": "Rico Dowdle td🤨",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w02-r1-brando",
+          "member": "Brando",
+          "text": "CMC receiving over",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w02-r1-ethan",
+          "member": "Ethan",
+          "text": "Higgins over receptions",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w02-r1-neil",
+          "member": "Neil",
+          "text": "Baker over",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w02-r1-nico",
+          "member": "Nico",
+          "text": "Texans",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w02-r1-will",
+          "member": "Will",
+          "text": "Bijan receiving over",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w02-r1-aiden",
+          "member": "Aiden",
+          "text": "Packers -3.5",
+          "result": "L",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w03-r1",
+      "week": 3,
+      "round_number": 1,
+      "round_label": "Week 3",
+      "paid_by": "Aiden",
+      "odds": 10185.1,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w03-r1-billy",
+          "member": "Billy",
+          "text": "Devonta smith 70+ receiving",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w03-r1-avery",
+          "member": "Avery",
+          "text": "Rams -3.5",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w03-r1-quilan",
+          "member": "Quilan",
+          "text": "Ceedee Lamb TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w03-r1-devon",
+          "member": "Devon",
+          "text": "Aaron Jones TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w03-r1-brando",
+          "member": "Brando",
+          "text": "Tuten TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w03-r1-ethan",
+          "member": "Ethan",
+          "text": "Herbert over 2 tds",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w03-r1-neil",
+          "member": "Neil",
+          "text": "Chargers Bills over 49.5",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w03-r1-nico",
+          "member": "Nico",
+          "text": "Colts +3.5 Alt line",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w03-r1-will",
+          "member": "Will",
+          "text": "Tet over 65.5",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w03-r1-aiden",
+          "member": "Aiden",
+          "text": "Pats -3.5 (alt) 🥀",
+          "result": "L",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w04-r1",
+      "week": 4,
+      "round_number": 1,
+      "round_label": "Week 4",
+      "paid_by": "Avery",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w04-r1-billy",
+          "member": "Billy",
+          "text": "Derrick Henry TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w04-r1-avery",
+          "member": "Avery",
+          "text": "Vikings -10 1/2",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w04-r1-quilan",
+          "member": "Quilan",
+          "text": "CMC all purpose yards over",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w04-r1-devon",
+          "member": "Devon",
+          "text": "Michael Penix over pass TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w04-r1-brando",
+          "member": "Brando",
+          "text": "Skattebo TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w04-r1-ethan",
+          "member": "Ethan",
+          "text": "Montgomery Td",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w04-r1-neil",
+          "member": "Neil",
+          "text": "Bryce Young o 190 passing yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w04-r1-nico",
+          "member": "Nico",
+          "text": "Cowboys +3",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w04-r1-will",
+          "member": "Will",
+          "text": "Bijan td",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w04-r1-aiden",
+          "member": "Aiden",
+          "text": "Josh Allen over rush yards",
+          "result": "L",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w05-r1",
+      "week": 5,
+      "round_number": 1,
+      "round_label": "Week 5",
+      "paid_by": "Avery",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w05-r1-billy",
+          "member": "Billy",
+          "text": "Javonte TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r1-avery",
+          "member": "Avery",
+          "text": "Gibbs anytime td",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r1-quilan",
+          "member": "Quilan",
+          "text": "Derrick Henry over yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r1-devon",
+          "member": "Devon",
+          "text": null,
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r1-brando",
+          "member": "Brando",
+          "text": "Nabers 70+ receiving yards",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r1-ethan",
+          "member": "Ethan",
+          "text": "Bucky 3+ receptions",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r1-neil",
+          "member": "Neil",
+          "text": "Marvin Harrison Jr. o 30.5 receiving",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r1-nico",
+          "member": "Nico",
+          "text": "Bucs kicker over 1.5 XPM",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r1-will",
+          "member": "Will",
+          "text": "Bijan 117+ all purpose",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r1-aiden",
+          "member": "Aiden",
+          "text": "Please God let JAKE FERGESON go for 20+",
+          "result": "L",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w05-r2",
+      "week": 5,
+      "round_number": 2,
+      "round_label": "Week 5 Pt2",
+      "paid_by": "Billy",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w05-r2-billy",
+          "member": "Billy",
+          "text": "Jonathan Taylor TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r2-avery",
+          "member": "Avery",
+          "text": "Gibbs anytime td",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r2-quilan",
+          "member": "Quilan",
+          "text": "Henny yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r2-devon",
+          "member": "Devon",
+          "text": "Makai Lemon over receiving yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r2-brando",
+          "member": "Brando",
+          "text": "Nabers receiving over 56.5",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r2-ethan",
+          "member": "Ethan",
+          "text": "Davante Adams o 4.5 receptions",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r2-neil",
+          "member": "Neil",
+          "text": "Jacoby Brisset o 250 passing yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r2-nico",
+          "member": "Nico",
+          "text": "Jake Elliot over 1.5 XPM",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r2-will",
+          "member": "Will",
+          "text": "Bijan 117+ all purpose",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w05-r2-aiden",
+          "member": "Aiden",
+          "text": "Cinci-7",
+          "result": "W",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w06-r1",
+      "week": 6,
+      "round_number": 1,
+      "round_label": "Week 6",
+      "paid_by": "Ethan",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w06-r1-billy",
+          "member": "Billy",
+          "text": "Shough over 1.5 pass TDs",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w06-r1-avery",
+          "member": "Avery",
+          "text": "Steelers -2.5",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w06-r1-quilan",
+          "member": "Quilan",
+          "text": "Kenneth walker over rushing yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w06-r1-devon",
+          "member": "Devon",
+          "text": "Kyren TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w06-r1-brando",
+          "member": "Brando",
+          "text": "Skat over all purpose yards over",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w06-r1-ethan",
+          "member": "Ethan",
+          "text": "Jeanty anytime TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w06-r1-neil",
+          "member": "Neil",
+          "text": "Javonte Williams anytime TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w06-r1-nico",
+          "member": "Nico",
+          "text": "Bears ml",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w06-r1-will",
+          "member": "Will",
+          "text": "Bijan 125+",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w06-r1-aiden",
+          "member": "Aiden",
+          "text": "Bills ML",
+          "result": "W",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w07-r1",
+      "week": 7,
+      "round_number": 1,
+      "round_label": "Week 7",
+      "paid_by": "Devon",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w07-r1-billy",
+          "member": "Billy",
+          "text": "McCaffery TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w07-r1-avery",
+          "member": "Avery",
+          "text": "Giants +10.5",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w07-r1-quilan",
+          "member": "Quilan",
+          "text": "Likely over yards",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w07-r1-devon",
+          "member": "Devon",
+          "text": "Kamara over 14 rushing yards",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w07-r1-brando",
+          "member": "Brando",
+          "text": "Nabers over 70 receiving yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w07-r1-ethan",
+          "member": "Ethan",
+          "text": "K9 20+ receiving yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w07-r1-neil",
+          "member": "Neil",
+          "text": "Brandon Aubrey o 2.5 XPM",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w07-r1-nico",
+          "member": "Nico",
+          "text": "Cardinals ML",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w07-r1-will",
+          "member": "Will",
+          "text": "Warren o 93.5 all purpose",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w07-r1-aiden",
+          "member": "Aiden",
+          "text": "Browns ML",
+          "result": "W",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w08-r1",
+      "week": 8,
+      "round_number": 1,
+      "round_label": "Week 8",
+      "paid_by": "Avery",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w08-r1-billy",
+          "member": "Billy",
+          "text": "Flowers over yards",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w08-r1-avery",
+          "member": "Avery",
+          "text": "Kyren Williams anytime td",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w08-r1-quilan",
+          "member": "Quilan",
+          "text": "Jamaar over yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w08-r1-devon",
+          "member": "Devon",
+          "text": "Browns ML",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w08-r1-brando",
+          "member": "Brando",
+          "text": "Michael Wilson TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w08-r1-ethan",
+          "member": "Ethan",
+          "text": "Tuten TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w08-r1-neil",
+          "member": "Neil",
+          "text": "Javonte Williams anytime TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w08-r1-nico",
+          "member": "Nico",
+          "text": "Bears ML",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w08-r1-will",
+          "member": "Will",
+          "text": "Bijan TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w08-r1-aiden",
+          "member": "Aiden",
+          "text": "Raiders ML",
+          "result": "W",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w09-r1",
+      "week": 9,
+      "round_number": 1,
+      "round_label": "Week 9",
+      "paid_by": "Avery",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w09-r1-billy",
+          "member": "Billy",
+          "text": "McCaffery TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w09-r1-avery",
+          "member": "Avery",
+          "text": "Bengals -3",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w09-r1-quilan",
+          "member": "Quilan",
+          "text": "Ceedee over yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w09-r1-devon",
+          "member": "Devon",
+          "text": "Ollie TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w09-r1-brando",
+          "member": "Brando",
+          "text": "Jonah Coleman TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w09-r1-ethan",
+          "member": "Ethan",
+          "text": "Jettas 90+ rec yards",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w09-r1-neil",
+          "member": "Neil",
+          "text": "Chiefs ML",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w09-r1-nico",
+          "member": "Nico",
+          "text": "Broncos ML",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w09-r1-will",
+          "member": "Will",
+          "text": "JJ td",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w09-r1-aiden",
+          "member": "Aiden",
+          "text": "Bengals/Falcons under 52.5",
+          "result": "W",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w10-r1",
+      "week": 10,
+      "round_number": 1,
+      "round_label": "Week 10",
+      "paid_by": "Avery",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w10-r1-billy",
+          "member": "Billy",
+          "text": "Chiefs ML",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w10-r1-avery",
+          "member": "Avery",
+          "text": "Jsn anytime td",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w10-r1-quilan",
+          "member": "Quilan",
+          "text": "Jettas over yards",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w10-r1-devon",
+          "member": "Devon",
+          "text": "Vikings to cover",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w10-r1-brando",
+          "member": "Brando",
+          "text": "JSN 100+ receiving yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w10-r1-ethan",
+          "member": "Ethan",
+          "text": "Dj Moore 50+ receiving",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w10-r1-neil",
+          "member": "Neil",
+          "text": "Seahawks ML",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w10-r1-nico",
+          "member": "Nico",
+          "text": "Mendoza 1 passing TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w10-r1-will",
+          "member": "Will",
+          "text": "Bijan TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w10-r1-aiden",
+          "member": "Aiden",
+          "text": "Maye 1.5 passing td over",
+          "result": "W",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w11-r1",
+      "week": 11,
+      "round_number": 1,
+      "round_label": "Week 11",
+      "paid_by": "Will",
+      "odds": null,
+      "status": "PENDING",
+      "legs": [
+        {
+          "leg_id": "2026-w11-r1-billy",
+          "member": "Billy",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w11-r1-avery",
+          "member": "Avery",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w11-r1-quilan",
+          "member": "Quilan",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w11-r1-devon",
+          "member": "Devon",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w11-r1-brando",
+          "member": "Brando",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w11-r1-ethan",
+          "member": "Ethan",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w11-r1-neil",
+          "member": "Neil",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w11-r1-nico",
+          "member": "Nico",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w11-r1-will",
+          "member": "Will",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w11-r1-aiden",
+          "member": "Aiden",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w12-r1",
+      "week": 12,
+      "round_number": 1,
+      "round_label": "Week 12",
+      "paid_by": "Will",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w12-r1-billy",
+          "member": "Billy",
+          "text": "Skatt td",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r1-avery",
+          "member": "Avery",
+          "text": "Houston -7",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r1-quilan",
+          "member": "Quilan",
+          "text": "Cedarius over yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r1-devon",
+          "member": "Devon",
+          "text": "Hubbard TD",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w12-r1-brando",
+          "member": "Brando",
+          "text": "Nabers TD",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r1-ethan",
+          "member": "Ethan",
+          "text": "Caleb Williams 280+ pass yds",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r1-neil",
+          "member": "Neil",
+          "text": "Cowboys ML",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r1-nico",
+          "member": "Nico",
+          "text": "Bears ML",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r1-will",
+          "member": "Will",
+          "text": "JJ 100+",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r1-aiden",
+          "member": "Aiden",
+          "text": "Patriots ML",
+          "result": null,
+          "graded_by": null
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w12-r2",
+      "week": 12,
+      "round_number": 2,
+      "round_label": "Week 12.2",
+      "paid_by": "Brando",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w12-r2-billy",
+          "member": "Billy",
+          "text": "Skatt over yards",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w12-r2-avery",
+          "member": "Avery",
+          "text": "Houston -7",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r2-quilan",
+          "member": "Quilan",
+          "text": "Zay flowers over yards",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r2-devon",
+          "member": "Devon",
+          "text": "Hubbard TD",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w12-r2-brando",
+          "member": "Brando",
+          "text": "Josh Cameron over 75+ receiving yards",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r2-ethan",
+          "member": "Ethan",
+          "text": "Titans +13.5",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r2-neil",
+          "member": "Neil",
+          "text": "Giants ML",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r2-nico",
+          "member": "Nico",
+          "text": "jt over",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r2-will",
+          "member": "Will",
+          "text": "Jj 100+",
+          "result": "L",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w12-r2-aiden",
+          "member": "Aiden",
+          "text": "Pats moneyline",
+          "result": "W",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w13-r1",
+      "week": 13,
+      "round_number": 1,
+      "round_label": "Week 13",
+      "paid_by": "Will",
+      "odds": null,
+      "status": "MISS",
+      "legs": [
+        {
+          "leg_id": "2026-w13-r1-billy",
+          "member": "Billy",
+          "text": "C ROD TD",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w13-r1-avery",
+          "member": "Avery",
+          "text": "Chicago -3",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w13-r1-quilan",
+          "member": "Quilan",
+          "text": "Devonta smith over hard",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w13-r1-devon",
+          "member": "Devon",
+          "text": "Joe Milton over passing TD's",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w13-r1-brando",
+          "member": "Brando",
+          "text": "Nabers over reviving yards",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w13-r1-ethan",
+          "member": "Ethan",
+          "text": "Golden over yards",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w13-r1-neil",
+          "member": "Neil",
+          "text": "Bucky Irving TD",
+          "result": "W",
+          "graded_by": "human"
+        },
+        {
+          "leg_id": "2026-w13-r1-nico",
+          "member": "Nico",
+          "text": "Bears ML",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w13-r1-will",
+          "member": "Will",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w13-r1-aiden",
+          "member": "Aiden",
+          "text": "Bengals ML",
+          "result": "L",
+          "graded_by": "human"
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w14-r1",
+      "week": 14,
+      "round_number": 1,
+      "round_label": "Week 14",
+      "paid_by": null,
+      "odds": null,
+      "status": "PENDING",
+      "legs": [
+        {
+          "leg_id": "2026-w14-r1-billy",
+          "member": "Billy",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w14-r1-avery",
+          "member": "Avery",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w14-r1-quilan",
+          "member": "Quilan",
+          "text": "Aaron jones over yards",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w14-r1-devon",
+          "member": "Devon",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w14-r1-brando",
+          "member": "Brando",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w14-r1-ethan",
+          "member": "Ethan",
+          "text": "Bowers TD",
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w14-r1-neil",
+          "member": "Neil",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w14-r1-nico",
+          "member": "Nico",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w14-r1-will",
+          "member": "Will",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w14-r1-aiden",
+          "member": "Aiden",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w15-r1",
+      "week": 15,
+      "round_number": 1,
+      "round_label": "Week 15",
+      "paid_by": null,
+      "odds": null,
+      "status": "PENDING",
+      "legs": [
+        {
+          "leg_id": "2026-w15-r1-billy",
+          "member": "Billy",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w15-r1-avery",
+          "member": "Avery",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w15-r1-quilan",
+          "member": "Quilan",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w15-r1-devon",
+          "member": "Devon",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w15-r1-brando",
+          "member": "Brando",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w15-r1-ethan",
+          "member": "Ethan",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w15-r1-neil",
+          "member": "Neil",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w15-r1-nico",
+          "member": "Nico",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w15-r1-will",
+          "member": "Will",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w15-r1-aiden",
+          "member": "Aiden",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w16-r1",
+      "week": 16,
+      "round_number": 1,
+      "round_label": "Week 16",
+      "paid_by": null,
+      "odds": null,
+      "status": "PENDING",
+      "legs": [
+        {
+          "leg_id": "2026-w16-r1-billy",
+          "member": "Billy",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w16-r1-avery",
+          "member": "Avery",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w16-r1-quilan",
+          "member": "Quilan",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w16-r1-devon",
+          "member": "Devon",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w16-r1-brando",
+          "member": "Brando",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w16-r1-ethan",
+          "member": "Ethan",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w16-r1-neil",
+          "member": "Neil",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w16-r1-nico",
+          "member": "Nico",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w16-r1-will",
+          "member": "Will",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w16-r1-aiden",
+          "member": "Aiden",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        }
+      ]
+    },
+    {
+      "round_id": "2026-w17-r1",
+      "week": 17,
+      "round_number": 1,
+      "round_label": "Week 17",
+      "paid_by": null,
+      "odds": null,
+      "status": "PENDING",
+      "legs": [
+        {
+          "leg_id": "2026-w17-r1-billy",
+          "member": "Billy",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w17-r1-avery",
+          "member": "Avery",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w17-r1-quilan",
+          "member": "Quilan",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w17-r1-devon",
+          "member": "Devon",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w17-r1-brando",
+          "member": "Brando",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w17-r1-ethan",
+          "member": "Ethan",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w17-r1-neil",
+          "member": "Neil",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w17-r1-nico",
+          "member": "Nico",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w17-r1-will",
+          "member": "Will",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        },
+        {
+          "leg_id": "2026-w17-r1-aiden",
+          "member": "Aiden",
+          "text": null,
+          "result": null,
+          "graded_by": null
+        }
+      ]
+    }
+  ]
+}

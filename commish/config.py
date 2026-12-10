@@ -34,6 +34,8 @@ if "/d/" in SHEET_ID:
 # Service-account key file. It is a secret: gitignored, never committed.
 GOOGLE_KEY_FILE = ROOT / (os.getenv("GOOGLE_KEY_FILE") or "google-service-account.json")
 SLIPS_DIR = ROOT / "data" / "raw" / "slips"  # bet-slip screenshots, private
+# Google Drive folder holding the screenshots: its id, or the whole folder URL.
+DRIVE_SLIPS_FOLDER = (os.getenv("DRIVE_SLIPS_FOLDER") or "").split("?")[0].rstrip("/").split("/")[-1]
 
 # --- Agent settings ---
 SLEEPER_LEAGUE_ID = os.getenv("SLEEPER_LEAGUE_ID") or ""

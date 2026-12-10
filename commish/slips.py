@@ -1,7 +1,10 @@
 """read-slips: Claude reads bet-slip screenshots and proposes exact pick text.
 
-Screenshots live in data/raw/slips/ (gitignored, never committed), named by
-week and round, for example:  w05.png   w05-r2.png   w12-r1-part2.jpg
+Screenshots live in data/raw/slips/ (gitignored, never committed). A slip
+usually needs two screenshots, so the names are:
+  Week5_P1.png  Week5_P2.png      the week's first parlay, parts 1 and 2
+  Week5.2_P1.png Week5.2_P2.png   the week's second parlay
+`pull-slips` copies them there from a Google Drive folder.
 
 For each round the model is shown the screenshot(s) and the 10 picks as
 written in the sheet. It answers with corrected text per member (real player
@@ -10,16 +13,18 @@ never written. The writing itself is done by sheet_write.py after I say yes.
 """
 import base64
 import re
+from pathlib import Path
 
 import anthropic
 
 from . import config, parser
 from .sheet_write import change
 
-SLIP_NAME = re.compile(r"^w(?:eek)?[ _-]?0*(\d+)(?:[ _-]?(?:r|pt)[ _-]?(\d))?", re.IGNORECASE)
+# "Week5_P1", "Week 12.2_P2", "week5": week, optional ".round", optional "_P<part>".
+SLIP_NAME = re.compile(r"^week[ _-]?0*(\d+)(?:\.(\d+))?(?:[ _-]?p(?:art)?[ _-]?(\d+))?$", re.IGNORECASE)
 MEDIA_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 
-SLIP_PROMPT = """These screenshots show one parlay bet slip from a sportsbook. Below is how each \
+SLIP_PROMPT = """These screenshots, in order, are parts of one parlay bet slip from a sportsbook (a long slip is split across screenshots, and a leg may appear in both where they overlap). Below is how each \
 league member wrote their leg in our spreadsheet, casually and often without the line.
 
 Match each slip leg to the member whose pick it is, and rewrite that pick so it names the player or \
@@ -58,17 +63,29 @@ SUBMIT_SLIP = {
 }
 
 
+def safe_name(file_name):
+    """Just the last part of a file name, so it can only land inside the slips folder."""
+    return Path(str(file_name).replace("\\", "/")).name
+
+
+def slip_key(file_name):
+    """'Week5.2_P1.png' -> (5, 2, 1) = week, round, part. Not a slip image -> None."""
+    path = Path(safe_name(file_name))
+    match = SLIP_NAME.match(path.stem.strip())
+    if not match or path.suffix.lower() not in MEDIA_TYPES:
+        return None
+    return int(match.group(1)), int(match.group(2) or 1), int(match.group(3) or 1)
+
+
 def find_slips(folder=None):
-    """{(week, round_number): [image paths]} from the file names."""
+    """{(week, round_number): [image paths in part order]} from the file names."""
     folder = folder or config.SLIPS_DIR
     found = {}
     if not folder.exists():
         return found
-    for path in sorted(folder.iterdir()):
-        match = SLIP_NAME.match(path.stem)
-        if match and path.suffix.lower() in MEDIA_TYPES:
-            key = (int(match.group(1)), int(match.group(2) or 1))
-            found.setdefault(key, []).append(path)
+    keyed = [(slip_key(path.name), path) for path in folder.iterdir()]
+    for key, path in sorted((key, path) for key, path in keyed if key):
+        found.setdefault(key[:2], []).append(path)
     return found
 
 

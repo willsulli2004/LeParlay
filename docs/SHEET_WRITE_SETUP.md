@@ -60,19 +60,37 @@ meantime, nothing at all is written.
 Google Sheets keeps its own undo: **File > Version history** restores the sheet
 to how it was before any write.
 
-## Screenshots for `read-slips`
+## Screenshots: Google Drive folder -> `pull-slips` -> `read-slips`
 
-Put bet-slip screenshots in `data/raw/slips/` (gitignored) named by week and round:
+The same service account can copy bet-slip screenshots out of one Drive folder.
+It gets **read-only** Drive access and can only see folders shared with it.
 
-    w05.png        week 5, first parlay
-    w05-r2.png     week 5, second parlay
-    w12-r1-b.png   a second screenshot of the same slip
+One-time setup:
 
-Crop out anything you would not want sent to Anthropic's API (account balance,
-name, bet id). Then:
+1. Google Cloud Console > **APIs & Services** > **Library** > **Google Drive API**
+   > **Enable** (same `leparlay` project as before).
+2. In Google Drive, open the slips folder > **Share** > paste the service
+   account's email (the `client_email` in the key file, the same one the sheet
+   is shared with) > role **Viewer** > **Share**.
+3. Copy the folder's URL from the browser and add it to `.env`:
 
-    python -m commish read-slips --dry-run
-    python -m commish read-slips
+       DRIVE_SLIPS_FOLDER=https://drive.google.com/drive/folders/...
+
+File names (a slip usually needs two screenshots):
+
+    Week5_P1.png   Week5_P2.png       week 5, first parlay, parts 1 and 2
+    Week5.2_P1.png Week5.2_P2.png     week 5, second parlay
+
+Anything in the folder not named this way is ignored. Then:
+
+    python -m commish pull-slips            # Drive folder -> data/raw/slips/
+    python -m commish read-slips --dry-run  # show what would change in the sheet
+    python -m commish read-slips            # asks for "yes" before writing
+
+The screenshots land in `data/raw/slips/`, which is gitignored. They are on
+your machine for the agent to read but are **not** committed: the repo is
+public, and slips can show an account name, balance and bet id. For the same
+reason, crop out anything you would not want sent to Anthropic's API.
 
 ## Turning it off
 

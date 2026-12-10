@@ -59,15 +59,52 @@ def test_slip_plan_never_replaces_recorded_odds_or_accepts_lineless_text():
     assert len(skipped) == 2 and "no line" in skipped[0][1]
 
 
-def test_find_slips_reads_week_and_round_from_names(tmp_path):
-    for name in ["w05.png", "w05-r2.jpg", "week12_pt2-b.png", "W5-r1-part2.PNG", "notes.txt", "random.png"]:
+def test_slip_names():
+    assert slips.slip_key("Week5_P1.png") == (5, 1, 1)
+    assert slips.slip_key("Week5_P2.PNG") == (5, 1, 2)
+    assert slips.slip_key("Week12.2_P1.jpg") == (12, 2, 1)
+    assert slips.slip_key("week 3.png") == (3, 1, 1)
+    for bad in ["notes.txt", "random.png", "Week5_P1.pdf", "Week5_final.png", "Weekend.png"]:
+        assert slips.slip_key(bad) is None
+    # A hostile Drive file name cannot point outside the slips folder.
+    assert slips.safe_name("../../.env") == ".env" and slips.slip_key("../../.env") is None
+
+
+def test_find_slips_groups_parts_in_order(tmp_path):
+    for name in ["Week5_P2.png", "Week5_P1.png", "Week5.2_P1.jpg", "Week12.2_P1.png", "notes.txt"]:
         (tmp_path / name).write_bytes(b"x")
     found = slips.find_slips(tmp_path)
-    assert {key: len(paths) for key, paths in found.items()} == {(5, 1): 2, (5, 2): 1, (12, 2): 1}
+    assert {key: [p.name for p in paths] for key, paths in found.items()} == {
+        (5, 1): ["Week5_P1.png", "Week5_P2.png"], (5, 2): ["Week5.2_P1.jpg"], (12, 2): ["Week12.2_P1.png"]}
+
+
+def test_pull_slips_downloads_only_new_slip_files(tmp_path):
+    from commish import drive
+    (tmp_path / "Week5_P1.png").write_bytes(b"12345")  # already downloaded, same size
+    listing = {"files": [
+        {"id": "a", "name": "Week5_P1.png", "size": "5"},
+        {"id": "b", "name": "Week5_P2.png", "size": "3"},
+        {"id": "c", "name": "vacation.png", "size": "9"},
+    ]}
+
+    class FakeSession:
+        def __init__(self):
+            self.downloads = []
+
+        def get(self, url, params=None, timeout=None):
+            if url.endswith("/files"):
+                return SimpleNamespace(status_code=200, json=lambda: listing, raise_for_status=lambda: None)
+            self.downloads.append(url.rsplit("/", 1)[1])
+            return SimpleNamespace(status_code=200, content=b"new", raise_for_status=lambda: None)
+
+    session = FakeSession()
+    downloaded, skipped, ignored = drive.pull_slips(session, "folder123", tmp_path)
+    assert (downloaded, skipped, ignored) == (["Week5_P2.png"], ["Week5_P1.png"], ["vacation.png"])
+    assert session.downloads == ["b"] and (tmp_path / "Week5_P2.png").read_bytes() == b"new"
 
 
 def test_read_slip_sends_images_and_returns_the_tool_input(tmp_path):
-    image = tmp_path / "w05.png"
+    image = tmp_path / "Week5_P1.png"
     image.write_bytes(b"fake image bytes")
     answer = {"odds": None, "legs": [slip_leg("Billy", "Bears ML")]}
     sent = {}

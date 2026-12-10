@@ -5,7 +5,7 @@ import sys
 
 import openpyxl
 
-from . import backtest, config, grading, profanity, sheet, sheet_write, slips
+from . import backtest, config, drive, grading, profanity, sheet, sheet_write, slips
 
 
 def build_site(show_details=False):
@@ -104,13 +104,26 @@ def cmd_sheet_overhaul(args):
         print("Nothing written.")
 
 
+def cmd_pull_slips(args):
+    """Copy bet-slip screenshots from the Google Drive folder into data/raw/slips/."""
+    downloaded, skipped, ignored = drive.pull_slips()
+    print(f"Downloaded {len(downloaded)}, already had {len(skipped)}, ignored {len(ignored)}.")
+    for name in downloaded:
+        print("  new:", name)
+    for name in ignored:
+        print("  ignored (not named like Week5_P1.png):", name)
+    found = slips.find_slips()
+    print(f"\n{sum(len(paths) for paths in found.values())} screenshot(s) on disk covering "
+          f"{len(found)} parlay(s): " + ", ".join(f"week {w}" + (f".{r}" if r > 1 else "") for w, r in sorted(found)))
+
+
 def cmd_read_slips(args):
     """Read bet-slip screenshots and write the exact lines into the sheet's pick text."""
     found = slips.find_slips()
     if args.week:
         found = {key: paths for key, paths in found.items() if key[0] == args.week}
     if not found:
-        sys.exit(f"No screenshots found in {config.SLIPS_DIR}. Name them like w05.png or w05-r2.png.")
+        sys.exit(f"No screenshots found in {config.SLIPS_DIR}. Run pull-slips, or name files like Week5_P1.png.")
     parsed = fresh_sheet()
     rounds = {(rnd["week"], rnd["round_number"]): rnd for rnd in parsed["rounds"]}
 
@@ -171,6 +184,9 @@ def main():
     p = commands.add_parser("sheet-overhaul", help="one-time: add P/V to the Google Sheet's dropdown and formulas")
     p.add_argument("--dry-run", action="store_true", help="show the plan and stop")
     p.set_defaults(func=cmd_sheet_overhaul)
+
+    p = commands.add_parser("pull-slips", help="download bet-slip screenshots from the Google Drive folder")
+    p.set_defaults(func=cmd_pull_slips)
 
     p = commands.add_parser("read-slips", help="read bet-slip screenshots and write exact lines into the sheet")
     p.add_argument("--week", type=int, help="only this week")

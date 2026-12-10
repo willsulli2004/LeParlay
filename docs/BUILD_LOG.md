@@ -205,3 +205,21 @@ screenshots. This was not in the original brief.
 - Rewriting old picks changes what the backtest measures: most of the 29
   "no line recorded" legs become gradeable. The current report card is saved
   as the "before" in git (commit "League rule: push and void count as wins").
+
+## 2026-12-10: Drive folder for slip screenshots
+
+- Will connected the service account; a read of the live sheet through it works.
+- New `pull-slips` command (`drive.py`): copies screenshots from one shared
+  Drive folder into `data/raw/slips/`. Read-only Drive scope, plain `requests`
+  calls to the Drive API through google-auth (already installed with gspread),
+  so no new dependency.
+- Slip names follow Will's convention: `Week5_P1`, `Week5_P2` (two screenshots
+  of one slip), `Week5.2_P1` (second parlay of the week). All parts of a slip
+  are sent to the model together, in order.
+- "Pull into the repo" means the project folder, not git: the slips folder is
+  gitignored because the repo is public.
+- Files are only taken if named like a slip, and only the last part of a Drive
+  file name is used, so a strangely named file can't be written outside the
+  slips folder.
+- Not verified: the real Drive download (needs the Drive API enabled and the
+  folder shared). Tested with a fake Drive session only.

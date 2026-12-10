@@ -16,6 +16,9 @@ from commish.resolve import normalize, resolve_team
     ("Bijan 117+ all purpose", "threshold", 116.5),
     ("K9 20+ receiving yards", "threshold", 19.5),
     ("Josh Cameron over 75+ receiving yards", "threshold", 74.5),
+    ("Derrick Henry 90.5+ rush+rec yds", "over", 90.5),   # a half-point "+" is an over
+    ("Christian McCaffrey o107.5 rush+rec yds", "over", 107.5),
+    ("Bijan Robinson 125+ rush+rec yds", "threshold", 124.5),
     ("Vikings -3.5", "spread", -3.5),
     ("Giants +10.5", "spread", 10.5),
     ("Vikings -10 1/2", "spread", -10.5),

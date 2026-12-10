@@ -12,12 +12,14 @@ name + exact line) and the parlay odds. Low-confidence rows are listed but
 never written. The writing itself is done by sheet_write.py after I say yes.
 """
 import base64
+import hashlib
+import json
 import re
 from pathlib import Path
 
 import anthropic
 
-from . import config, parser
+from . import cache, config, parser
 from .sheet_write import change
 
 # "Week5_P1", "Week 12.2_P2", "week5": week, optional ".round", optional "_P<part>".
@@ -31,6 +33,10 @@ Match each slip leg to the member whose pick it is, and rewrite that pick so it 
 team in full and states the exact line from the slip. Use these forms only:
   "Malik Nabers o56.5 rec yds"   "Josh Allen u1.5 pass TDs"   "Bijan Robinson 117+ rush+rec yds"
   "Vikings -3.5"   "Giants +10.5"   "Bears ML"   "Bengals/Falcons u52.5"   "Derrick Henry anytime TD"
+
+  "Jake Elliott o1.5 XPM" (kicker extra points)
+Write "N+" only when the slip itself shows a whole number with a plus ("50+"). A half-point line \
+is always "o" or "u" ("o90.5"), never "90.5+".
 
 Rules:
 - Only use what is visible on the slip. If a member's leg is not on the slip, or you cannot tell \
@@ -89,22 +95,49 @@ def find_slips(folder=None):
     return found
 
 
-def read_slip(image_paths, rnd, client=None):
+def image_type(data):
+    """Work out the real image format from the file's first bytes.
+
+    The file name cannot be trusted: phones save JPEGs with a .PNG name, and
+    the API rejects an image whose declared type does not match its contents.
+    """
+    if data.startswith(b"\x89PNG"):
+        return "image/png"
+    if data.startswith(b"\xff\xd8"):
+        return "image/jpeg"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+def read_slip(image_paths, rnd, client=None, fresh=False):
     """Ask the model to read one round's screenshots. Returns the submit_slip input."""
-    client = client or anthropic.Anthropic()
-    content = []
+    content, fingerprint = [], hashlib.sha1()
     for path in image_paths:
-        data = base64.standard_b64encode(path.read_bytes()).decode("ascii")
+        data = path.read_bytes()
+        media_type = image_type(data)
+        if media_type is None:
+            raise ValueError(f"{path.name} is not a PNG, JPEG or WebP image")
+        fingerprint.update(data)
         content.append({"type": "image", "source": {
-            "type": "base64", "media_type": MEDIA_TYPES[path.suffix.lower()], "data": data}})
+            "type": "base64", "media_type": media_type,
+            "data": base64.standard_b64encode(data).decode("ascii")}})
     picks = "\n".join(f"- {leg['member']}: {leg['raw_text'] or '(blank)'}" for leg in rnd["legs"])
     content.append({"type": "text", "text": f"{rnd['round_label']} picks in the sheet:\n{picks}"})
+
+    # Same screenshots + same picks + same prompt = same answer, with no second API call.
+    key = json.dumps([config.MODEL, SLIP_PROMPT, fingerprint.hexdigest(), picks])
+    cached = None if fresh else cache.load("slips", key)
+    if cached:
+        return cached
+    client = client or anthropic.Anthropic()
 
     response = client.messages.create(
         model=config.MODEL, max_tokens=8000, system=SLIP_PROMPT, tools=[SUBMIT_SLIP],
         output_config={"effort": "medium"}, messages=[{"role": "user", "content": content}])
     for block in response.content:
         if block.type == "tool_use" and block.name == "submit_slip":
+            cache.save("slips", key, dict(block.input))
             return dict(block.input)
     return {"odds": None, "legs": []}  # the model did not answer in the required form
 
@@ -131,8 +164,13 @@ def plan_round(rnd, slip):
         elif parser.parse_line(new) is None:
             skipped.append((leg["member"], f"proposed text {new!r} still has no line the parser can read"))
         elif new != old:
-            changes.append(change("Picks", f"B{leg['row']}", leg["raw_text"], new,
-                                  f"{rnd['round_label']} {leg['member']}: line from slip"))
+            why = f"{rnd['round_label']} {leg['member']}: line from slip"
+            old_line, new_line = parser.parse_line(old), parser.parse_line(new)
+            if old_line and old_line["line"] != new_line["line"] and old_line["kind"] != "unclear":
+                # The sheet already had a line and the slip disagrees. Worth a second look,
+                # because the W/L in the sheet was decided on the real bet.
+                why += f"  ** LINE DIFFERS from sheet: {old_line['line']:g} -> {new_line['line']:g} **"
+            changes.append(change("Picks", f"B{leg['row']}", leg["raw_text"], new, why))
 
     odds = slip.get("odds")
     if odds is not None and rnd["odds"] is None:  # never replace odds that are already recorded

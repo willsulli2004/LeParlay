@@ -105,7 +105,7 @@ def test_pull_slips_downloads_only_new_slip_files(tmp_path):
 
 def test_read_slip_sends_images_and_returns_the_tool_input(tmp_path):
     image = tmp_path / "Week5_P1.png"
-    image.write_bytes(b"fake image bytes")
+    image.write_bytes(b"\x89PNG fake image bytes")
     answer = {"odds": None, "legs": [slip_leg("Billy", "Bears ML")]}
     sent = {}
 
@@ -115,10 +115,27 @@ def test_read_slip_sends_images_and_returns_the_tool_input(tmp_path):
         return SimpleNamespace(content=[block], stop_reason="tool_use")
 
     client = SimpleNamespace(messages=SimpleNamespace(create=create))
-    assert slips.read_slip([Path(image)], make_round(), client=client) == answer
+    assert slips.read_slip([Path(image)], make_round(), client=client, fresh=True) == answer
     content = sent["messages"][0]["content"]
     assert content[0]["type"] == "image" and content[0]["source"]["media_type"] == "image/png"
     assert "Billy: Nabers over" in content[-1]["text"]
+
+
+def test_image_type_comes_from_the_bytes_not_the_name(tmp_path):
+    assert slips.image_type(b"\x89PNG\r\n\x1a\n....") == "image/png"
+    assert slips.image_type(b"\xff\xd8\xff\xe0....") == "image/jpeg"
+    assert slips.image_type(b"RIFF\x00\x00\x00\x00WEBPVP8 ") == "image/webp"
+    assert slips.image_type(b"hello") is None
+
+
+def test_slip_plan_flags_a_line_that_differs_from_the_sheet():
+    rnd = make_round()
+    rnd["legs"][0]["raw_text"] = "Rams -3.5"
+    changes, _ = slips.plan_round(rnd, {"odds": None, "legs": [slip_leg("Billy", "Rams -2.5")]})
+    assert "LINE DIFFERS" in changes[0]["why"] and "-3.5 -> -2.5" in changes[0]["why"]
+    # Adding a line where there was none is not flagged.
+    changes, _ = slips.plan_round(make_round(), {"odds": None, "legs": [slip_leg("Billy", "Malik Nabers o56.5 rec yds")]})
+    assert "LINE DIFFERS" not in changes[0]["why"]
 
 
 def test_live_check_treats_numbers_and_blanks_sensibly():

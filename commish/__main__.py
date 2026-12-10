@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 
+import anthropic
 import openpyxl
 
 from . import backtest, config, drive, grading, profanity, sheet, sheet_write, slips
@@ -134,7 +135,13 @@ def cmd_read_slips(args):
             continue
         rnd = rounds[key]
         print(f"\n{rnd['round_label']}: reading {len(paths)} screenshot(s)...")
-        changes, skipped = slips.plan_round(rnd, slips.read_slip(paths, rnd))
+        try:
+            reading = slips.read_slip(paths, rnd, fresh=args.fresh)
+        except (ValueError, anthropic.APIError) as error:
+            # One bad screenshot should not throw away the other weeks.
+            print(f"  could not read this slip, skipped: {error}")
+            continue
+        changes, skipped = slips.plan_round(rnd, reading)
         sheet_write.print_plan(changes)
         for member, reason in skipped:
             print(f"  left alone: {member}: {reason}")
@@ -191,6 +198,7 @@ def main():
     p = commands.add_parser("read-slips", help="read bet-slip screenshots and write exact lines into the sheet")
     p.add_argument("--week", type=int, help="only this week")
     p.add_argument("--dry-run", action="store_true", help="show the plan and stop")
+    p.add_argument("--fresh", action="store_true", help="ignore cached readings and ask the model again")
     p.set_defaults(func=cmd_read_slips)
 
     args = parser.parse_args()

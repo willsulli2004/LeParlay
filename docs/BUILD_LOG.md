@@ -223,3 +223,40 @@ screenshots. This was not in the original brief.
   slips folder.
 - Not verified: the real Drive download (needs the Drive API enabled and the
   folder shared). Tested with a fake Drive session only.
+
+## 2026-12-10: First real run of read-slips (dry run only, nothing written)
+
+Will connected Drive, pulled 26 screenshots (13 slips) and ran the dry runs.
+
+**Bugs the real data exposed**
+- Crash on Week 12.2: the two files are named `.PNG` but are really JPEGs, and
+  the API rejects an image whose declared type is wrong. The code trusted the
+  file extension. Now it reads the first bytes of the file (`slips.image_type`).
+  The fake-model tests could never have caught this.
+- One crash threw away 11 weeks of already-paid-for readings. Slip readings are
+  now cached (keyed by the image bytes, the picks, the prompt and the model),
+  and a failed slip is skipped instead of stopping the run. A repeat dry run
+  takes seconds and costs nothing.
+- The model wrote "Derrick Henry 90.5+ rush+rec yds". The parser read "90.5+"
+  as "90 or more" (line 90.0). Wrong: a half-point plus is an over. Fixed in the
+  parser and the prompt now forbids that form.
+- The model is not deterministic: "Bryce Young 200+" was 0.60 confidence on the
+  first run (left alone) and higher on the second (planned). The cache now pins
+  whichever reading was shown, so what I approve is what gets written.
+
+**New safety: lines that differ from the sheet are flagged**
+- 20 of 118 planned changes replace a line the sheet already had with a
+  different one from the slip (e.g. "Rams -3.5" -> -2.5, "Caleb Williams 280+"
+  -> o256.5, "Josh Cameron 75+" -> o41.5). They print with ** LINE DIFFERS **.
+- Spot-checked by eye against the screenshots for weeks 3, 12 and 12.2: every
+  flagged line there matches the slip. The sheet text was written from memory.
+- First version of the flag also fired on "3+ receptions" -> "o2.5 receptions"
+  (same line, different wording). Now it compares the numbers only.
+
+**Things the slips revealed about the data**
+- Week 3: the slip says +81481, the sheet says 10185.1. Recorded odds are never
+  overwritten, so this needs Will's decision.
+- The stake is not always $10 (the week 12 slip is $25), and some slips carry
+  an odds boost. "What it would have paid" has to say which number it uses.
+- "My Bets" screenshots show the sportsbook's own tick/cross per leg, which
+  is a better answer key than the sheet. Not used yet.

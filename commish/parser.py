@@ -33,7 +33,11 @@ def parse_line(text):
 
     threshold = THRESHOLD.search(text)
     if threshold:
-        return {"kind": "threshold", "line": float(threshold.group(1)) - 0.5}
+        number = float(threshold.group(1))
+        if not number.is_integer():
+            # "90.5+" is already a half-point line: it means over 90.5, not 90 or more.
+            return {"kind": "over", "line": number}
+        return {"kind": "threshold", "line": number - 0.5}
 
     number = ANY_NUMBER.search(text)
     if number and OVER.search(text):

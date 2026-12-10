@@ -1,0 +1,89 @@
+"""Tests for planning sheet writes. Nothing here touches Google or the Claude API."""
+from pathlib import Path
+from types import SimpleNamespace
+
+from commish import sheet_write, slips
+
+
+def make_round(odds=None):
+    members = ["Billy", "Avery", "Quilan"]
+    texts = ["Nabers over", "Vikings to cover", "Bears ML"]
+    return {"round_label": "Week 5", "row": 56, "odds": odds, "week": 5, "round_number": 1,
+            "legs": [{"member": m, "raw_text": t, "row": 58 + i, "result": "W"}
+                     for i, (m, t) in enumerate(zip(members, texts))]}
+
+
+def slip_leg(member, text, confidence=0.95, note=""):
+    return {"member": member, "corrected_text": text, "confidence": confidence, "note": note}
+
+
+def test_formulas_count_push_and_void_as_wins():
+    formula = sheet_write.status_formula(6, 15)
+    assert formula.startswith('=IF(COUNTIF($C$6:$C$15,"L")>0,"MISS",')
+    assert all(f'COUNTIF($C$6:$C$15,"{letter}")' in formula for letter in "WPV")
+    assert sheet_write.correct_formula(4) == (
+        '=COUNTIFS(Picks!$A:$A,$B4,Picks!$C:$C,"W")+COUNTIFS(Picks!$A:$A,$B4,Picks!$C:$C,"P")'
+        '+COUNTIFS(Picks!$A:$A,$B4,Picks!$C:$C,"V")')
+
+
+def test_overhaul_plan_skips_cells_that_are_already_right():
+    parsed = {"rounds": [make_round()], "members": ["Billy"]}
+    cells = {("Picks", "D56"): "Parlay:", ("Picks", "E56"): None,
+             ("Leaderboard", "C4"): sheet_write.correct_formula(4)}
+    changes, dropdowns = sheet_write.plan_overhaul(parsed, lambda s, c: cells.get((s, c)))
+    assert [(c["sheet"], c["cell"]) for c in changes] == [("Picks", "E56")]
+    assert dropdowns == ["C58:C67"]
+    # No planned change ever targets a result cell.
+    assert not any(c["cell"].startswith("C") and c["sheet"] == "Picks" for c in changes)
+
+
+def test_slip_plan_writes_only_confident_parseable_changes():
+    slip = {"odds": 43166.0, "legs": [
+        slip_leg("Billy", "Malik Nabers o56.5 rec yds"),
+        slip_leg("Avery", "Vikings -3.5", confidence=0.5, note="two Vikings legs on the slip"),
+        slip_leg("Quilan", "Bears ML"),                       # unchanged
+        slip_leg("Nobody", "Chiefs ML"),
+    ]}
+    changes, skipped = slips.plan_round(make_round(), slip)
+    assert [(c["cell"], c["old"], c["new"]) for c in changes] == [
+        ("B58", "Nabers over", "Malik Nabers o56.5 rec yds"),
+        ("D57", None, 43166),
+    ]
+    assert [member for member, _ in skipped] == ["Avery", "Nobody"]
+
+
+def test_slip_plan_never_replaces_recorded_odds_or_accepts_lineless_text():
+    slip = {"odds": 999, "legs": [slip_leg("Billy", "Malik Nabers over"), slip_leg("Avery", None, note="not on slip")]}
+    changes, skipped = slips.plan_round(make_round(odds=43166), slip)
+    assert changes == []
+    assert len(skipped) == 2 and "no line" in skipped[0][1]
+
+
+def test_find_slips_reads_week_and_round_from_names(tmp_path):
+    for name in ["w05.png", "w05-r2.jpg", "week12_pt2-b.png", "W5-r1-part2.PNG", "notes.txt", "random.png"]:
+        (tmp_path / name).write_bytes(b"x")
+    found = slips.find_slips(tmp_path)
+    assert {key: len(paths) for key, paths in found.items()} == {(5, 1): 2, (5, 2): 1, (12, 2): 1}
+
+
+def test_read_slip_sends_images_and_returns_the_tool_input(tmp_path):
+    image = tmp_path / "w05.png"
+    image.write_bytes(b"fake image bytes")
+    answer = {"odds": None, "legs": [slip_leg("Billy", "Bears ML")]}
+    sent = {}
+
+    def create(**kwargs):
+        sent.update(kwargs)
+        block = SimpleNamespace(type="tool_use", name="submit_slip", input=answer)
+        return SimpleNamespace(content=[block], stop_reason="tool_use")
+
+    client = SimpleNamespace(messages=SimpleNamespace(create=create))
+    assert slips.read_slip([Path(image)], make_round(), client=client) == answer
+    content = sent["messages"][0]["content"]
+    assert content[0]["type"] == "image" and content[0]["source"]["media_type"] == "image/png"
+    assert "Billy: Nabers over" in content[-1]["text"]
+
+
+def test_live_check_treats_numbers_and_blanks_sensibly():
+    assert sheet_write._same(43166, "43166") and sheet_write._same("", None)
+    assert not sheet_write._same("W", "L")

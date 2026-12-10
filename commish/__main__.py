@@ -3,7 +3,9 @@ import argparse
 import json
 import sys
 
-from . import backtest, config, grading, profanity, sheet
+import openpyxl
+
+from . import backtest, config, grading, profanity, sheet, sheet_write, slips
 
 
 def build_site(show_details=False):
@@ -77,6 +79,65 @@ def cmd_backtest(args):
     build_site()
 
 
+def fresh_sheet():
+    """Download the live sheet (so plans are made against today's contents) and parse it."""
+    if config.SHEET_ID:
+        sheet.download_sheet()
+    return sheet.parse_sheet()
+
+
+def cmd_sheet_overhaul(args):
+    """One-time upgrade of the Google Sheet: P/V in the Result dropdown and in the formulas."""
+    parsed = fresh_sheet()
+    workbook = openpyxl.load_workbook(config.RAW_SHEET, data_only=False)
+    changes, dropdowns = sheet_write.plan_overhaul(
+        parsed, lambda sheet_name, cell: workbook[sheet_name][cell].value)
+    if not changes:
+        print("Formulas and labels are already up to date.")
+    print(f"Planned changes ({len(changes)}):")
+    sheet_write.print_plan(changes, dropdowns)
+    if args.dry_run:
+        print("\nDry run: nothing written.")
+    elif sheet_write.confirm(len(changes) + len(dropdowns)):
+        sheet_write.apply_changes(changes, dropdowns)
+    else:
+        print("Nothing written.")
+
+
+def cmd_read_slips(args):
+    """Read bet-slip screenshots and write the exact lines into the sheet's pick text."""
+    found = slips.find_slips()
+    if args.week:
+        found = {key: paths for key, paths in found.items() if key[0] == args.week}
+    if not found:
+        sys.exit(f"No screenshots found in {config.SLIPS_DIR}. Name them like w05.png or w05-r2.png.")
+    parsed = fresh_sheet()
+    rounds = {(rnd["week"], rnd["round_number"]): rnd for rnd in parsed["rounds"]}
+
+    all_changes = []
+    for key, paths in sorted(found.items()):
+        if key not in rounds:
+            print(f"Week {key[0]} round {key[1]}: no such round in the sheet, skipped.")
+            continue
+        rnd = rounds[key]
+        print(f"\n{rnd['round_label']}: reading {len(paths)} screenshot(s)...")
+        changes, skipped = slips.plan_round(rnd, slips.read_slip(paths, rnd))
+        sheet_write.print_plan(changes)
+        for member, reason in skipped:
+            print(f"  left alone: {member}: {reason}")
+        all_changes += changes
+
+    if not all_changes:
+        print("\nNothing to change.")
+    elif args.dry_run:
+        print("\nDry run: nothing written.")
+    elif sheet_write.confirm(len(all_changes)):
+        sheet_write.apply_changes(all_changes)
+        print("Now run `python -m commish import-sheet` to pull the updated sheet.")
+    else:
+        print("Nothing written.")
+
+
 def main():
     # Windows terminals default to an encoding that cannot print emoji.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -106,6 +167,15 @@ def main():
     p.add_argument("--weeks", default="1-13", help="a range like 1-13, or one week")
     p.add_argument("--fresh", action="store_true", help="ignore cached verdicts and ask the model again")
     p.set_defaults(func=cmd_backtest)
+
+    p = commands.add_parser("sheet-overhaul", help="one-time: add P/V to the Google Sheet's dropdown and formulas")
+    p.add_argument("--dry-run", action="store_true", help="show the plan and stop")
+    p.set_defaults(func=cmd_sheet_overhaul)
+
+    p = commands.add_parser("read-slips", help="read bet-slip screenshots and write exact lines into the sheet")
+    p.add_argument("--week", type=int, help="only this week")
+    p.add_argument("--dry-run", action="store_true", help="show the plan and stop")
+    p.set_defaults(func=cmd_read_slips)
 
     args = parser.parse_args()
     args.func(args)

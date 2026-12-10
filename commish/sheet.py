@@ -128,6 +128,7 @@ def parse_sheet(path=None):
             # Column 4 (comments) is deliberately not read here.
             legs.append({
                 "leg_id": f"{round_id}-{member.lower()}",
+                "row": leg_row,  # sheet row, used only when writing back
                 "member": member,
                 "raw_text": raw_text,
                 "result": result,
@@ -135,6 +136,7 @@ def parse_sheet(path=None):
 
         rounds.append({
             "round_id": round_id,
+            "row": row,
             "week": week,
             "round_number": round_number,
             "round_label": label,

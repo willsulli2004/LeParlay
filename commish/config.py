@@ -30,6 +30,11 @@ if "/d/" in SHEET_ID:
     # The whole URL was pasted: keep just the id between /d/ and the next slash.
     SHEET_ID = SHEET_ID.split("/d/")[1].split("/")[0]
 
+# --- Writing to the Google Sheet (see docs/SHEET_WRITE_SETUP.md) ---
+# Service-account key file. It is a secret: gitignored, never committed.
+GOOGLE_KEY_FILE = ROOT / (os.getenv("GOOGLE_KEY_FILE") or "google-service-account.json")
+SLIPS_DIR = ROOT / "data" / "raw" / "slips"  # bet-slip screenshots, private
+
 # --- Agent settings ---
 SLEEPER_LEAGUE_ID = os.getenv("SLEEPER_LEAGUE_ID") or ""
 MODEL = os.getenv("COMMISH_MODEL") or "claude-sonnet-5-5"

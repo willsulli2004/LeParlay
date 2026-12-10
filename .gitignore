@@ -16,3 +16,7 @@ __pycache__/
 
 # Claude Code local preview settings
 .claude/
+
+# Google service-account key for writing to the sheet (a secret)
+google-service-account*.json
+*service-account*.json

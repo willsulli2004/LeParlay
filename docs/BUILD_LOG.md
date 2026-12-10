@@ -175,3 +175,33 @@ Will's ruling: a push or a voided leg counts as a win. Changes:
   now agrees, and Marvin Harrison Jr. not playing (VOID = win, sheet L) is now a
   third disagreement.
 - The two possible sheet errors (Nabers week 5, Maye week 10) are left as they are.
+
+## 2026-12-10: Scope change, the agent can write to the Google Sheet
+
+Will asked for write access so the sheet itself can be overhauled: a P/V option
+for results, and old picks rewritten with their real lines from bet-slip
+screenshots. This was not in the original brief.
+
+**Decisions**
+- Access is a Google service account (key file gitignored, Sheets scope only),
+  through the `gspread` library. Setup steps: `SHEET_WRITE_SETUP.md`.
+- All writing lives in one file, `sheet_write.py`. Every write is: download
+  fresh -> build a plan -> print it -> wait for "yes" -> re-read each target
+  cell live -> write only if nothing moved. `--dry-run` stops after the plan.
+- Nothing can change an existing W/L. `sheet-overhaul` touches formulas, one
+  label and the dropdown; `read-slips` touches pick text and missing odds.
+- `read-slips` refuses to write a "corrected" pick that the line parser still
+  cannot read, or one the model is under 0.75 sure of. Those are listed instead.
+- New formulas use plain `COUNTIF + COUNTIF + COUNTIF` for W/P/V rather than an
+  array trick, so they read the same as the formulas already in the sheet.
+
+**Not verified yet (be honest in the demo)**
+- `sheet-overhaul`: the plan is verified (30 changes in a dry run against the
+  live sheet). The actual write is untested until the service account exists.
+- `read-slips`: tested with a fake model only. No real screenshot has been read
+  yet, so the prompt may need tuning once there is one.
+
+**Consequence for the backtest**
+- Rewriting old picks changes what the backtest measures: most of the 29
+  "no line recorded" legs become gradeable. The current report card is saved
+  as the "before" in git (commit "League rule: push and void count as wins").

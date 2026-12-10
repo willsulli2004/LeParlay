@@ -129,14 +129,14 @@ function renderReportCard(report) {
   document.querySelector("#report-intro").textContent =
     "The agent re-graded " + s.human_graded_legs + " legs from weeks " + report.weeks +
     " without seeing our results, then we compared. " + s.no_line +
-    " had no line written down, so it was not asked about those.";
+    " had no line written down, so it was not asked about those. A push or void counts as a win.";
 
   const stats = document.querySelector("#report-stats");
   const accuracy = s.accuracy === null ? "–" : (s.accuracy * 100).toFixed(1) + "%";
   for (const [value, label] of [
     [accuracy, "agreed with us when it gave a verdict (" + s.agree + " of " + s.agent_decided + ")"],
     [s.disagree, "disagreements"],
-    [s.agent_abstained, "sent to review, void or push"],
+    [s.agent_abstained, "sent to human review"],
   ]) {
     const box = el("div", "stat");
     box.append(el("span", "stat-value", value), el("span", "stat-label", label));

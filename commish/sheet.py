@@ -118,9 +118,10 @@ def parse_sheet(path=None):
             raw_text = _text(picks.cell(row=leg_row, column=2).value)
             result = _text(picks.cell(row=leg_row, column=3).value)
             if result:
-                result = result.upper()
-                if result not in ("W", "L"):
-                    warnings.append(f"{where}: result {result!r} is not W or L, treated as blank")
+                # W, L, P (push) or V (void). The full words are accepted too.
+                result = {"PUSH": "P", "VOID": "V"}.get(result.upper(), result.upper())
+                if result not in ("W", "L", "P", "V"):
+                    warnings.append(f"{where}: result {result!r} is not W, L, P or V, treated as blank")
                     result = None
             if result and not raw_text:
                 warnings.append(f"{where}: {member} has result {result} but no pick text")
@@ -152,8 +153,9 @@ def parse_sheet(path=None):
     }
 
 
-SHEET_TO_VERDICT = {"W": "HIT", "L": "MISS"}
-VERDICT_TO_RESULT = {"HIT": "W", "MISS": "L"}  # PUSH, VOID and NEEDS_REVIEW count as neither
+SHEET_TO_VERDICT = {"W": "HIT", "L": "MISS", "P": "PUSH", "V": "VOID"}
+# League rule: a push or void counts as a win. NEEDS_REVIEW counts as nothing yet.
+VERDICT_TO_RESULT = {"HIT": "W", "MISS": "L", "PUSH": "W", "VOID": "W"}
 
 
 def final_verdict(leg, agent_verdict, override):

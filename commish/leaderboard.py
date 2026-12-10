@@ -1,7 +1,7 @@
 """Rebuilds the sheet's Leaderboard tab from the parsed rounds.
 
 Sheet formulas being copied:
-  Correct    = COUNTIFS(member, result "W")
+  Correct    = COUNTIFS(member, result "W")   (league rule: P and V also count)
   Wrong      = COUNTIFS(member, result "L")
   Win %      = Correct / (Correct + Wrong), or 0 with nothing graded
   Times Paid = number of rounds where the member is in "Paid by"
@@ -10,16 +10,15 @@ Sheet formulas being copied:
 """
 
 
-def round_status(legs, legs_per_round=10):
-    """HIT = every leg settled with no loss, MISS = any leg lost, otherwise PENDING.
+# League rule (Will, Dec 2026): a push or a voided leg counts as a win.
+WIN_RESULTS = ("W", "P", "V")
 
-    Blank is not a loss. A PUSH or VOID leg is settled but is not a win or a loss.
-    """
+
+def round_status(legs, legs_per_round=10):
+    """HIT = every leg won, MISS = any leg lost, otherwise PENDING. Blank is not a loss."""
     if any(leg["result"] == "L" for leg in legs):
         return "MISS"
-    wins = sum(1 for leg in legs if leg["result"] == "W")
-    neutral = sum(1 for leg in legs if leg.get("verdict") in ("PUSH", "VOID"))
-    if wins and wins + neutral == legs_per_round:
+    if sum(1 for leg in legs if leg["result"] in WIN_RESULTS) == legs_per_round:
         return "HIT"
     return "PENDING"
 
@@ -28,7 +27,7 @@ def build_leaderboard(members, rounds, buy_in):
     rows = []
     for member in members:
         legs = [leg for rnd in rounds for leg in rnd["legs"] if leg["member"] == member]
-        correct = sum(1 for leg in legs if leg["result"] == "W")
+        correct = sum(1 for leg in legs if leg["result"] in WIN_RESULTS)
         wrong = sum(1 for leg in legs if leg["result"] == "L")
         graded = correct + wrong
         times_paid = sum(1 for rnd in rounds if rnd["paid_by"] == member)

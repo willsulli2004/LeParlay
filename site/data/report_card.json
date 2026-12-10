@@ -7,12 +7,12 @@
     "human_graded_legs": 128,
     "no_line": 29,
     "sent_to_agent": 99,
-    "agent_decided": 84,
-    "agent_abstained": 15,
-    "agree": 82,
-    "disagree": 2,
-    "accuracy": 0.9761904761904762,
-    "auto_graded_correctly": 0.640625,
+    "agent_decided": 86,
+    "agent_abstained": 13,
+    "agree": 83,
+    "disagree": 3,
+    "accuracy": 0.9651162790697675,
+    "auto_graded_correctly": 0.6484375,
     "confusion": {
       "W": {
         "HIT": 51,
@@ -46,6 +46,23 @@
         "value": 121,
         "source": "Sleeper weekly stats",
         "game": "NYG @ WSH week 5"
+      }
+    },
+    {
+      "leg_id": "2026-w05-r1-neil",
+      "week": 5,
+      "round_label": "Week 5",
+      "member": "Neil",
+      "text": "Marvin Harrison Jr. o 30.5 receiving",
+      "sheet": "L",
+      "agent": "VOID",
+      "bucket": "disagree",
+      "confidence": 0.9,
+      "reasoning": "Marvin Harrison Jr. has no game recorded in week 5 (played: false), so the leg is void. I read \"receiving\" as receiving yards, over 30.5.",
+      "evidence": {
+        "value": null,
+        "source": "Sleeper weekly stats via get_player_stats",
+        "game": "HOU @ TEN week 5"
       }
     },
     {
@@ -119,23 +136,6 @@
       }
     },
     {
-      "leg_id": "2026-w05-r1-neil",
-      "week": 5,
-      "round_label": "Week 5",
-      "member": "Neil",
-      "text": "Marvin Harrison Jr. o 30.5 receiving",
-      "sheet": "L",
-      "agent": "VOID",
-      "bucket": "abstained",
-      "confidence": 0.9,
-      "reasoning": "Marvin Harrison Jr. has no game recorded in week 5 (played: false), so the leg is void. I read \"receiving\" as receiving yards, over 30.5.",
-      "evidence": {
-        "value": null,
-        "source": "Sleeper weekly stats via get_player_stats",
-        "game": "HOU @ TEN week 5"
-      }
-    },
-    {
       "leg_id": "2026-w05-r1-aiden",
       "week": 5,
       "round_label": "Week 5",
@@ -150,23 +150,6 @@
         "value": 19,
         "source": "Sleeper weekly stats, week 5",
         "game": "TB @ DAL"
-      }
-    },
-    {
-      "leg_id": "2026-w05-r2-aiden",
-      "week": 5,
-      "round_label": "Week 5 Pt2",
-      "member": "Aiden",
-      "text": "Cinci-7",
-      "sheet": "W",
-      "agent": "PUSH",
-      "bucket": "abstained",
-      "confidence": 0.9,
-      "reasoning": "Cincinnati won 31-24, a margin of 7, which lands exactly on the -7 spread, so it's a push.",
-      "evidence": {
-        "value": 7,
-        "source": "ESPN scoreboard via get_game_result",
-        "game": "CIN @ MIA week 5, 31-24"
       }
     },
     {

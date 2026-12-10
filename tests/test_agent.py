@@ -97,11 +97,14 @@ def test_humans_always_beat_the_agent():
     assert sheet.final_verdict({"result": None}, None, None) == (None, None)
 
 
-def test_push_and_void_do_not_sink_a_parlay():
-    legs = [{"result": "W"}] * 8 + [{"result": None, "verdict": "PUSH"}, {"result": None, "verdict": "VOID"}]
+def test_push_and_void_count_as_wins():
+    # League rule: a push or a voided leg is a win for the member and the parlay.
+    legs = [{"result": "W"}] * 8 + [{"result": "P"}, {"result": "V"}]
     assert round_status(legs) == "HIT"
-    legs[0] = {"result": None, "verdict": "NEEDS_REVIEW"}
+    legs[0] = {"result": None}  # still waiting on review
     assert round_status(legs) == "PENDING"
+    assert sheet.VERDICT_TO_RESULT["PUSH"] == "W" and sheet.VERDICT_TO_RESULT["VOID"] == "W"
+    assert sheet.final_verdict({"result": "P"}, None, None) == ("PUSH", "human")
 
 
 def test_backtest_summary_counts_every_leg_once():

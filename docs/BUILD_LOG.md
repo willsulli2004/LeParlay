@@ -162,3 +162,16 @@ model `claude-sonnet-5-5`, prompt v1. The agent only ever sees pick text + week.
 - `SHEET_ID` in `.env` held the whole sheet URL, not just the id. `config.py`
   now accepts either.
 - The backtest grades 4 legs at a time in threads, or it takes ~25 minutes.
+
+## 2026-12-10: League rule change after the backtest
+
+Will's ruling: a push or a voided leg counts as a win. Changes:
+- `leaderboard.WIN_RESULTS = ("W", "P", "V")` is the one place the rule lives.
+  PUSH/VOID still show under their own label on the page.
+- The importer accepts `P` / `V` (or `PUSH` / `VOID`) in the sheet's Result column.
+- Backtest re-scored from cache (no new API calls): 83 agree, 3 disagree,
+  13 abstained -> **96.5% (83/86)**. The number went *down* from 97.6%, because
+  the rule turned two former abstentions into verdicts: "Cinci-7" (PUSH, sheet W)
+  now agrees, and Marvin Harrison Jr. not playing (VOID = win, sheet L) is now a
+  third disagreement.
+- The two possible sheet errors (Nabers week 5, Maye week 10) are left as they are.

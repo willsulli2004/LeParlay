@@ -5,16 +5,19 @@ only the pick text and the week. Output: site/data/report_card.json.
 
 Every human-graded leg lands in exactly one bucket:
   no_line    the text has no line, so the agent was never asked
-  agree      agent said HIT/MISS and the sheet says the same
-  disagree   agent said HIT/MISS and the sheet says the opposite
-  abstained  agent said PUSH, VOID or NEEDS_REVIEW
+  agree      agent gave a verdict and the sheet says the same
+  disagree   agent gave a verdict and the sheet says the opposite
+  abstained  agent said NEEDS_REVIEW
+
+League rule: a PUSH or VOID counts as a win, so those agree with a sheet "W".
 """
 import json
 from concurrent.futures import ThreadPoolExecutor
 
 from . import agent, config, grading, parser, profanity, sheet, sources
+from .leaderboard import WIN_RESULTS
 
-SHEET_TO_VERDICT = {"W": "HIT", "L": "MISS"}
+AGENT_WINS = ("HIT", "PUSH", "VOID")
 AGENT_COLUMNS = ["HIT", "MISS", "PUSH", "VOID", "NEEDS_REVIEW"]
 
 
@@ -36,7 +39,7 @@ def summarize(rows):
         "agent_abstained": len(buckets["abstained"]),
         "agree": len(buckets["agree"]),
         "disagree": len(buckets["disagree"]),
-        # Accuracy only counts legs where the agent committed to HIT or MISS.
+        # Accuracy only counts legs where the agent committed to a verdict.
         "accuracy": len(buckets["agree"]) / decided if decided else None,
         # Share of all human-graded legs the agent graded correctly by itself.
         "auto_graded_correctly": len(buckets["agree"]) / len(rows) if rows else None,
@@ -86,15 +89,16 @@ def run_backtest(weeks, fresh=False):
         verdict["reasoning"] = profanity.mask(verdict["reasoning"])
         verdicts[leg["leg_id"]] = {"leg_id": leg["leg_id"], "week": rnd["week"], "raw_text": text, **verdict}
 
+        sheet_win = leg["result"] in WIN_RESULTS
         if parser.parse_line(text) is None:
             bucket = "no_line"
-        elif verdict["verdict"] not in ("HIT", "MISS"):
+        elif verdict["verdict"] == "NEEDS_REVIEW":
             bucket = "abstained"
         else:
-            bucket = "agree" if verdict["verdict"] == SHEET_TO_VERDICT[leg["result"]] else "disagree"
+            bucket = "agree" if (verdict["verdict"] in AGENT_WINS) == sheet_win else "disagree"
         rows.append({
             "leg_id": leg["leg_id"], "week": rnd["week"], "round_label": rnd["round_label"],
-            "member": leg["member"], "text": text, "sheet": leg["result"],
+            "member": leg["member"], "text": text, "sheet": "W" if sheet_win else "L",
             "agent": verdict["verdict"], "bucket": bucket, "confidence": verdict["confidence"],
             "reasoning": verdict["reasoning"], "evidence": verdict["evidence"],
         })
@@ -132,7 +136,7 @@ def print_report(report):
     print(f"  sent to the agent:                    {s['sent_to_agent']}")
     print(f"    agreed with the sheet:    {s['agree']}")
     print(f"    disagreed with the sheet: {s['disagree']}")
-    print(f"    abstained (review/void):  {s['agent_abstained']}")
+    print(f"    abstained (sent to review): {s['agent_abstained']}")
     if s["accuracy"] is not None:
         print(f"Accuracy when it gave a verdict: {s['accuracy']:.1%} ({s['agree']}/{s['agent_decided']})")
     print("\nConfusion table (rows = sheet, columns = agent):")

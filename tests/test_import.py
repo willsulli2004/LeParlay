@@ -78,7 +78,7 @@ def test_members_come_from_row_number_and_comments_are_dropped(tmp_path):
     assert second["legs"][1]["result"] is None  # "?" is not W or L
     assert second["legs"][2]["raw_text"] is None
     assert second["status"] == "PENDING"
-    assert any("not W or L" in w for w in parsed["warnings"])
+    assert any("not W, L, P or V" in w for w in parsed["warnings"])
 
 
 def test_decimal_odds_are_kept_and_warned(tmp_path):

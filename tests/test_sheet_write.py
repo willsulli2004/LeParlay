@@ -138,6 +138,24 @@ def test_slip_plan_flags_a_line_that_differs_from_the_sheet():
     assert "LINE DIFFERS" not in changes[0]["why"]
 
 
+def test_result_fixes_come_only_from_the_reviewed_file():
+    parsed = {"rounds": [make_round()]}
+    for leg in parsed["rounds"][0]["legs"]:
+        leg["leg_id"] = "2026-w05-r1-" + leg["member"].lower()
+    corrections = {
+        "2026-w05-r1-billy": {"result": "L", "reason": "slip says lost"},
+        "2026-w05-r1-avery": {"result": "W", "reason": "already right"},   # no change needed
+        "2026-w05-r1-quilan": {"result": "maybe", "reason": "typo"},
+        "2026-w99-r1-nobody": {"result": "W", "reason": "wrong id"},
+    }
+    changes, problems = sheet_write.plan_result_fixes(parsed, corrections)
+    assert [(c["cell"], c["old"], c["new"]) for c in changes] == [("C58", "W", "L")]
+    assert len(problems) == 2
+    # Applying the same file to an already-corrected sheet plans nothing.
+    parsed["rounds"][0]["legs"][0]["result"] = "L"
+    assert sheet_write.plan_result_fixes(parsed, corrections)[0] == []
+
+
 def test_live_check_treats_numbers_and_blanks_sensibly():
     assert sheet_write._same(43166, "43166") and sheet_write._same("", None)
     assert not sheet_write._same("W", "L")

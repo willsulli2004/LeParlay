@@ -52,8 +52,13 @@ Then the real thing. It prints every cell it will change and waits for `yes`:
 |---|---|---|
 | `sheet-overhaul` | HIT/MISS formulas (Picks column E), the missing "Parlay:" label, Leaderboard "Correct" formulas, the Result dropdown options (W/L/P/V) | any pick text, any existing result |
 | `read-slips` | pick text (Picks column B), parlay odds where none are recorded | results, formulas, odds already recorded |
+| `fix-results` | a result (Picks column C), only for legs listed in `data/result_corrections.json` and only to the value written there | anything else; any leg not in that file |
 
-Both commands download the sheet fresh, show the plan, ask for `yes`, and then
+`fix-results` is the only thing that can change a W/L. It does not take the
+agent's word for anything: it writes what is in `data/result_corrections.json`,
+a file edited by hand after checking each leg against the sportsbook slip.
+
+All three commands download the sheet fresh, show the plan, ask for `yes`, and then
 re-read every target cell from the live sheet. If any of them changed in the
 meantime, nothing at all is written.
 

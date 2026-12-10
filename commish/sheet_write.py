@@ -5,7 +5,9 @@ Rules it enforces:
   - Nothing is written until I type "yes".
   - Just before writing, each cell is read back from the live sheet. If any
     cell no longer holds what the plan expected, nothing at all is written.
-  - Column C (W/L results) values are never changed by anything in here.
+  - A result in column C is only ever changed by fix-results, and only to a
+    value listed in data/result_corrections.json, a file I review by hand.
+    The agent's own verdicts can never reach column C.
 
 Access is through a Google service account whose key file is gitignored.
 Setup steps: docs/SHEET_WRITE_SETUP.md
@@ -59,6 +61,29 @@ def plan_overhaul(parsed, current):
         if old != new:
             changes.append(change("Leaderboard", cell, old, new, "Correct = W + P + V"))
     return changes, dropdown_ranges
+
+
+def plan_result_fixes(parsed, corrections):
+    """Turn the hand-reviewed corrections file into sheet changes.
+
+    Returns (changes, problems). A correction is skipped, with a reason, if the
+    leg does not exist or the value is not W/L/P/V. Legs that already hold the
+    corrected result produce no change, so re-running is harmless.
+    """
+    legs = {leg["leg_id"]: (rnd, leg) for rnd in parsed["rounds"] for leg in rnd["legs"]}
+    changes, problems = [], []
+    for leg_id, item in corrections.items():
+        new = str(item.get("result", "")).upper()
+        if leg_id not in legs:
+            problems.append(f"{leg_id}: no such leg in the sheet")
+        elif new not in RESULT_OPTIONS:
+            problems.append(f"{leg_id}: result {item.get('result')!r} is not one of {'/'.join(RESULT_OPTIONS)}")
+        else:
+            rnd, leg = legs[leg_id]
+            if leg["result"] != new:
+                changes.append(change("Picks", f"C{leg['row']}", leg["result"], new,
+                                      f"{rnd['round_label']} {leg['member']} ({leg['raw_text']}): {item.get('reason', '')}"))
+    return changes, problems
 
 
 def print_plan(changes, dropdown_ranges=()):

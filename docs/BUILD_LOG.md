@@ -311,3 +311,21 @@ shown on the dashboard under each one)
   (Jonathan Taylor o68.5 rush yds). `read-slips` proposes some of these now.
 - Cam Skattebo wk6: Sleeper says he played but has zero stats; agent abstained.
 - Week 1 and week 3 odds in the sheet differ from the slips (boosted vs not).
+
+## 2026-12-10: fix-results, correcting the sheet's own mistakes
+
+- New command `fix-results`. It changes a W/L in the sheet, which nothing else
+  is allowed to do, so it is deliberately narrow: it writes only what is listed
+  in `data/result_corrections.json`. That file is hand-reviewed; the agent's
+  verdicts never flow into it automatically. Same preview / "yes" / live
+  re-check as the other writes.
+- Six corrections on file, each confirmed by the sportsbook's own mark on a
+  slip screenshot. Two disagreements are listed by the command but not written:
+  Maye (the sheet is right) and Josh Cameron (no settled slip to confirm).
+- This relaxes the rule from Milestone 2 ("the agent never overwrites a human
+  result"). The rule that survives: the agent can *flag* a human result, and
+  only a human-reviewed file can *change* it.
+- Watch out in the demo: after these corrections the backtest will show higher
+  agreement, but that is partly circular, because six of the answers were
+  corrected after the agent pointed at them. The honest headline numbers are
+  the "After (slip lines)" column above, measured before any correction.

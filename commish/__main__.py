@@ -105,6 +105,35 @@ def cmd_sheet_overhaul(args):
         print("Nothing written.")
 
 
+def cmd_fix_results(args):
+    """Apply the hand-reviewed result corrections in data/result_corrections.json to the sheet."""
+    parsed = fresh_sheet()
+    corrections = grading.load_json(config.RESULT_CORRECTIONS)
+    changes, problems = sheet_write.plan_result_fixes(parsed, corrections)
+    for problem in problems:
+        print("  skipped:", problem)
+    print(f"{len(corrections)} reviewed correction(s) on file, {len(changes)} still to apply:")
+    sheet_write.print_plan(changes)
+
+    # Backtest disagreements that nobody has ruled on are listed, never written.
+    report = grading.load_json(config.REPORT_CARD_JSON)
+    open_items = [row for row in report.get("disagreements", []) if row["leg_id"] not in corrections]
+    if open_items:
+        print("\nNot included (no reviewed correction on file):")
+        for row in open_items:
+            print(f"  {row['leg_id']}: {row['text']!r} sheet={row['sheet']} agent={row['agent']}")
+
+    if not changes:
+        print("\nNothing to change.")
+    elif args.dry_run:
+        print("\nDry run: nothing written.")
+    elif sheet_write.confirm(len(changes)):
+        sheet_write.apply_changes(changes)
+        print("Now run `python -m commish import-sheet` to pull the updated sheet.")
+    else:
+        print("Nothing written.")
+
+
 def cmd_pull_slips(args):
     """Copy bet-slip screenshots from the Google Drive folder into data/raw/slips/."""
     downloaded, skipped, ignored = drive.pull_slips()
@@ -191,6 +220,10 @@ def main():
     p = commands.add_parser("sheet-overhaul", help="one-time: add P/V to the Google Sheet's dropdown and formulas")
     p.add_argument("--dry-run", action="store_true", help="show the plan and stop")
     p.set_defaults(func=cmd_sheet_overhaul)
+
+    p = commands.add_parser("fix-results", help="apply my reviewed result corrections to the Google Sheet")
+    p.add_argument("--dry-run", action="store_true", help="show the plan and stop")
+    p.set_defaults(func=cmd_fix_results)
 
     p = commands.add_parser("pull-slips", help="download bet-slip screenshots from the Google Drive folder")
     p.set_defaults(func=cmd_pull_slips)

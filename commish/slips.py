@@ -161,6 +161,10 @@ def plan_round(rnd, slip):
             skipped.append((leg["member"], item.get("note") or "not found on the slip"))
         elif item.get("confidence", 0) < config.CONFIDENCE_THRESHOLD:
             skipped.append((leg["member"], f"low confidence ({item['confidence']:.2f}) for {new!r}: {item.get('note', '')}"))
+        elif new[0] in "=+-@":
+            # Google Sheets runs a cell that starts with one of these as a formula.
+            # Text read off an image must never be able to become one.
+            skipped.append((leg["member"], f"proposed text {new!r} starts like a spreadsheet formula, refused"))
         elif parser.parse_line(new) is None:
             skipped.append((leg["member"], f"proposed text {new!r} still has no line the parser can read"))
         elif new != old:

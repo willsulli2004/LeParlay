@@ -59,7 +59,10 @@ Decisions, dead ends, bugs and things the AI got wrong, newest at the bottom.
   The CLI now switches stdout to UTF-8.
 - One test failed on first run, and the bug was in the AI-written test helper,
   not the importer: it silently dropped the bad "?" result the test was about.
-- First Pages deploy failed: the AI wrote the workflow with action versions from
-  memory (`upload-pages-artifact@v3`, `deploy-pages@v4`) and they were out of
-  date, so the deploy step couldn't find the uploaded artifact. Fixed by looking
-  up the current releases (v5) instead of guessing.
+- The first two Pages deploys failed with "No artifacts named github-pages were
+  found", two seconds after the same job had uploaded that artifact. The AI's
+  first guess was that the action versions it wrote from memory (v3/v4) were
+  stale, so it bumped them to the current releases. That did not fix it. Simply
+  re-running the same job did, so it was a timing hiccup on GitHub's side and
+  the version bump was a wrong diagnosis (harmless, and kept). If a deploy fails
+  this way again: re-run it.

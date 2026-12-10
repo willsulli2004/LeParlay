@@ -1,8 +1,44 @@
 {
+  "bijan": {
+    "name": "Bijan Robinson",
+    "player_id": "9509",
+    "confidence": 0.9,
+    "status": "proposed"
+  },
+  "bucky": {
+    "name": "Bucky Irving",
+    "player_id": "11584",
+    "confidence": 0.85,
+    "status": "proposed"
+  },
+  "jsn": {
+    "name": "Jaxon Smith-Njigba",
+    "player_id": "9488",
+    "confidence": 0.92,
+    "status": "proposed"
+  },
+  "kyren": {
+    "name": "Kyren Williams",
+    "player_id": "8150",
+    "confidence": 0.9,
+    "status": "proposed"
+  },
+  "ollie": {
+    "name": "Ollie Gordon II",
+    "player_id": "12495",
+    "confidence": 0.75,
+    "status": "proposed"
+  },
   "skatt": {
     "name": "Cam Skattebo",
     "player_id": "12481",
     "confidence": 0.85,
+    "status": "proposed"
+  },
+  "tet": {
+    "name": "Tetairoa McMillan",
+    "player_id": "12526",
+    "confidence": 0.8,
     "status": "proposed"
   }
 }

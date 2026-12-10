@@ -17,6 +17,7 @@ DISPLAY_OVERRIDES = ROOT / "data" / "display_overrides.json"
 # Public output read by the dashboard
 SITE_DATA = ROOT / "site" / "data"
 SEASON_JSON = SITE_DATA / "season.json"
+REPORT_CARD_JSON = SITE_DATA / "report_card.json"
 
 SEASON = int(os.getenv("SEASON") or 2026)
 BUY_IN = 10  # dollars per parlay, same as the sheet's "Buy-in per week"
@@ -25,6 +26,9 @@ LEGS_PER_ROUND = 10
 # Optional: the Google Sheet's id (the long string in its URL). When set,
 # import-sheet downloads a fresh copy first, so nothing is downloaded by hand.
 SHEET_ID = os.getenv("SHEET_ID") or ""
+if "/d/" in SHEET_ID:
+    # The whole URL was pasted: keep just the id between /d/ and the next slash.
+    SHEET_ID = SHEET_ID.split("/d/")[1].split("/")[0]
 
 # --- Agent settings ---
 SLEEPER_LEAGUE_ID = os.getenv("SLEEPER_LEAGUE_ID") or ""

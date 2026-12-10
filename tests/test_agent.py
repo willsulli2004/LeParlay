@@ -102,3 +102,27 @@ def test_push_and_void_do_not_sink_a_parlay():
     assert round_status(legs) == "HIT"
     legs[0] = {"result": None, "verdict": "NEEDS_REVIEW"}
     assert round_status(legs) == "PENDING"
+
+
+def test_backtest_summary_counts_every_leg_once():
+    from commish.backtest import summarize
+    rows = [
+        {"bucket": "agree", "sheet": "W", "agent": "HIT"},
+        {"bucket": "agree", "sheet": "L", "agent": "MISS"},
+        {"bucket": "agree", "sheet": "L", "agent": "MISS"},
+        {"bucket": "disagree", "sheet": "W", "agent": "MISS"},
+        {"bucket": "abstained", "sheet": "W", "agent": "NEEDS_REVIEW"},
+        {"bucket": "no_line", "sheet": "L", "agent": "NEEDS_REVIEW"},
+    ]
+    s = summarize(rows)
+    assert (s["human_graded_legs"], s["no_line"], s["sent_to_agent"]) == (6, 1, 5)
+    assert (s["agree"], s["disagree"], s["agent_abstained"]) == (3, 1, 1)
+    assert s["accuracy"] == 0.75           # 3 of the 4 it committed to
+    assert s["auto_graded_correctly"] == 0.5  # 3 of all 6
+    assert s["confusion"]["W"] == {"HIT": 1, "MISS": 1, "PUSH": 0, "VOID": 0, "NEEDS_REVIEW": 1}
+    assert s["confusion"]["L"]["NEEDS_REVIEW"] == 0  # the no-line leg is not in the table
+
+
+def test_parse_weeks():
+    from commish.__main__ import parse_weeks
+    assert parse_weeks("1-3") == [1, 2, 3] and parse_weeks("7") == [7]

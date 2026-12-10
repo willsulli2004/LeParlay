@@ -113,6 +113,75 @@ function renderHeaderAndFooter(season) {
     "Sheet last updated " + updated.toLocaleDateString(undefined, { dateStyle: "medium" }) + ".";
 }
 
+// One card per leg in the report card lists.
+function noteCard(row) {
+  const card = el("div", "note-card");
+  card.append(
+    el("p", "note-title", row.round_label + " · " + row.member + " · " + row.text),
+    el("p", "", "Sheet: " + row.sheet + " · Agent: " + row.agent.replace("_", " ")),
+    el("p", "muted", row.reasoning)
+  );
+  return card;
+}
+
+function renderReportCard(report) {
+  const s = report.summary;
+  document.querySelector("#report-intro").textContent =
+    "The agent re-graded " + s.human_graded_legs + " legs from weeks " + report.weeks +
+    " without seeing our results, then we compared. " + s.no_line +
+    " had no line written down, so it was not asked about those.";
+
+  const stats = document.querySelector("#report-stats");
+  const accuracy = s.accuracy === null ? "–" : (s.accuracy * 100).toFixed(1) + "%";
+  for (const [value, label] of [
+    [accuracy, "agreed with us when it gave a verdict (" + s.agree + " of " + s.agent_decided + ")"],
+    [s.disagree, "disagreements"],
+    [s.agent_abstained, "sent to review, void or push"],
+  ]) {
+    const box = el("div", "stat");
+    box.append(el("span", "stat-value", value), el("span", "stat-label", label));
+    stats.append(box);
+  }
+
+  // Confusion table: rows are the sheet's result, columns are the agent's verdict.
+  const columns = ["HIT", "MISS", "PUSH", "VOID", "NEEDS_REVIEW"];
+  const table = document.querySelector("#confusion");
+  const head = document.createElement("tr");
+  head.append(el("th", "left", "Sheet"));
+  for (const column of columns) head.append(el("th", "", column === "NEEDS_REVIEW" ? "REVIEW" : column));
+  table.append(head);
+  for (const sheetResult of ["W", "L"]) {
+    const tr = document.createElement("tr");
+    tr.append(el("td", "left", sheetResult));
+    for (const column of columns) tr.append(el("td", "", s.confusion[sheetResult][column]));
+    table.append(tr);
+  }
+
+  const disagreements = document.querySelector("#disagreements");
+  if (report.disagreements.length === 0) disagreements.append(el("p", "muted", "None."));
+  for (const row of report.disagreements) disagreements.append(noteCard(row));
+  const abstained = document.querySelector("#abstained");
+  for (const row of report.abstained) abstained.append(noteCard(row));
+
+  const payer = report.payer_check;
+  document.querySelector("#payer-intro").textContent =
+    payer.rule + " Sleeper agrees with the sheet in " + payer.matched + " of " + payer.checked + " weeks.";
+  const list = document.querySelector("#payer-list");
+  for (const check of payer.weeks) {
+    if (check.match === false) {
+      list.append(el("li", "", "Week " + check.week + ": sheet says " + check.sheet_paid_by +
+        ", Sleeper's lowest scorer the week before was " + check.sleeper_lowest + "."));
+    }
+  }
+  document.querySelector("#report-card").hidden = false;
+}
+
+// The report card is optional: the page still works before a backtest has been run.
+fetch("data/report_card.json")
+  .then((response) => (response.ok ? response.json() : null))
+  .then((report) => { if (report) renderReportCard(report); })
+  .catch(() => {});
+
 // Relative path, so it works from any GitHub Pages sub-folder.
 fetch("data/season.json")
   .then((response) => {

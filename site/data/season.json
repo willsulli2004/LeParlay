@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "data_updated": "2026-12-10T20:54:01Z",
+  "data_updated": "2026-12-10T21:42:09Z",
   "buy_in": 10,
   "members": [
     "Billy",
@@ -21,8 +21,8 @@
       "wrong": 3,
       "graded": 13,
       "win_pct": 0.7692307692307693,
-      "times_paid": 0,
-      "dollars_paid": 0,
+      "times_paid": 1,
+      "dollars_paid": 10,
       "rank": 1
     },
     {
@@ -119,8 +119,8 @@
   "summary": {
     "parlays_hit": 0,
     "parlays_missed": 14,
-    "rounds_paid": 15,
-    "total_spent": 150
+    "rounds_paid": 16,
+    "total_spent": 160
   },
   "rounds": [
     {
@@ -138,7 +138,18 @@
           "text": "Devonta Smith over",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w01-r1-avery",
@@ -146,7 +157,18 @@
           "text": "Laad Over",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w01-r1-quilan",
@@ -154,7 +176,18 @@
           "text": "Likely Over",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w01-r1-devon",
@@ -162,7 +195,18 @@
           "text": "Geno Smith over",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w01-r1-brando",
@@ -170,7 +214,18 @@
           "text": "Nabers over",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w01-r1-ethan",
@@ -178,7 +233,24 @@
           "text": "Raiders ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Las Vegas Raiders",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "game": "MIA @ LV week 1",
+              "source": "ESPN scoreboard",
+              "value": 14
+            },
+            "reasoning": "The Raiders beat the Dolphins 27-13 in Week 1, a final score, so the moneyline pick won by 14."
+          }
         },
         {
           "leg_id": "2026-w01-r1-neil",
@@ -186,7 +258,18 @@
           "text": "Cam ward over🤨",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w01-r1-nico",
@@ -194,7 +277,24 @@
           "text": "Bears ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Chicago Bears",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "game": "CHI @ CAR week 1",
+              "source": "ESPN scoreboard",
+              "value": 22
+            },
+            "reasoning": "The Bears beat the Panthers 59-37 in week 1, a margin of +22, so the moneyline hits."
+          }
         },
         {
           "leg_id": "2026-w01-r1-will",
@@ -202,7 +302,24 @@
           "text": "Bijan tuddy",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Bijan Robinson",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "ATL @ PIT week 1"
+            },
+            "reasoning": "Bijan Robinson scored 1 touchdown (a receiving TD) in Week 1 at PIT, so the anytime TD pick hits."
+          }
         },
         {
           "leg_id": "2026-w01-r1-aiden",
@@ -210,7 +327,24 @@
           "text": "Tampa Bay ML",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Tampa Bay Buccaneers",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": -6,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "TB @ CIN week 1: 27-33"
+            },
+            "reasoning": "Tampa Bay lost 33-27 at Cincinnati in Week 1, a margin of -6, so the moneyline missed."
+          }
         }
       ]
     },
@@ -229,7 +363,18 @@
           "text": "Josh Allen rushing over",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w02-r1-avery",
@@ -237,7 +382,24 @@
           "text": "Eagles -7",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.95,
+            "parsed": {
+              "type": "spread",
+              "subject": "Philadelphia Eagles",
+              "stat": "margin",
+              "line": -7,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 4,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "PHI @ TEN week 2, 24-20 final"
+            },
+            "reasoning": "The Eagles won 24-20, a margin of 4. That doesn't cover -7, since 4 - 7 = -3."
+          }
         },
         {
           "leg_id": "2026-w02-r1-quilan",
@@ -245,7 +407,18 @@
           "text": "Parker Washington over",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w02-r1-devon",
@@ -253,7 +426,24 @@
           "text": "Rico Dowdle td🤨",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Rico Dowdle",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "get_player_stats week 2 (anytime_tds)",
+              "game": "PIT @ NE"
+            },
+            "reasoning": "Dowdle played in Week 2 (PIT @ NE, final) and scored 0 touchdowns. He had 22 rushing yards and 22 receiving yards."
+          }
         },
         {
           "leg_id": "2026-w02-r1-brando",
@@ -261,7 +451,18 @@
           "text": "CMC receiving over",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w02-r1-ethan",
@@ -269,7 +470,18 @@
           "text": "Higgins over receptions",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w02-r1-neil",
@@ -277,7 +489,18 @@
           "text": "Baker over",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w02-r1-nico",
@@ -285,7 +508,18 @@
           "text": "Texans",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w02-r1-will",
@@ -293,7 +527,18 @@
           "text": "Bijan receiving over",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w02-r1-aiden",
@@ -301,7 +546,24 @@
           "text": "Packers -3.5",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.95,
+            "parsed": {
+              "type": "spread",
+              "subject": "Green Bay Packers",
+              "stat": "margin",
+              "line": -3.5,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "GB @ NYJ week 2"
+            },
+            "reasoning": "Packers won 20-17, a margin of 3. That doesn't cover -3.5, because 3 - 3.5 = -0.5."
+          }
         }
       ]
     },
@@ -320,7 +582,24 @@
           "text": "Devonta smith 70+ receiving",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "DeVonta Smith",
+              "stat": "rec_yd",
+              "line": 69.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 65,
+              "source": "Sleeper weekly stats",
+              "game": "PHI @ CHI week 3"
+            },
+            "reasoning": "DeVonta Smith had 65 receiving yards in Week 3, short of the 70+ needed (line 69.5)."
+          }
         },
         {
           "leg_id": "2026-w03-r1-avery",
@@ -328,7 +607,24 @@
           "text": "Rams -3.5",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "spread",
+              "subject": "Los Angeles Rams",
+              "stat": "margin",
+              "line": -3.5,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": -4,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "LAR @ DEN week 3, final 26-30"
+            },
+            "reasoning": "The Rams lost 26-30 at Denver, a margin of -4. Laying 3.5 points, they needed to win by 4 or more, so they did not cover."
+          }
         },
         {
           "leg_id": "2026-w03-r1-quilan",
@@ -336,7 +632,24 @@
           "text": "Ceedee Lamb TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "player_td",
+              "subject": "CeeDee Lamb",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats",
+              "game": "BAL VS DAL week 3"
+            },
+            "reasoning": "CeeDee Lamb played in week 3 (BAL 34, DAL 31, final) and scored 0 touchdowns, with 7 catches for 112 yards."
+          }
         },
         {
           "leg_id": "2026-w03-r1-devon",
@@ -344,7 +657,24 @@
           "text": "Aaron Jones TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Aaron Jones Sr.",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "MIN @ TB week 3, final 23-16"
+            },
+            "reasoning": "Aaron Jones Sr. (MIN) played in week 3 and scored no touchdowns (anytime_tds = 0; 58 rush yd, 34 rec yd), so the anytime TD missed."
+          }
         },
         {
           "leg_id": "2026-w03-r1-brando",
@@ -352,7 +682,24 @@
           "text": "Tuten TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Bhayshul Tuten",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats",
+              "game": "NE @ JAX week 3"
+            },
+            "reasoning": "Bhayshul Tuten (JAX) scored 1 rushing TD in Week 3 against NE, so the anytime TD pick hits. He's the only Tuten the lookup found."
+          }
         },
         {
           "leg_id": "2026-w03-r1-ethan",
@@ -360,7 +707,24 @@
           "text": "Herbert over 2 tds",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.5,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Herbert (likely Justin Herbert)",
+              "stat": "pass_td",
+              "line": 2,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats, Justin Herbert week 3",
+              "game": "LAC @ BUF"
+            },
+            "reasoning": "\"Herbert\" matches three players: Justin (LAC QB), Patrick (LAC TE) and Khalil (ATL RB). If it's Justin, he had 1 pass TD and 0 other TDs in week 3, so it would be a miss. I'm not sure which Herbert was meant, so the human commissioner should confirm."
+          }
         },
         {
           "leg_id": "2026-w03-r1-neil",
@@ -368,7 +732,24 @@
           "text": "Chargers Bills over 49.5",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "game_total",
+              "subject": "Chargers vs Bills",
+              "stat": "total_points",
+              "line": 49.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 40,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "LAC @ BUF week 3"
+            },
+            "reasoning": "Chargers at Bills in Week 3 finished 24-16, so the total was 40 points. That is under the 49.5 line, so the over misses."
+          }
         },
         {
           "leg_id": "2026-w03-r1-nico",
@@ -376,7 +757,24 @@
           "text": "Colts +3.5 Alt line",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "spread",
+              "subject": "Indianapolis Colts",
+              "stat": "margin",
+              "line": 3.5,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 2,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "HOU @ IND week 3, IND 19-17"
+            },
+            "reasoning": "Colts won 19-17 (margin +2); with +3.5 that is +5.5, so the spread covers."
+          }
         },
         {
           "leg_id": "2026-w03-r1-will",
@@ -384,7 +782,24 @@
           "text": "Tet over 65.5",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.8,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Tetairoa McMillan",
+              "stat": "rec_yd",
+              "line": 65.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 17,
+              "source": "get_player_stats week 3",
+              "game": "CAR @ CLE"
+            },
+            "reasoning": "I read \"Tet\" as Tetairoa McMillan and took the 65.5 line as receiving yards, since the pick doesn't name a stat. He had 17 receiving yards on 2 catches in Week 3, well under 65.5. He also had no rushing yards, so the result is the same if the pick meant rush plus receiving yards."
+          }
         },
         {
           "leg_id": "2026-w03-r1-aiden",
@@ -392,7 +807,24 @@
           "text": "Pats -3.5 (alt) 🥀",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "spread",
+              "subject": "New England Patriots",
+              "stat": "margin",
+              "line": -3.5,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": -29,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "NE @ JAX week 3 (6-35)"
+            },
+            "reasoning": "The Patriots lost 35-6 at Jacksonville, so their margin was -29. With -3.5, margin plus spread is -32.5, which doesn't cover."
+          }
         }
       ]
     },
@@ -411,7 +843,24 @@
           "text": "Derrick Henry TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Derrick Henry",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "TEN @ BAL week 4"
+            },
+            "reasoning": "Derrick Henry scored 1 rushing TD in week 4 (TEN @ BAL, final), so the anytime TD pick hit."
+          }
         },
         {
           "leg_id": "2026-w04-r1-avery",
@@ -419,7 +868,24 @@
           "text": "Vikings -10 1/2",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "spread",
+              "subject": "Minnesota Vikings",
+              "stat": "margin",
+              "line": -10.5,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 5,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "MIA @ MIN week 4"
+            },
+            "reasoning": "Vikings beat Miami 15-10, a margin of 5, which doesn't cover -10.5 (5 - 10.5 < 0)."
+          }
         },
         {
           "leg_id": "2026-w04-r1-quilan",
@@ -427,7 +893,18 @@
           "text": "CMC all purpose yards over",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w04-r1-devon",
@@ -435,7 +912,24 @@
           "text": "Michael Penix over pass TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.5,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Michael Penix Jr.",
+              "stat": "pass_td",
+              "line": null,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats",
+              "game": "ATL @ NO, Week 4"
+            },
+            "reasoning": "The pick is on passing TDs, not an anytime TD, and it gives no number. Penix threw 1 pass TD in Week 4. That would hit at 0.5 but miss at 1.5, so the line needs the commissioner."
+          }
         },
         {
           "leg_id": "2026-w04-r1-brando",
@@ -443,7 +937,24 @@
           "text": "Skattebo TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Cam Skattebo",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats",
+              "game": "ARI @ NYG week 4"
+            },
+            "reasoning": "Cam Skattebo played in week 4 (NYG 36, ARI 24, final) and scored 0 touchdowns. He had 58 rush yards and 8 receiving yards."
+          }
         },
         {
           "leg_id": "2026-w04-r1-ethan",
@@ -451,7 +962,24 @@
           "text": "Montgomery Td",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Montgomery (ambiguous)",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "resolve_player",
+              "game": "week 4"
+            },
+            "reasoning": "\"Montgomery\" matches four players (David, Myles, D.J. and Tyren Montgomery) and the text gives no first name or team. I can't tell which one was meant, so a human needs to decide."
+          }
         },
         {
           "leg_id": "2026-w04-r1-neil",
@@ -459,7 +987,24 @@
           "text": "Bryce Young o 190 passing yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Bryce Young",
+              "stat": "pass_yd",
+              "line": 190,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 329,
+              "source": "Sleeper weekly stats",
+              "game": "DET @ CAR week 4"
+            },
+            "reasoning": "Bryce Young threw for 329 yards in Week 4, over the 190 line."
+          }
         },
         {
           "leg_id": "2026-w04-r1-nico",
@@ -467,7 +1012,24 @@
           "text": "Cowboys +3",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.95,
+            "parsed": {
+              "type": "spread",
+              "subject": "Dallas Cowboys",
+              "stat": "margin",
+              "line": 3,
+              "direction": "cover"
+            },
+            "evidence": {
+              "game": "DAL @ HOU week 4",
+              "source": "get_game_result",
+              "value": 4
+            },
+            "reasoning": "Dallas won 34-30 (margin +4). With +3 the adjusted margin is +7, so it covers."
+          }
         },
         {
           "leg_id": "2026-w04-r1-will",
@@ -475,7 +1037,24 @@
           "text": "Bijan td",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Bijan Robinson",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 2,
+              "source": "Sleeper weekly stats",
+              "game": "ATL @ NO week 4"
+            },
+            "reasoning": "Bijan Robinson (ATL) scored 2 touchdowns in week 4 at NO, so the anytime TD pick hit. \"Bijan\" resolved to him as the only candidate."
+          }
         },
         {
           "leg_id": "2026-w04-r1-aiden",
@@ -483,7 +1062,18 @@
           "text": "Josh Allen over rush yards",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         }
       ]
     },
@@ -502,7 +1092,24 @@
           "text": "Javonte TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Javonte Williams",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "get_player_stats week 5 anytime_tds",
+              "game": "TB @ DAL week 5"
+            },
+            "reasoning": "Javonte Williams (DAL), the only Javonte found, scored 1 rushing TD in week 5 (final), so the anytime TD hits."
+          }
         },
         {
           "leg_id": "2026-w05-r1-avery",
@@ -510,7 +1117,24 @@
           "text": "Gibbs anytime td",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Jahmyr Gibbs",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 2,
+              "source": "Sleeper weekly stats",
+              "game": "DET @ ARI week 5"
+            },
+            "reasoning": "Jahmyr Gibbs scored 2 touchdowns in week 5 (DET @ ARI, final), so the anytime TD pick hits. \"Gibbs\" resolved to him as the only match."
+          }
         },
         {
           "leg_id": "2026-w05-r1-quilan",
@@ -518,7 +1142,18 @@
           "text": "Derrick Henry over yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w05-r1-devon",
@@ -534,7 +1169,24 @@
           "text": "Nabers 70+ receiving yards",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Malik Nabers",
+              "stat": "rec_yd",
+              "line": 69.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 121,
+              "source": "Sleeper weekly stats",
+              "game": "NYG @ WSH week 5"
+            },
+            "reasoning": "Malik Nabers had 121 receiving yards in week 5, which is over the 70+ line (69.5)."
+          }
         },
         {
           "leg_id": "2026-w05-r1-ethan",
@@ -542,7 +1194,24 @@
           "text": "Bucky 3+ receptions",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Bucky Irving",
+              "stat": "rec",
+              "line": 2.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 2,
+              "source": "Sleeper weekly stats via get_player_stats",
+              "game": "TB @ DAL week 5"
+            },
+            "reasoning": "Bucky Irving (TB) had 2 receptions in week 5, short of the 3 needed."
+          }
         },
         {
           "leg_id": "2026-w05-r1-neil",
@@ -550,7 +1219,24 @@
           "text": "Marvin Harrison Jr. o 30.5 receiving",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "VOID",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Marvin Harrison Jr.",
+              "stat": "rec_yd",
+              "line": 30.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "Sleeper weekly stats via get_player_stats",
+              "game": "HOU @ TEN week 5"
+            },
+            "reasoning": "Marvin Harrison Jr. has no game recorded in week 5 (played: false), so the leg is void. I read \"receiving\" as receiving yards, over 30.5."
+          }
         },
         {
           "leg_id": "2026-w05-r1-nico",
@@ -558,7 +1244,24 @@
           "text": "Bucs kicker over 1.5 XPM",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Chase McLaughlin (TB kicker)",
+              "stat": "xpm",
+              "line": 1.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "Sleeper weekly stats",
+              "game": "TB @ DAL week 5 (24-16, final)"
+            },
+            "reasoning": "Tampa Bay's kicker Chase McLaughlin made 3 extra points in Week 5 at DAL (final 24-16), which is over 1.5."
+          }
         },
         {
           "leg_id": "2026-w05-r1-will",
@@ -566,7 +1269,24 @@
           "text": "Bijan 117+ all purpose",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Bijan Robinson",
+              "stat": "rush_rec_yd",
+              "line": 116.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 118,
+              "source": "Sleeper weekly stats",
+              "game": "BAL @ ATL week 5"
+            },
+            "reasoning": "Using all purpose yards as rushing plus receiving, Bijan Robinson had 86 rush yards and 32 receiving yards, which is 118. That clears the 117+ line."
+          }
         },
         {
           "leg_id": "2026-w05-r1-aiden",
@@ -574,7 +1294,24 @@
           "text": "Please God let JAKE FERGESON go for 20+",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.5,
+            "parsed": {
+              "type": "unknown",
+              "subject": "Jake Ferguson",
+              "stat": "unspecified",
+              "line": 19.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 19,
+              "source": "Sleeper weekly stats, week 5",
+              "game": "TB @ DAL"
+            },
+            "reasoning": "The pick says \"20+\" but doesn't name a stat. It could mean receiving yards (he had 19, which would miss) or fantasy points, so I can't grade it with confidence."
+          }
         }
       ]
     },
@@ -593,7 +1330,24 @@
           "text": "Jonathan Taylor TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Jonathan Taylor",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "IND @ PIT week 5"
+            },
+            "reasoning": "Jonathan Taylor played in Week 5 (IND @ PIT, final) and scored 0 touchdowns. He had 45 rush yards and 37 receiving yards, so the anytime TD pick missed."
+          }
         },
         {
           "leg_id": "2026-w05-r2-avery",
@@ -601,7 +1355,24 @@
           "text": "Gibbs anytime td",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Jahmyr Gibbs",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 2,
+              "source": "Sleeper weekly stats",
+              "game": "DET @ ARI week 5"
+            },
+            "reasoning": "Jahmyr Gibbs scored 2 touchdowns in week 5 (DET @ ARI, final), so the anytime TD pick hits. \"Gibbs\" resolved to him as the only match."
+          }
         },
         {
           "leg_id": "2026-w05-r2-quilan",
@@ -609,7 +1380,18 @@
           "text": "Henny yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w05-r2-devon",
@@ -617,7 +1399,18 @@
           "text": "Makai Lemon over receiving yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w05-r2-brando",
@@ -625,7 +1418,24 @@
           "text": "Nabers receiving over 56.5",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Malik Nabers",
+              "stat": "rec_yd",
+              "line": 56.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 121,
+              "source": "Sleeper weekly stats",
+              "game": "NYG @ WSH week 5"
+            },
+            "reasoning": "Nabers had 121 receiving yards in week 5, well over the 56.5 line."
+          }
         },
         {
           "leg_id": "2026-w05-r2-ethan",
@@ -633,7 +1443,24 @@
           "text": "Davante Adams o 4.5 receptions",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Davante Adams",
+              "stat": "rec",
+              "line": 4.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 5,
+              "source": "Sleeper weekly stats",
+              "game": "BUF @ LAR week 5"
+            },
+            "reasoning": "Adams had 5 receptions in week 5, which is over the 4.5 line."
+          }
         },
         {
           "leg_id": "2026-w05-r2-neil",
@@ -641,7 +1468,24 @@
           "text": "Jacoby Brisset o 250 passing yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Jacoby Brissett",
+              "stat": "pass_yd",
+              "line": 250,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 292,
+              "source": "get_player_stats week 5",
+              "game": "DET @ ARI"
+            },
+            "reasoning": "Brissett threw for 292 yards in week 5 (DET @ ARI, final), over the 250 line. The name was misspelled as \"Brisset\", and he is the only close match."
+          }
         },
         {
           "leg_id": "2026-w05-r2-nico",
@@ -649,7 +1493,24 @@
           "text": "Jake Elliot over 1.5 XPM",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Jake Elliott",
+              "stat": "xpm",
+              "line": 1.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 2,
+              "source": "Sleeper weekly stats",
+              "game": "PHI VS JAX week 5"
+            },
+            "reasoning": "Jake Elliott (PHI kicker; \"Elliot\" is a spelling slip) made 2 extra points in week 5 vs JAX, over the 1.5 line."
+          }
         },
         {
           "leg_id": "2026-w05-r2-will",
@@ -657,7 +1518,24 @@
           "text": "Bijan 117+ all purpose",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Bijan Robinson",
+              "stat": "rush_rec_yd",
+              "line": 116.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 118,
+              "source": "Sleeper weekly stats",
+              "game": "BAL @ ATL week 5"
+            },
+            "reasoning": "Using all purpose yards as rushing plus receiving, Bijan Robinson had 86 rush yards and 32 receiving yards, which is 118. That clears the 117+ line."
+          }
         },
         {
           "leg_id": "2026-w05-r2-aiden",
@@ -665,7 +1543,24 @@
           "text": "Cinci-7",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "PUSH",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "spread",
+              "subject": "Cincinnati Bengals",
+              "stat": "margin",
+              "line": -7,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 7,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "CIN @ MIA week 5, 31-24"
+            },
+            "reasoning": "Cincinnati won 31-24, a margin of 7, which lands exactly on the -7 spread, so it's a push."
+          }
         }
       ]
     },
@@ -684,7 +1579,24 @@
           "text": "Shough over 1.5 pass TDs",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.95,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Tyler Shough",
+              "stat": "pass_td",
+              "line": 1.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "Sleeper weekly stats",
+              "game": "NO @ NYG week 6"
+            },
+            "reasoning": "Tyler Shough threw 3 passing TDs in week 6, over the 1.5 line."
+          }
         },
         {
           "leg_id": "2026-w06-r1-avery",
@@ -692,7 +1604,24 @@
           "text": "Steelers -2.5",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "spread",
+              "subject": "Pittsburgh Steelers",
+              "stat": "margin",
+              "line": -2.5,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 7,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "PIT @ TB week 6"
+            },
+            "reasoning": "Steelers won 26-19, a margin of +7. With -2.5, 7 - 2.5 = 4.5 > 0, so they covered."
+          }
         },
         {
           "leg_id": "2026-w06-r1-quilan",
@@ -700,7 +1629,18 @@
           "text": "Kenneth walker over rushing yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w06-r1-devon",
@@ -708,7 +1648,24 @@
           "text": "Kyren TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Kyren Williams",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats",
+              "game": "ARI @ LAR week 6"
+            },
+            "reasoning": "Kyren Williams (the only Kyren match) had 0 touchdowns in week 6, with 50 rush yards and 17 receiving yards, so the anytime TD pick missed."
+          }
         },
         {
           "leg_id": "2026-w06-r1-brando",
@@ -716,7 +1673,18 @@
           "text": "Skat over all purpose yards over",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w06-r1-ethan",
@@ -724,7 +1692,24 @@
           "text": "Jeanty anytime TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Ashton Jeanty",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "BUF @ LV week 6"
+            },
+            "reasoning": "Ashton Jeanty scored 1 rushing TD in week 6 against BUF (anytime_tds = 1), so the anytime TD pick hits."
+          }
         },
         {
           "leg_id": "2026-w06-r1-neil",
@@ -732,7 +1717,24 @@
           "text": "Javonte Williams anytime TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Javonte Williams",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats",
+              "game": "DAL @ GB week 6"
+            },
+            "reasoning": "Javonte Williams scored 1 rushing TD in week 6 (DAL @ GB, final), so anytime TD hits."
+          }
         },
         {
           "leg_id": "2026-w06-r1-nico",
@@ -740,7 +1742,24 @@
           "text": "Bears ml",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Chicago Bears",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 8,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "CHI @ ATL week 6, 31-23"
+            },
+            "reasoning": "The Bears beat the Falcons 31-23 in week 6, so the moneyline pick won by 8."
+          }
         },
         {
           "leg_id": "2026-w06-r1-will",
@@ -748,7 +1767,24 @@
           "text": "Bijan 125+",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Bijan Robinson",
+              "stat": "unknown",
+              "line": 124.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "none",
+              "game": "Week 6"
+            },
+            "reasoning": "The pick \"Bijan 125+\" doesn't say which stat it covers. It could be rush yards, rush+rec yards or receiving yards, so I can't grade it without guessing. The commissioner needs to confirm the stat."
+          }
         },
         {
           "leg_id": "2026-w06-r1-aiden",
@@ -756,7 +1792,24 @@
           "text": "Bills ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Buffalo Bills",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "BUF @ LV week 6"
+            },
+            "reasoning": "Bills beat the Raiders 33-30 in week 6, so the moneyline wins (margin +3)."
+          }
         }
       ]
     },
@@ -775,7 +1828,24 @@
           "text": "McCaffery TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.3,
+            "parsed": {
+              "type": "player_td",
+              "subject": "McCaffery (Christian or Luke McCaffrey)",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "resolve_player",
+              "game": "Week 7"
+            },
+            "reasoning": "\"McCaffery\" matches both Christian McCaffrey (SF) and Luke McCaffrey (WAS) at equal confidence, so I can't tell which player was meant. Sending to the commissioner."
+          }
         },
         {
           "leg_id": "2026-w07-r1-avery",
@@ -783,7 +1853,24 @@
           "text": "Giants +10.5",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "spread",
+              "subject": "New York Giants",
+              "stat": "margin",
+              "line": 10.5,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 6,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "NYG @ HOU week 7, 27-21"
+            },
+            "reasoning": "Giants won 27-21 (margin +6); with +10.5 the adjusted margin is +16.5, so they cover."
+          }
         },
         {
           "leg_id": "2026-w07-r1-quilan",
@@ -791,7 +1878,18 @@
           "text": "Likely over yards",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w07-r1-devon",
@@ -799,7 +1897,24 @@
           "text": "Kamara over 14 rushing yards",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.95,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Alvin Kamara",
+              "stat": "rush_yd",
+              "line": 14,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 5,
+              "source": "Sleeper weekly stats",
+              "game": "PIT VS NO week 7"
+            },
+            "reasoning": "Kamara rushed for 5 yards on 6 carries in Week 7, which is under the 14 line. The line is 14 rushing yards, so 14.5 isn't needed; he missed either way."
+          }
         },
         {
           "leg_id": "2026-w07-r1-brando",
@@ -807,7 +1922,24 @@
           "text": "Nabers over 70 receiving yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Malik Nabers",
+              "stat": "rec_yd",
+              "line": 70,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 111,
+              "source": "Sleeper weekly stats",
+              "game": "NYG @ HOU week 7"
+            },
+            "reasoning": "Malik Nabers had 111 receiving yards in week 7 (NYG @ HOU, final), which is over the 70 line."
+          }
         },
         {
           "leg_id": "2026-w07-r1-ethan",
@@ -815,7 +1947,24 @@
           "text": "K9 20+ receiving yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.3,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "K9 (unresolved)",
+              "stat": "rec_yd",
+              "line": 19.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "resolve_player returned no match for 'K9'",
+              "game": "week 7"
+            },
+            "reasoning": "The lookup found no player for \"K9\". It might mean Kenneth Walker III, but I can't confirm that, so I didn't grade it. The pick is 20+ receiving yards (line 19.5)."
+          }
         },
         {
           "leg_id": "2026-w07-r1-neil",
@@ -823,7 +1972,24 @@
           "text": "Brandon Aubrey o 2.5 XPM",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Brandon Aubrey",
+              "stat": "xpm",
+              "line": 2.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "Sleeper weekly stats",
+              "game": "DAL @ PHI week 7"
+            },
+            "reasoning": "Aubrey made 3 extra points in week 7 (DAL 38, PHI 21), which is over the 2.5 line."
+          }
         },
         {
           "leg_id": "2026-w07-r1-nico",
@@ -831,7 +1997,24 @@
           "text": "Cardinals ML",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Arizona Cardinals",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": -14,
+              "source": "ESPN scoreboard",
+              "game": "DEN @ ARI week 7"
+            },
+            "reasoning": "Arizona lost to Denver 30-16 in week 7, a margin of -14, so the moneyline missed."
+          }
         },
         {
           "leg_id": "2026-w07-r1-will",
@@ -839,7 +2022,24 @@
           "text": "Warren o 93.5 all purpose",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.5,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Warren (ambiguous)",
+              "stat": "rush_rec_yd",
+              "line": 93.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "resolve_player",
+              "game": "Week 7"
+            },
+            "reasoning": "\"Warren\" could be Jaylen Warren (PIT RB), Tyler Warren (IND TE) or Michael Warren (DET RB). The pick doesn't say which, so I can't choose one."
+          }
         },
         {
           "leg_id": "2026-w07-r1-aiden",
@@ -847,7 +2047,24 @@
           "text": "Browns ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Cleveland Browns",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 3,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "CLE @ TEN week 7, 27-24"
+            },
+            "reasoning": "The Browns beat the Titans 27-24 in week 7, so they won by 3 and the moneyline hits."
+          }
         }
       ]
     },
@@ -866,7 +2083,18 @@
           "text": "Flowers over yards",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w08-r1-avery",
@@ -874,7 +2102,24 @@
           "text": "Kyren Williams anytime td",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Kyren Williams",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "LAC @ LAR week 8"
+            },
+            "reasoning": "Kyren Williams scored 1 rushing TD in week 8 (LAC @ LAR, final), so the anytime TD pick hit."
+          }
         },
         {
           "leg_id": "2026-w08-r1-quilan",
@@ -882,7 +2127,18 @@
           "text": "Jamaar over yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w08-r1-devon",
@@ -890,7 +2146,24 @@
           "text": "Browns ML",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Cleveland Browns",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": -21,
+              "source": "ESPN scoreboard",
+              "game": "CLE @ PIT week 8"
+            },
+            "reasoning": "The Browns lost 27-6 at Pittsburgh in week 8, a margin of -21, so the moneyline pick missed."
+          }
         },
         {
           "leg_id": "2026-w08-r1-brando",
@@ -898,7 +2171,24 @@
           "text": "Michael Wilson TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Michael Wilson",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats",
+              "game": "ARI @ DAL week 8"
+            },
+            "reasoning": "Michael Wilson (ARI) scored 1 touchdown in week 8 (rec_td 1, anytime_tds 1), so the anytime TD pick hit."
+          }
         },
         {
           "leg_id": "2026-w08-r1-ethan",
@@ -906,7 +2196,24 @@
           "text": "Tuten TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Bhayshul Tuten",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 2,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "IND @ JAX week 8"
+            },
+            "reasoning": "Bhayshul Tuten (JAX RB) scored 2 touchdowns in week 8, one rushing and one receiving. That clears the 0.5 line."
+          }
         },
         {
           "leg_id": "2026-w08-r1-neil",
@@ -914,7 +2221,24 @@
           "text": "Javonte Williams anytime TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Javonte Williams",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats",
+              "game": "ARI @ DAL week 8"
+            },
+            "reasoning": "Javonte Williams played in week 8 (ARI @ DAL, final) and scored 0 touchdowns, with 56 rush yards and 1 rec yard."
+          }
         },
         {
           "leg_id": "2026-w08-r1-nico",
@@ -922,7 +2246,24 @@
           "text": "Bears ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Chicago Bears",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "game": "CHI @ SEA week 8",
+              "source": "ESPN scoreboard via get_game_result",
+              "value": 17
+            },
+            "reasoning": "The Bears beat the Seahawks 34-17 in week 8, a margin of +17, so the moneyline pick wins."
+          }
         },
         {
           "leg_id": "2026-w08-r1-will",
@@ -930,7 +2271,24 @@
           "text": "Bijan TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Bijan Robinson",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "ATL @ TB week 8"
+            },
+            "reasoning": "Bijan Robinson played in week 8 (ATL lost 0-16 at TB) and scored 0 touchdowns, so the anytime TD missed."
+          }
         },
         {
           "leg_id": "2026-w08-r1-aiden",
@@ -938,7 +2296,24 @@
           "text": "Raiders ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Las Vegas Raiders",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "game": "LV @ NYJ week 8",
+              "source": "ESPN scoreboard",
+              "value": 5
+            },
+            "reasoning": "The Raiders beat the Jets 38-33 in week 8, so they won by 5 and the moneyline hits."
+          }
         }
       ]
     },
@@ -957,7 +2332,24 @@
           "text": "McCaffery TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.5,
+            "parsed": {
+              "type": "player_td",
+              "subject": "McCaffery (Christian or Luke McCaffrey)",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "resolve_player",
+              "game": "Week 9"
+            },
+            "reasoning": "\"McCaffery\" matches both Christian McCaffrey (SF) and Luke McCaffrey (WAS) at equal confidence (0.4), so I can't tell which player was meant. Sending it to the commissioner."
+          }
         },
         {
           "leg_id": "2026-w09-r1-avery",
@@ -965,7 +2357,24 @@
           "text": "Bengals -3",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "spread",
+              "subject": "Cincinnati Bengals",
+              "stat": "margin",
+              "line": -3,
+              "direction": "cover"
+            },
+            "evidence": {
+              "value": 17,
+              "source": "ESPN scoreboard",
+              "game": "CIN vs ATL week 9"
+            },
+            "reasoning": "Bengals won 34-17, a margin of 17; 17 - 3 > 0, so they covered -3."
+          }
         },
         {
           "leg_id": "2026-w09-r1-quilan",
@@ -973,7 +2382,18 @@
           "text": "Ceedee over yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w09-r1-devon",
@@ -981,7 +2401,24 @@
           "text": "Ollie TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.8,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Ollie Gordon II",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "get_player_stats week 9 (anytime_tds)",
+              "game": "DET @ MIA week 9"
+            },
+            "reasoning": "Ollie matches Ollie Gordon II (MIA), the only Ollie found. He played in week 9 and scored 0 touchdowns (55 rush yards, 1 catch), so the anytime TD missed."
+          }
         },
         {
           "leg_id": "2026-w09-r1-brando",
@@ -989,7 +2426,24 @@
           "text": "Jonah Coleman TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Jonah Coleman",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats (anytime_tds)",
+              "game": "DEN @ CAR week 9"
+            },
+            "reasoning": "Jonah Coleman (DEN) scored 1 rushing TD in week 9 at CAR, so the anytime TD pick hit."
+          }
         },
         {
           "leg_id": "2026-w09-r1-ethan",
@@ -997,7 +2451,24 @@
           "text": "Jettas 90+ rec yards",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Unknown (\"Jettas\")",
+              "stat": "rec_yd",
+              "line": 89.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "resolve_player returned no candidates for 'Jettas', 'Jetta' or 'Jetter'",
+              "game": "Week 9"
+            },
+            "reasoning": "I couldn't match \"Jettas\" to any NFL player, so I can't tell whose receiving yards to check. The line looks like 90+ (over 89.5) rec yards, but the player needs a human to identify him."
+          }
         },
         {
           "leg_id": "2026-w09-r1-neil",
@@ -1005,7 +2476,24 @@
           "text": "Chiefs ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Kansas City Chiefs",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 23,
+              "source": "ESPN scoreboard",
+              "game": "NYJ @ KC week 9"
+            },
+            "reasoning": "The Chiefs beat the Jets 35-12 in week 9, a final game, so the moneyline wins by a margin of 23."
+          }
         },
         {
           "leg_id": "2026-w09-r1-nico",
@@ -1013,7 +2501,24 @@
           "text": "Broncos ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Denver Broncos",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 5,
+              "source": "ESPN scoreboard",
+              "game": "DEN @ CAR week 9, 26-21"
+            },
+            "reasoning": "Denver beat Carolina 26-21 in week 9, a final, so the moneyline wins by a margin of 5."
+          }
         },
         {
           "leg_id": "2026-w09-r1-will",
@@ -1021,7 +2526,24 @@
           "text": "JJ td",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_td",
+              "subject": "JJ (ambiguous)",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": null,
+              "source": "resolve_player",
+              "game": "unknown"
+            },
+            "reasoning": "\"JJ\" is ambiguous: it could be Justin Jefferson or J.J. McCarthy, and the lookup also returned Josh Jacobs, Juwan Johnson and Jerry Jeudy at equal confidence. I can't pick one player, so the human commissioner needs to decide."
+          }
         },
         {
           "leg_id": "2026-w09-r1-aiden",
@@ -1029,7 +2551,24 @@
           "text": "Bengals/Falcons under 52.5",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "game_total",
+              "subject": "Bengals/Falcons",
+              "stat": "total_points",
+              "line": 52.5,
+              "direction": "under"
+            },
+            "evidence": {
+              "value": 51,
+              "source": "ESPN scoreboard via get_game_result",
+              "game": "CIN 34 - ATL 17, Week 9"
+            },
+            "reasoning": "Bengals beat Falcons 34-17 in Week 9, 51 total points, which is under 52.5."
+          }
         }
       ]
     },
@@ -1048,7 +2587,24 @@
           "text": "Chiefs ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Kansas City Chiefs",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 22,
+              "source": "ESPN scoreboard",
+              "game": "KC @ ATL week 10, 35-13"
+            },
+            "reasoning": "The Chiefs beat the Falcons 35-13 in week 10, a margin of +22, so the moneyline hits."
+          }
         },
         {
           "leg_id": "2026-w10-r1-avery",
@@ -1056,7 +2612,24 @@
           "text": "Jsn anytime td",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Jaxon Smith-Njigba",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats",
+              "game": "SEA @ LV week 10"
+            },
+            "reasoning": "Jaxon Smith-Njigba scored 1 touchdown in week 10 (SEA @ LV, final), so the anytime TD hits."
+          }
         },
         {
           "leg_id": "2026-w10-r1-quilan",
@@ -1064,7 +2637,18 @@
           "text": "Jettas over yards",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w10-r1-devon",
@@ -1072,7 +2656,18 @@
           "text": "Vikings to cover",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "NEEDS_REVIEW",
+            "confidence": 0.0,
+            "parsed": null,
+            "evidence": {
+              "value": null,
+              "source": "",
+              "game": ""
+            },
+            "reasoning": "no line recorded"
+          }
         },
         {
           "leg_id": "2026-w10-r1-brando",
@@ -1080,7 +2675,24 @@
           "text": "JSN 100+ receiving yards",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.96,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Jaxon Smith-Njigba",
+              "stat": "rec_yd",
+              "line": 99.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 171,
+              "source": "Sleeper weekly stats",
+              "game": "SEA @ LV week 10"
+            },
+            "reasoning": "JSN (Jaxon Smith-Njigba) had 171 receiving yards in week 10 (SEA @ LV, final), well over the 100+ line."
+          }
         },
         {
           "leg_id": "2026-w10-r1-ethan",
@@ -1088,7 +2700,24 @@
           "text": "Dj Moore 50+ receiving",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "DJ Moore",
+              "stat": "rec_yd",
+              "line": 49.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 90,
+              "source": "Sleeper weekly stats",
+              "game": "BUF @ NYJ week 10"
+            },
+            "reasoning": "DJ Moore had 90 receiving yards in week 10, over the 49.5 line (50+ receiving yards)."
+          }
         },
         {
           "leg_id": "2026-w10-r1-neil",
@@ -1096,7 +2725,24 @@
           "text": "Seahawks ML",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Seattle Seahawks",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": 8,
+              "source": "ESPN scoreboard",
+              "game": "SEA @ LV week 10, 21-13 final"
+            },
+            "reasoning": "Seattle beat Las Vegas 21-13 in week 10 (final), so the moneyline wins by a margin of 8."
+          }
         },
         {
           "leg_id": "2026-w10-r1-nico",
@@ -1104,7 +2750,24 @@
           "text": "Mendoza 1 passing TD",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.92,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Fernando Mendoza",
+              "stat": "pass_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats",
+              "game": "SEA @ LV week 10"
+            },
+            "reasoning": "Mendoza threw 0 passing TDs in week 10 (his only TD was a rushing one). That misses whether the pick means 1+ or over 1."
+          }
         },
         {
           "leg_id": "2026-w10-r1-will",
@@ -1112,7 +2775,24 @@
           "text": "Bijan TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.9,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Bijan Robinson",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats",
+              "game": "KC @ ATL week 10"
+            },
+            "reasoning": "Bijan Robinson (ATL) scored 1 rushing TD in week 10 vs KC, so the anytime TD hit."
+          }
         },
         {
           "leg_id": "2026-w10-r1-aiden",
@@ -1120,7 +2800,24 @@
           "text": "Maye 1.5 passing td over",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Drake Maye",
+              "stat": "pass_td",
+              "line": 1.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 0,
+              "source": "Sleeper weekly stats",
+              "game": "NE VS DET week 10"
+            },
+            "reasoning": "Drake Maye played in Week 10 (NE lost 35-10 to DET) and threw 0 passing TDs, so he did not go over 1.5. He had only 4 attempts, which suggests he left the game early, but he did play."
+          }
         }
       ]
     },
@@ -1726,7 +3423,7 @@
         {
           "leg_id": "2026-w13-r1-billy",
           "member": "Billy",
-          "text": "C ROD TD",
+          "text": "Chris ROD TD",
           "verdict": null,
           "result": null,
           "graded_by": null
@@ -1742,15 +3439,32 @@
         {
           "leg_id": "2026-w13-r1-quilan",
           "member": "Quilan",
-          "text": "Devonta smith over hard",
+          "text": "Stevenson over 76.5 all purpose",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.93,
+            "parsed": {
+              "type": "player_over_under",
+              "subject": "Rhamondre Stevenson",
+              "stat": "rush_rec_yd",
+              "line": 76.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 116,
+              "source": "Sleeper weekly stats",
+              "game": "BUF @ NE week 13"
+            },
+            "reasoning": "I used all purpose yards as rushing plus receiving yards. Rhamondre Stevenson had 92 rush yards and 24 receiving yards in week 13, which is 116 and clears 76.5."
+          }
         },
         {
           "leg_id": "2026-w13-r1-devon",
           "member": "Devon",
-          "text": "Joe Milton over passing TD's",
+          "text": "Joe Milton over 1.5 passing TD's",
           "verdict": null,
           "result": null,
           "graded_by": null
@@ -1758,7 +3472,7 @@
         {
           "leg_id": "2026-w13-r1-brando",
           "member": "Brando",
-          "text": "Nabers over reviving yards",
+          "text": "Nabers over  57.5 recieving yards",
           "verdict": null,
           "result": null,
           "graded_by": null
@@ -1766,7 +3480,7 @@
         {
           "leg_id": "2026-w13-r1-ethan",
           "member": "Ethan",
-          "text": "Golden over yards",
+          "text": "Golden over 71.5 recieving yards",
           "verdict": null,
           "result": null,
           "graded_by": null
@@ -1777,7 +3491,24 @@
           "text": "Bucky Irving TD",
           "verdict": "HIT",
           "result": "W",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "HIT",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "player_td",
+              "subject": "Bucky Irving",
+              "stat": "anytime_td",
+              "line": 0.5,
+              "direction": "over"
+            },
+            "evidence": {
+              "value": 1,
+              "source": "Sleeper weekly stats",
+              "game": "LAC @ TB week 13"
+            },
+            "reasoning": "Bucky Irving scored 1 touchdown (a receiving TD) in week 13 vs LAC, so the anytime TD pick hits."
+          }
         },
         {
           "leg_id": "2026-w13-r1-nico",
@@ -1801,7 +3532,24 @@
           "text": "Bengals ML",
           "verdict": "MISS",
           "result": "L",
-          "graded_by": "human"
+          "graded_by": "human",
+          "agent": {
+            "verdict": "MISS",
+            "confidence": 0.97,
+            "parsed": {
+              "type": "moneyline",
+              "subject": "Cincinnati Bengals",
+              "stat": "margin",
+              "line": 0,
+              "direction": "win"
+            },
+            "evidence": {
+              "value": -17,
+              "source": "ESPN scoreboard",
+              "game": "CIN @ CLE week 13"
+            },
+            "reasoning": "Bengals lost 27-10 at Cleveland in Week 13 (final), so the moneyline missed (margin -17)."
+          }
         }
       ]
     },
@@ -1810,7 +3558,7 @@
       "week": 14,
       "round_number": 1,
       "round_label": "Week 14",
-      "paid_by": null,
+      "paid_by": "Nico",
       "odds": null,
       "status": "PENDING",
       "legs": [

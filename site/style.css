@@ -80,3 +80,16 @@ summary::-webkit-details-marker { display: none; }
 .agent-box p:last-child { margin-bottom: 0; }
 .agent-title { font-weight: 700; }
 .empty-note { padding: 0 12px 12px; margin: 0; }
+
+/* Agent report card */
+h3 { margin: 20px 0 8px; font-size: 0.95rem; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.stat-value { display: block; font-size: 1.4rem; font-weight: 700; }
+.stat-label { font-size: 0.75rem; color: var(--muted); }
+.note-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.875rem; }
+.note-card p { margin: 0 0 4px; }
+.note-card p:last-child { margin-bottom: 0; }
+.note-title { font-weight: 600; font-size: 0.95rem; }
+.plain-list { margin: 0; padding-left: 18px; font-size: 0.875rem; }
+#confusion th:first-child, #confusion td:first-child { color: var(--text); font-weight: 600; }

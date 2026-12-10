@@ -1,0 +1,571 @@
+{
+  "weeks": "1-13",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "v1",
+  "confidence_threshold": 0.75,
+  "summary": {
+    "human_graded_legs": 128,
+    "no_line": 29,
+    "sent_to_agent": 99,
+    "agent_decided": 84,
+    "agent_abstained": 15,
+    "agree": 82,
+    "disagree": 2,
+    "accuracy": 0.9761904761904762,
+    "auto_graded_correctly": 0.640625,
+    "confusion": {
+      "W": {
+        "HIT": 51,
+        "MISS": 1,
+        "PUSH": 1,
+        "VOID": 0,
+        "NEEDS_REVIEW": 4
+      },
+      "L": {
+        "HIT": 1,
+        "MISS": 31,
+        "PUSH": 0,
+        "VOID": 1,
+        "NEEDS_REVIEW": 9
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "leg_id": "2026-w05-r1-brando",
+      "week": 5,
+      "round_label": "Week 5",
+      "member": "Brando",
+      "text": "Nabers 70+ receiving yards",
+      "sheet": "L",
+      "agent": "HIT",
+      "bucket": "disagree",
+      "confidence": 0.96,
+      "reasoning": "Malik Nabers had 121 receiving yards in week 5, which is over the 70+ line (69.5).",
+      "evidence": {
+        "value": 121,
+        "source": "Sleeper weekly stats",
+        "game": "NYG @ WSH week 5"
+      }
+    },
+    {
+      "leg_id": "2026-w10-r1-aiden",
+      "week": 10,
+      "round_label": "Week 10",
+      "member": "Aiden",
+      "text": "Maye 1.5 passing td over",
+      "sheet": "W",
+      "agent": "MISS",
+      "bucket": "disagree",
+      "confidence": 0.93,
+      "reasoning": "Drake Maye played in Week 10 (NE lost 35-10 to DET) and threw 0 passing TDs, so he did not go over 1.5. He had only 4 attempts, which suggests he left the game early, but he did play.",
+      "evidence": {
+        "value": 0,
+        "source": "Sleeper weekly stats",
+        "game": "NE VS DET week 10"
+      }
+    }
+  ],
+  "abstained": [
+    {
+      "leg_id": "2026-w03-r1-ethan",
+      "week": 3,
+      "round_label": "Week 3",
+      "member": "Ethan",
+      "text": "Herbert over 2 tds",
+      "sheet": "L",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.5,
+      "reasoning": "\"Herbert\" matches three players: Justin (LAC QB), Patrick (LAC TE) and Khalil (ATL RB). If it's Justin, he had 1 pass TD and 0 other TDs in week 3, so it would be a miss. I'm not sure which Herbert was meant, so the human commissioner should confirm.",
+      "evidence": {
+        "value": 1,
+        "source": "Sleeper weekly stats, Justin Herbert week 3",
+        "game": "LAC @ BUF"
+      }
+    },
+    {
+      "leg_id": "2026-w04-r1-devon",
+      "week": 4,
+      "round_label": "Week 4",
+      "member": "Devon",
+      "text": "Michael Penix over pass TD",
+      "sheet": "L",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.5,
+      "reasoning": "The pick is on passing TDs, not an anytime TD, and it gives no number. Penix threw 1 pass TD in Week 4. That would hit at 0.5 but miss at 1.5, so the line needs the commissioner.",
+      "evidence": {
+        "value": 1,
+        "source": "Sleeper weekly stats",
+        "game": "ATL @ NO, Week 4"
+      }
+    },
+    {
+      "leg_id": "2026-w04-r1-ethan",
+      "week": 4,
+      "round_label": "Week 4",
+      "member": "Ethan",
+      "text": "Montgomery Td",
+      "sheet": "L",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.9,
+      "reasoning": "\"Montgomery\" matches four players (David, Myles, D.J. and Tyren Montgomery) and the text gives no first name or team. I can't tell which one was meant, so a human needs to decide.",
+      "evidence": {
+        "value": null,
+        "source": "resolve_player",
+        "game": "week 4"
+      }
+    },
+    {
+      "leg_id": "2026-w05-r1-neil",
+      "week": 5,
+      "round_label": "Week 5",
+      "member": "Neil",
+      "text": "Marvin Harrison Jr. o 30.5 receiving",
+      "sheet": "L",
+      "agent": "VOID",
+      "bucket": "abstained",
+      "confidence": 0.9,
+      "reasoning": "Marvin Harrison Jr. has no game recorded in week 5 (played: false), so the leg is void. I read \"receiving\" as receiving yards, over 30.5.",
+      "evidence": {
+        "value": null,
+        "source": "Sleeper weekly stats via get_player_stats",
+        "game": "HOU @ TEN week 5"
+      }
+    },
+    {
+      "leg_id": "2026-w05-r1-aiden",
+      "week": 5,
+      "round_label": "Week 5",
+      "member": "Aiden",
+      "text": "Please God let JAKE FERGESON go for 20+",
+      "sheet": "L",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.5,
+      "reasoning": "The pick says \"20+\" but doesn't name a stat. It could mean receiving yards (he had 19, which would miss) or fantasy points, so I can't grade it with confidence.",
+      "evidence": {
+        "value": 19,
+        "source": "Sleeper weekly stats, week 5",
+        "game": "TB @ DAL"
+      }
+    },
+    {
+      "leg_id": "2026-w05-r2-aiden",
+      "week": 5,
+      "round_label": "Week 5 Pt2",
+      "member": "Aiden",
+      "text": "Cinci-7",
+      "sheet": "W",
+      "agent": "PUSH",
+      "bucket": "abstained",
+      "confidence": 0.9,
+      "reasoning": "Cincinnati won 31-24, a margin of 7, which lands exactly on the -7 spread, so it's a push.",
+      "evidence": {
+        "value": 7,
+        "source": "ESPN scoreboard via get_game_result",
+        "game": "CIN @ MIA week 5, 31-24"
+      }
+    },
+    {
+      "leg_id": "2026-w06-r1-will",
+      "week": 6,
+      "round_label": "Week 6",
+      "member": "Will",
+      "text": "Bijan 125+",
+      "sheet": "L",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.9,
+      "reasoning": "The pick \"Bijan 125+\" doesn't say which stat it covers. It could be rush yards, rush+rec yards or receiving yards, so I can't grade it without guessing. The commissioner needs to confirm the stat.",
+      "evidence": {
+        "value": null,
+        "source": "none",
+        "game": "Week 6"
+      }
+    },
+    {
+      "leg_id": "2026-w07-r1-billy",
+      "week": 7,
+      "round_label": "Week 7",
+      "member": "Billy",
+      "text": "McCaffery TD",
+      "sheet": "W",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.3,
+      "reasoning": "\"McCaffery\" matches both Christian McCaffrey (SF) and Luke McCaffrey (WAS) at equal confidence, so I can't tell which player was meant. Sending to the commissioner.",
+      "evidence": {
+        "value": null,
+        "source": "resolve_player",
+        "game": "Week 7"
+      }
+    },
+    {
+      "leg_id": "2026-w07-r1-ethan",
+      "week": 7,
+      "round_label": "Week 7",
+      "member": "Ethan",
+      "text": "K9 20+ receiving yards",
+      "sheet": "W",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.3,
+      "reasoning": "The lookup found no player for \"K9\". It might mean Kenneth Walker III, but I can't confirm that, so I didn't grade it. The pick is 20+ receiving yards (line 19.5).",
+      "evidence": {
+        "value": null,
+        "source": "resolve_player returned no match for 'K9'",
+        "game": "week 7"
+      }
+    },
+    {
+      "leg_id": "2026-w07-r1-will",
+      "week": 7,
+      "round_label": "Week 7",
+      "member": "Will",
+      "text": "Warren o 93.5 all purpose",
+      "sheet": "W",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.5,
+      "reasoning": "\"Warren\" could be Jaylen Warren (PIT RB), Tyler Warren (IND TE) or Michael Warren (DET RB). The pick doesn't say which, so I can't choose one.",
+      "evidence": {
+        "value": null,
+        "source": "resolve_player",
+        "game": "Week 7"
+      }
+    },
+    {
+      "leg_id": "2026-w09-r1-billy",
+      "week": 9,
+      "round_label": "Week 9",
+      "member": "Billy",
+      "text": "McCaffery TD",
+      "sheet": "W",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.5,
+      "reasoning": "\"McCaffery\" matches both Christian McCaffrey (SF) and Luke McCaffrey (WAS) at equal confidence (0.4), so I can't tell which player was meant. Sending it to the commissioner.",
+      "evidence": {
+        "value": null,
+        "source": "resolve_player",
+        "game": "Week 9"
+      }
+    },
+    {
+      "leg_id": "2026-w09-r1-ethan",
+      "week": 9,
+      "round_label": "Week 9",
+      "member": "Ethan",
+      "text": "Jettas 90+ rec yards",
+      "sheet": "L",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.9,
+      "reasoning": "I couldn't match \"Jettas\" to any NFL player, so I can't tell whose receiving yards to check. The line looks like 90+ (over 89.5) rec yards, but the player needs a human to identify him.",
+      "evidence": {
+        "value": null,
+        "source": "resolve_player returned no candidates for 'Jettas', 'Jetta' or 'Jetter'",
+        "game": "Week 9"
+      }
+    },
+    {
+      "leg_id": "2026-w09-r1-will",
+      "week": 9,
+      "round_label": "Week 9",
+      "member": "Will",
+      "text": "JJ td",
+      "sheet": "L",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.9,
+      "reasoning": "\"JJ\" is ambiguous: it could be Justin Jefferson or J.J. McCarthy, and the lookup also returned Josh Jacobs, Juwan Johnson and Jerry Jeudy at equal confidence. I can't pick one player, so the human commissioner needs to decide.",
+      "evidence": {
+        "value": null,
+        "source": "resolve_player",
+        "game": "unknown"
+      }
+    },
+    {
+      "leg_id": "2026-w12-r1-will",
+      "week": 12,
+      "round_label": "Week 12",
+      "member": "Will",
+      "text": "JJ 100+",
+      "sheet": "L",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.95,
+      "reasoning": "\"JJ\" could be Justin Jefferson, J.J. McCarthy, or others, and the stat isn't stated (100+ could be receiving, passing or rushing yards). I can't grade it without knowing which player and which stat.",
+      "evidence": {
+        "value": null,
+        "source": "resolve_player",
+        "game": "unknown"
+      }
+    },
+    {
+      "leg_id": "2026-w12-r2-will",
+      "week": 12,
+      "round_label": "Week 12.2",
+      "member": "Will",
+      "text": "Jj 100+",
+      "sheet": "L",
+      "agent": "NEEDS_REVIEW",
+      "bucket": "abstained",
+      "confidence": 0.95,
+      "reasoning": "\"Jj\" is ambiguous: it could be J.J. McCarthy, Justin Jefferson or Jerry Jeudy, among others. The stat isn't stated either, so 100+ could be passing, rushing or receiving yards.",
+      "evidence": {
+        "value": null,
+        "source": "resolve_player",
+        "game": "week 12"
+      }
+    }
+  ],
+  "no_line": [
+    {
+      "leg_id": "2026-w01-r1-billy",
+      "member": "Billy",
+      "text": "Devonta Smith over"
+    },
+    {
+      "leg_id": "2026-w01-r1-avery",
+      "member": "Avery",
+      "text": "Laad Over"
+    },
+    {
+      "leg_id": "2026-w01-r1-quilan",
+      "member": "Quilan",
+      "text": "Likely Over"
+    },
+    {
+      "leg_id": "2026-w01-r1-devon",
+      "member": "Devon",
+      "text": "Geno Smith over"
+    },
+    {
+      "leg_id": "2026-w01-r1-brando",
+      "member": "Brando",
+      "text": "Nabers over"
+    },
+    {
+      "leg_id": "2026-w01-r1-neil",
+      "member": "Neil",
+      "text": "Cam ward over🤨"
+    },
+    {
+      "leg_id": "2026-w02-r1-billy",
+      "member": "Billy",
+      "text": "Josh Allen rushing over"
+    },
+    {
+      "leg_id": "2026-w02-r1-quilan",
+      "member": "Quilan",
+      "text": "Parker Washington over"
+    },
+    {
+      "leg_id": "2026-w02-r1-brando",
+      "member": "Brando",
+      "text": "CMC receiving over"
+    },
+    {
+      "leg_id": "2026-w02-r1-ethan",
+      "member": "Ethan",
+      "text": "Higgins over receptions"
+    },
+    {
+      "leg_id": "2026-w02-r1-neil",
+      "member": "Neil",
+      "text": "Baker over"
+    },
+    {
+      "leg_id": "2026-w02-r1-nico",
+      "member": "Nico",
+      "text": "Texans"
+    },
+    {
+      "leg_id": "2026-w02-r1-will",
+      "member": "Will",
+      "text": "Bijan receiving over"
+    },
+    {
+      "leg_id": "2026-w04-r1-quilan",
+      "member": "Quilan",
+      "text": "CMC all purpose yards over"
+    },
+    {
+      "leg_id": "2026-w04-r1-aiden",
+      "member": "Aiden",
+      "text": "Josh Allen over rush yards"
+    },
+    {
+      "leg_id": "2026-w05-r1-quilan",
+      "member": "Quilan",
+      "text": "Derrick Henry over yards"
+    },
+    {
+      "leg_id": "2026-w05-r2-quilan",
+      "member": "Quilan",
+      "text": "Henny yards"
+    },
+    {
+      "leg_id": "2026-w05-r2-devon",
+      "member": "Devon",
+      "text": "Makai Lemon over receiving yards"
+    },
+    {
+      "leg_id": "2026-w06-r1-quilan",
+      "member": "Quilan",
+      "text": "Kenneth walker over rushing yards"
+    },
+    {
+      "leg_id": "2026-w06-r1-brando",
+      "member": "Brando",
+      "text": "Skat over all purpose yards over"
+    },
+    {
+      "leg_id": "2026-w07-r1-quilan",
+      "member": "Quilan",
+      "text": "Likely over yards"
+    },
+    {
+      "leg_id": "2026-w08-r1-billy",
+      "member": "Billy",
+      "text": "Flowers over yards"
+    },
+    {
+      "leg_id": "2026-w08-r1-quilan",
+      "member": "Quilan",
+      "text": "Jamaar over yards"
+    },
+    {
+      "leg_id": "2026-w09-r1-quilan",
+      "member": "Quilan",
+      "text": "Ceedee over yards"
+    },
+    {
+      "leg_id": "2026-w10-r1-quilan",
+      "member": "Quilan",
+      "text": "Jettas over yards"
+    },
+    {
+      "leg_id": "2026-w10-r1-devon",
+      "member": "Devon",
+      "text": "Vikings to cover"
+    },
+    {
+      "leg_id": "2026-w12-r1-quilan",
+      "member": "Quilan",
+      "text": "Cedarius over yards"
+    },
+    {
+      "leg_id": "2026-w12-r2-quilan",
+      "member": "Quilan",
+      "text": "Zay flowers over yards"
+    },
+    {
+      "leg_id": "2026-w12-r2-nico",
+      "member": "Nico",
+      "text": "jt over"
+    }
+  ],
+  "payer_check": {
+    "rule": "The lowest fantasy scorer of week N buys the first parlay of week N+1.",
+    "matched": 10,
+    "checked": 12,
+    "weeks": [
+      {
+        "week": 1,
+        "sheet_paid_by": "Will",
+        "sleeper_lowest": null,
+        "match": null,
+        "note": "No earlier week to take the lowest scorer from."
+      },
+      {
+        "week": 2,
+        "sheet_paid_by": "Quilan",
+        "sleeper_lowest": "Quilan",
+        "lowest_points": 95.22,
+        "match": true
+      },
+      {
+        "week": 3,
+        "sheet_paid_by": "Aiden",
+        "sleeper_lowest": "Aiden",
+        "lowest_points": 76.3,
+        "match": true
+      },
+      {
+        "week": 4,
+        "sheet_paid_by": "Avery",
+        "sleeper_lowest": "Avery",
+        "lowest_points": 96.84,
+        "match": true
+      },
+      {
+        "week": 5,
+        "sheet_paid_by": "Avery",
+        "sleeper_lowest": "Avery",
+        "lowest_points": 79.98,
+        "match": true
+      },
+      {
+        "week": 6,
+        "sheet_paid_by": "Ethan",
+        "sleeper_lowest": "Ethan",
+        "lowest_points": 84.32,
+        "match": true
+      },
+      {
+        "week": 7,
+        "sheet_paid_by": "Devon",
+        "sleeper_lowest": "Devon",
+        "lowest_points": 76.32,
+        "match": true
+      },
+      {
+        "week": 8,
+        "sheet_paid_by": "Avery",
+        "sleeper_lowest": "Quilan",
+        "lowest_points": 90.52,
+        "match": false
+      },
+      {
+        "week": 9,
+        "sheet_paid_by": "Avery",
+        "sleeper_lowest": "Avery",
+        "lowest_points": 83.2,
+        "match": true
+      },
+      {
+        "week": 10,
+        "sheet_paid_by": "Avery",
+        "sleeper_lowest": "Avery",
+        "lowest_points": 104.8,
+        "match": true
+      },
+      {
+        "week": 11,
+        "sheet_paid_by": "Will",
+        "sleeper_lowest": "Will",
+        "lowest_points": 99.54,
+        "match": true
+      },
+      {
+        "week": 12,
+        "sheet_paid_by": "Will",
+        "sleeper_lowest": "Will",
+        "lowest_points": 84.06,
+        "match": true
+      },
+      {
+        "week": 13,
+        "sheet_paid_by": "Will",
+        "sleeper_lowest": "Avery",
+        "lowest_points": 87.52,
+        "match": false
+      }
+    ]
+  }
+}

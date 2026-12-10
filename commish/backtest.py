@@ -1,0 +1,155 @@
+"""Backtest: grade old legs with the agent and compare with the sheet's W/L.
+
+The sheet is the answer key. The agent never sees it: grade_leg() is given
+only the pick text and the week. Output: site/data/report_card.json.
+
+Every human-graded leg lands in exactly one bucket:
+  no_line    the text has no line, so the agent was never asked
+  agree      agent said HIT/MISS and the sheet says the same
+  disagree   agent said HIT/MISS and the sheet says the opposite
+  abstained  agent said PUSH, VOID or NEEDS_REVIEW
+"""
+import json
+from concurrent.futures import ThreadPoolExecutor
+
+from . import agent, config, grading, parser, profanity, sheet, sources
+
+SHEET_TO_VERDICT = {"W": "HIT", "L": "MISS"}
+AGENT_COLUMNS = ["HIT", "MISS", "PUSH", "VOID", "NEEDS_REVIEW"]
+
+
+def summarize(rows):
+    """Turn the per-leg rows into the headline numbers. Pure function, unit tested."""
+    buckets = {name: [row for row in rows if row["bucket"] == name]
+               for name in ("no_line", "agree", "disagree", "abstained")}
+    decided = len(buckets["agree"]) + len(buckets["disagree"])
+    sent = decided + len(buckets["abstained"])
+    confusion = {sheet_result: {column: 0 for column in AGENT_COLUMNS} for sheet_result in ("W", "L")}
+    for row in rows:
+        if row["bucket"] != "no_line":
+            confusion[row["sheet"]][row["agent"]] += 1
+    return {
+        "human_graded_legs": len(rows),
+        "no_line": len(buckets["no_line"]),
+        "sent_to_agent": sent,
+        "agent_decided": decided,
+        "agent_abstained": len(buckets["abstained"]),
+        "agree": len(buckets["agree"]),
+        "disagree": len(buckets["disagree"]),
+        # Accuracy only counts legs where the agent committed to HIT or MISS.
+        "accuracy": len(buckets["agree"]) / decided if decided else None,
+        # Share of all human-graded legs the agent graded correctly by itself.
+        "auto_graded_correctly": len(buckets["agree"]) / len(rows) if rows else None,
+        "confusion": confusion,
+    }
+
+
+def check_payers(parsed, weeks):
+    """Compare Sleeper's lowest scorer of week N-1 with the sheet's payer of week N, round 1."""
+    checks = []
+    for rnd in parsed["rounds"]:
+        if rnd["week"] not in weeks or rnd["round_number"] != 1 or not rnd["paid_by"]:
+            continue
+        if rnd["week"] == 1:
+            checks.append({"week": 1, "sheet_paid_by": rnd["paid_by"], "sleeper_lowest": None,
+                           "match": None, "note": "No earlier week to take the lowest scorer from."})
+            continue
+        lowest = grading.lowest_scorer(rnd["week"] - 1)
+        name = lowest["lowest_scorer"] if lowest else None
+        checks.append({"week": rnd["week"], "sheet_paid_by": rnd["paid_by"], "sleeper_lowest": name,
+                       "lowest_points": lowest["points"] if lowest else None,
+                       "match": name == rnd["paid_by"] if lowest else None})
+    return checks
+
+
+def run_backtest(weeks, fresh=False):
+    parsed = sheet.parse_sheet()
+    display_overrides = profanity.load_overrides()
+    sources.players()  # download once here, not once per thread
+
+    jobs = []  # (round, leg, cleaned text)
+    for rnd in parsed["rounds"]:
+        for leg in rnd["legs"]:
+            if rnd["week"] in weeks and leg["raw_text"] and leg["result"]:
+                text, _ = profanity.clean_for_display(leg["leg_id"], leg["raw_text"], display_overrides)
+                jobs.append((rnd, leg, text))
+
+    print(f"Backtesting {len(jobs)} human-graded legs from weeks {min(weeks)}-{max(weeks)}...")
+    # Four legs at a time: each one mostly waits on the network.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda job: agent.grade_leg(job[2], job[0]["week"], fresh=fresh), jobs))
+
+    verdicts = grading.load_json(config.VERDICTS)
+    rows = []
+    for (rnd, leg, text), verdict in zip(jobs, results):
+        grading.record_aliases(verdict.pop("new_aliases", []))
+        verdict["reasoning"] = profanity.mask(verdict["reasoning"])
+        verdicts[leg["leg_id"]] = {"leg_id": leg["leg_id"], "week": rnd["week"], "raw_text": text, **verdict}
+
+        if parser.parse_line(text) is None:
+            bucket = "no_line"
+        elif verdict["verdict"] not in ("HIT", "MISS"):
+            bucket = "abstained"
+        else:
+            bucket = "agree" if verdict["verdict"] == SHEET_TO_VERDICT[leg["result"]] else "disagree"
+        rows.append({
+            "leg_id": leg["leg_id"], "week": rnd["week"], "round_label": rnd["round_label"],
+            "member": leg["member"], "text": text, "sheet": leg["result"],
+            "agent": verdict["verdict"], "bucket": bucket, "confidence": verdict["confidence"],
+            "reasoning": verdict["reasoning"], "evidence": verdict["evidence"],
+        })
+    grading.save_json(config.VERDICTS, dict(sorted(verdicts.items())))
+
+    payer_checks = check_payers(parsed, weeks)
+    checked = [check for check in payer_checks if check["match"] is not None]
+    report = {
+        "weeks": f"{min(weeks)}-{max(weeks)}",
+        "model": config.MODEL,
+        "prompt_version": agent.PROMPT_VERSION,
+        "confidence_threshold": config.CONFIDENCE_THRESHOLD,
+        "summary": summarize(rows),
+        "disagreements": [row for row in rows if row["bucket"] == "disagree"],
+        "abstained": [row for row in rows if row["bucket"] == "abstained"],
+        "no_line": [{"leg_id": row["leg_id"], "member": row["member"], "text": row["text"]}
+                    for row in rows if row["bucket"] == "no_line"],
+        "payer_check": {
+            "rule": "The lowest fantasy scorer of week N buys the first parlay of week N+1.",
+            "matched": sum(1 for check in checked if check["match"]),
+            "checked": len(checked),
+            "weeks": payer_checks,
+        },
+    }
+    config.SITE_DATA.mkdir(parents=True, exist_ok=True)
+    config.REPORT_CARD_JSON.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+                                       encoding="utf-8")
+    return report
+
+
+def print_report(report):
+    s = report["summary"]
+    print(f"\nHuman-graded legs: {s['human_graded_legs']}")
+    print(f"  no line recorded (agent never asked): {s['no_line']}")
+    print(f"  sent to the agent:                    {s['sent_to_agent']}")
+    print(f"    agreed with the sheet:    {s['agree']}")
+    print(f"    disagreed with the sheet: {s['disagree']}")
+    print(f"    abstained (review/void):  {s['agent_abstained']}")
+    if s["accuracy"] is not None:
+        print(f"Accuracy when it gave a verdict: {s['accuracy']:.1%} ({s['agree']}/{s['agent_decided']})")
+    print("\nConfusion table (rows = sheet, columns = agent):")
+    print("      " + "".join(f"{column:>14}" for column in AGENT_COLUMNS))
+    for sheet_result, counts in s["confusion"].items():
+        print(f"  {sheet_result}   " + "".join(f"{counts[column]:>14}" for column in AGENT_COLUMNS))
+    print("\nDisagreements:")
+    for row in report["disagreements"]:
+        print(f"  {row['leg_id']}: {row['text']!r} sheet={row['sheet']} agent={row['agent']}")
+        print(f"      {row['reasoning']}")
+    print("\nAbstained:")
+    for row in report["abstained"]:
+        print(f"  {row['leg_id']}: {row['text']!r} sheet={row['sheet']} agent={row['agent']}")
+        print(f"      {row['reasoning']}")
+    payer = report["payer_check"]
+    print(f"\nLowest scorer vs 'Paid by': {payer['matched']}/{payer['checked']} weeks match")
+    for check in payer["weeks"]:
+        if check["match"] is False:
+            print(f"  week {check['week']}: sheet says {check['sheet_paid_by']}, "
+                  f"Sleeper's week {check['week'] - 1} lowest was {check['sleeper_lowest']}")

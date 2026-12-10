@@ -116,3 +116,49 @@ Decisions, dead ends, bugs and things the AI got wrong, newest at the bottom.
 - 4 legs had no line -> "no line recorded".
 - "JJ 100+" (twice) -> NEEDS_REVIEW: ambiguous player and no stat.
 - It worked out "Skatt" = Cam Skattebo by itself and proposed the alias.
+
+## 2026-12-10: Milestone 3, backtest and report card
+
+Run against the live Google Sheet (downloaded by `import-sheet`), weeks 1-13,
+model `claude-sonnet-5-5`, prompt v1. The agent only ever sees pick text + week.
+
+**Result: 128 human-graded legs**
+- 29 had no line -> never sent to the model.
+- 99 sent to the agent: 82 agreed, 2 disagreed, 15 abstained (13 NEEDS_REVIEW,
+  1 VOID, 1 PUSH).
+- Accuracy when it committed to HIT/MISS: 97.6% (82/84).
+- Graded correctly with no human help: 82 of 128 (64%). That, not 97.6%, is the
+  honest "how much work does it save" number.
+
+**The two disagreements: checked by hand against ESPN's box scores**
+- Week 5, Brando, "Nabers 70+ receiving yards": sheet L, agent HIT. Sleeper and
+  ESPN both say 121 yards. The sheet looks wrong here (the same week's second
+  round has "Nabers receiving over 56.5" marked W).
+- Week 10, Aiden, "Maye 1.5 passing td over": sheet W, agent MISS. Sleeper and
+  ESPN both say Maye threw 4 passes and 0 TDs before leaving the game.
+  The sheet looks wrong here too.
+  Neither is changed: the sheet stays the official record until Will says so.
+
+**Where the agent is weak (all 15 abstentions are listed on the dashboard)**
+- Surname-only picks where several NFL players share it ("Herbert",
+  "Montgomery", "Warren", "McCaffery"): it refuses to pick the famous one. Safe,
+  but a human would not hesitate. Fix: confirm them once in `data/aliases.json`.
+- Nicknames it could not confirm: "K9" (guessed Kenneth Walker but would not
+  commit), "Jettas" (no idea), "JJ".
+- Missing stat: "Bijan 125+", "JAKE FERGESON go for 20+".
+- Two rule questions, not mistakes: "Cinci-7" won by exactly 7 (agent: PUSH,
+  sheet: W), and Marvin Harrison Jr. did not play in week 5 (agent: VOID, sheet: L).
+
+**Lowest scorer vs "Paid by": 10 of 12 weeks match**
+- Week 8: sheet says Avery, Sleeper's week 7 lowest was Quilan.
+- Week 13: sheet says Will, Sleeper's week 12 lowest was Avery.
+
+**Honesty notes**
+- Week 12 was used while building the agent, so its 14 agreeing legs are not a
+  blind test. The prompt was not changed after seeing any backtest result.
+- 97.6% is on the easier legs: anything ambiguous was abstained on, by design.
+
+**Bugs / fixes**
+- `SHEET_ID` in `.env` held the whole sheet URL, not just the id. `config.py`
+  now accepts either.
+- The backtest grades 4 legs at a time in threads, or it takes ~25 minutes.

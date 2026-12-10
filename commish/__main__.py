@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 
-from . import config, grading, profanity, sheet
+from . import backtest, config, grading, profanity, sheet
 
 
 def build_site(show_details=False):
@@ -64,6 +64,19 @@ def cmd_review(args):
     grading.review_week(args.week)
 
 
+def parse_weeks(text):
+    """'1-13' -> [1, ..., 13]. '7' -> [7]."""
+    first, _, last = text.partition("-")
+    return list(range(int(first), int(last or first) + 1))
+
+
+def cmd_backtest(args):
+    report = backtest.run_backtest(parse_weeks(args.weeks), fresh=args.fresh)
+    backtest.print_report(report)
+    print()
+    build_site()
+
+
 def main():
     # Windows terminals default to an encoding that cannot print emoji.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -88,6 +101,11 @@ def main():
     p = commands.add_parser("review", help="decide the legs the agent queued for review")
     p.add_argument("--week", type=int, required=True)
     p.set_defaults(func=cmd_review)
+
+    p = commands.add_parser("backtest", help="grade human-graded legs and compare with the sheet")
+    p.add_argument("--weeks", default="1-13", help="a range like 1-13, or one week")
+    p.add_argument("--fresh", action="store_true", help="ignore cached verdicts and ask the model again")
+    p.set_defaults(func=cmd_backtest)
 
     args = parser.parse_args()
     args.func(args)

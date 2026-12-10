@@ -402,3 +402,8 @@ shown on the dashboard under each one)
 10. The agent itself: graded a leg MISS that the sportsbook had voided.
 Most were caught by running against real data or looking at the real page, not
 by the tests written alongside the code.
+- The Pages deploy failed a third time with the same "No artifacts named
+  github-pages" error, again fixed by a re-run. Three times is not a hiccup: the
+  deploy step was racing the upload inside one job. Split into a `build` job
+  and a `deploy` job that waits for it. (Entry 1 in the list above was half
+  right after all: it was never the action versions, but it was our workflow.)

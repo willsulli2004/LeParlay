@@ -6,6 +6,11 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  # A push made by another workflow does not trigger this one, so also run
+  # after the weekly grade finishes.
+  workflow_run:
+    workflows: ["Weekly grade"]
+    types: [completed]
 
 permissions:
   contents: read

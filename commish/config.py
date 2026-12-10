@@ -18,6 +18,7 @@ DISPLAY_OVERRIDES = ROOT / "data" / "display_overrides.json"
 SITE_DATA = ROOT / "site" / "data"
 SEASON_JSON = SITE_DATA / "season.json"
 REPORT_CARD_JSON = SITE_DATA / "report_card.json"
+RECAP_DIR = ROOT / "recaps"  # drafted group-chat messages (gitignored)
 
 SEASON = int(os.getenv("SEASON") or 2026)
 BUY_IN = 10  # dollars per parlay, same as the sheet's "Buy-in per week"

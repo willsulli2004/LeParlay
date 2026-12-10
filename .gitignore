@@ -20,3 +20,6 @@ __pycache__/
 # Google service-account key for writing to the sheet (a secret)
 google-service-account*.json
 *service-account*.json
+
+# Drafted group-chat recaps
+recaps/

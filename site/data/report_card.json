@@ -9,37 +9,40 @@
     "sent_to_agent": 126,
     "agent_decided": 124,
     "agent_abstained": 2,
-    "agree": 116,
-    "disagree": 8,
-    "accuracy": 0.9354838709677419,
-    "auto_graded_correctly": 0.8992248062015504,
+    "agree": 122,
+    "disagree": 2,
+    "accuracy": 0.9838709677419355,
+    "auto_graded_correctly": 0.9457364341085271,
     "confusion": {
       "W": {
-        "HIT": 68,
-        "MISS": 4,
+        "HIT": 70,
+        "MISS": 1,
         "PUSH": 1,
-        "VOID": 0,
+        "VOID": 1,
         "NEEDS_REVIEW": 0
       },
       "L": {
-        "HIT": 3,
-        "MISS": 47,
+        "HIT": 1,
+        "MISS": 50,
         "PUSH": 0,
-        "VOID": 1,
+        "VOID": 0,
         "NEEDS_REVIEW": 2
       }
-    }
+    },
+    "corrected_after_agent_flag": 6,
+    "agree_before_corrections": 116,
+    "accuracy_before_corrections": 0.9354838709677419
   },
-  "disagreements": [
+  "corrected": [
     {
       "leg_id": "2026-w01-r1-brando",
       "week": 1,
       "round_label": "Week 1",
       "member": "Brando",
       "text": "George Pickens o67.5 rec yds",
-      "sheet": "W",
+      "sheet": "L",
       "agent": "MISS",
-      "bucket": "disagree",
+      "bucket": "agree",
       "confidence": 0.97,
       "reasoning": "Pickens had 28 receiving yards in Week 1, well under the 67.5 line.",
       "evidence": {
@@ -47,7 +50,7 @@
         "source": "Sleeper weekly stats",
         "game": "DAL @ NYG week 1"
       },
-      "human_check": "Checked against the sportsbook slip: it marks this leg lost. The agent is right; the sheet's W was entered for a different pick."
+      "human_check": "Sportsbook slip marks George Pickens o67.5 rec yds as lost (28 yards)."
     },
     {
       "leg_id": "2026-w05-r1-devon",
@@ -55,9 +58,9 @@
       "round_label": "Week 5",
       "member": "Devon",
       "text": "Kyren TD",
-      "sheet": "L",
+      "sheet": "W",
       "agent": "HIT",
-      "bucket": "disagree",
+      "bucket": "agree",
       "confidence": 0.95,
       "reasoning": "Kyren Williams scored 1 rushing TD in week 5 (anytime_tds = 1), so the anytime TD pick hit.",
       "evidence": {
@@ -65,7 +68,7 @@
         "source": "Sleeper weekly stats",
         "game": "BUF @ LAR week 5"
       },
-      "human_check": "Checked against the sportsbook slip: it marks this leg won. The agent is right."
+      "human_check": "Sportsbook slip marks Kyren Williams to score 1+ TDs as won."
     },
     {
       "leg_id": "2026-w05-r1-brando",
@@ -73,9 +76,9 @@
       "round_label": "Week 5",
       "member": "Brando",
       "text": "Malik Nabers 75+ rec yds",
-      "sheet": "L",
+      "sheet": "W",
       "agent": "HIT",
-      "bucket": "disagree",
+      "bucket": "agree",
       "confidence": 0.97,
       "reasoning": "Nabers had 121 receiving yards in week 5, over the 74.5 line (75+).",
       "evidence": {
@@ -83,7 +86,7 @@
         "source": "Sleeper weekly stats",
         "value": 121
       },
-      "human_check": "Checked against the sportsbook slip: it marks this leg won. The agent is right."
+      "human_check": "Sportsbook slip marks Malik Nabers 75+ receiving yards as won (121 yards)."
     },
     {
       "leg_id": "2026-w05-r1-neil",
@@ -91,9 +94,9 @@
       "round_label": "Week 5",
       "member": "Neil",
       "text": "Marvin Harrison Jr. o34.5 rec yds",
-      "sheet": "L",
+      "sheet": "W",
       "agent": "VOID",
-      "bucket": "disagree",
+      "bucket": "agree",
       "confidence": 0.9,
       "reasoning": "Marvin Harrison Jr. has no game recorded in week 5 (HOU @ TEN, final), so the leg is void.",
       "evidence": {
@@ -101,7 +104,7 @@
         "source": "Sleeper weekly stats",
         "game": "HOU @ TEN week 5"
       },
-      "human_check": "Checked against the sportsbook slip: the book cancelled this leg (he did not play). The agent's VOID is right, and a void counts as a win."
+      "human_check": "Sportsbook slip shows the Marvin Harrison Jr. leg was cancelled (he did not play)."
     },
     {
       "leg_id": "2026-w05-r1-will",
@@ -109,9 +112,9 @@
       "round_label": "Week 5",
       "member": "Will",
       "text": "Bijan Robinson 125+ rush+rec yds",
-      "sheet": "W",
+      "sheet": "L",
       "agent": "MISS",
-      "bucket": "disagree",
+      "bucket": "agree",
       "confidence": 0.96,
       "reasoning": "Used rush + rec yards: 86 rushing + 32 receiving = 118, short of 125.",
       "evidence": {
@@ -119,7 +122,7 @@
         "source": "Sleeper weekly stats",
         "game": "BAL @ ATL week 5"
       },
-      "human_check": "Checked against the sportsbook slip: it marks this leg lost. The agent is right; the sheet remembered the line as 117+, the bet was 125+."
+      "human_check": "Sportsbook slip marks Bijan Robinson 125+ rush+rec yards as lost (118 yards)."
     },
     {
       "leg_id": "2026-w07-r1-ethan",
@@ -127,9 +130,9 @@
       "round_label": "Week 7",
       "member": "Ethan",
       "text": "Kenneth Walker o21.5 rec yds",
-      "sheet": "W",
+      "sheet": "L",
       "agent": "MISS",
-      "bucket": "disagree",
+      "bucket": "agree",
       "confidence": 0.9,
       "reasoning": "Kenneth Walker III had 21 receiving yards in week 7, which is under the 21.5 line.",
       "evidence": {
@@ -137,8 +140,10 @@
         "source": "Sleeper weekly stats via get_player_stats",
         "game": "KC @ SEA, week 7"
       },
-      "human_check": "Checked against the sportsbook slip: it marks this leg lost (21 yards against a 21.5 line). The agent is right."
-    },
+      "human_check": "Sportsbook slip marks Kenneth Walker o21.5 rec yds as lost (21 yards)."
+    }
+  ],
+  "disagreements": [
     {
       "leg_id": "2026-w10-r1-aiden",
       "week": 10,

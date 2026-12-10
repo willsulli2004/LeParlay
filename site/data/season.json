@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "data_updated": "2026-12-10T22:39:41Z",
+  "data_updated": "2026-12-10T22:49:35Z",
   "buy_in": 10,
   "members": [
     "Billy",
@@ -36,6 +36,16 @@
       "rank": 2
     },
     {
+      "member": "Neil",
+      "correct": 9,
+      "wrong": 5,
+      "graded": 14,
+      "win_pct": 0.6428571428571429,
+      "times_paid": 0,
+      "dollars_paid": 0,
+      "rank": 3
+    },
+    {
       "member": "Avery",
       "correct": 8,
       "wrong": 5,
@@ -43,7 +53,7 @@
       "win_pct": 0.6153846153846154,
       "times_paid": 5,
       "dollars_paid": 50,
-      "rank": 3
+      "rank": 4
     },
     {
       "member": "Brando",
@@ -53,27 +63,7 @@
       "win_pct": 0.6153846153846154,
       "times_paid": 1,
       "dollars_paid": 10,
-      "rank": 3
-    },
-    {
-      "member": "Ethan",
-      "correct": 8,
-      "wrong": 5,
-      "graded": 13,
-      "win_pct": 0.6153846153846154,
-      "times_paid": 1,
-      "dollars_paid": 10,
-      "rank": 3
-    },
-    {
-      "member": "Neil",
-      "correct": 8,
-      "wrong": 6,
-      "graded": 14,
-      "win_pct": 0.5714285714285714,
-      "times_paid": 0,
-      "dollars_paid": 0,
-      "rank": 6
+      "rank": 4
     },
     {
       "member": "Aiden",
@@ -93,26 +83,36 @@
       "win_pct": 0.5833333333333334,
       "times_paid": 1,
       "dollars_paid": 10,
+      "rank": 7
+    },
+    {
+      "member": "Ethan",
+      "correct": 7,
+      "wrong": 6,
+      "graded": 13,
+      "win_pct": 0.5384615384615384,
+      "times_paid": 1,
+      "dollars_paid": 10,
       "rank": 8
     },
     {
-      "member": "Will",
+      "member": "Devon",
       "correct": 6,
       "wrong": 7,
       "graded": 13,
       "win_pct": 0.46153846153846156,
-      "times_paid": 4,
-      "dollars_paid": 40,
+      "times_paid": 1,
+      "dollars_paid": 10,
       "rank": 9
     },
     {
-      "member": "Devon",
+      "member": "Will",
       "correct": 5,
       "wrong": 8,
       "graded": 13,
       "win_pct": 0.38461538461538464,
-      "times_paid": 1,
-      "dollars_paid": 10,
+      "times_paid": 4,
+      "dollars_paid": 40,
       "rank": 10
     }
   ],
@@ -121,6 +121,494 @@
     "parlays_missed": 14,
     "rounds_paid": 16,
     "total_spent": 160
+  },
+  "stats": {
+    "stake": 10,
+    "payouts": {
+      "rounds": [
+        {
+          "round_label": "Week 1",
+          "status": "MISS",
+          "odds": 43166,
+          "payout": 4326.6,
+          "losses": 4,
+          "complete": true
+        },
+        {
+          "round_label": "Week 2",
+          "status": "MISS",
+          "odds": 32248,
+          "payout": 3234.8,
+          "losses": 6,
+          "complete": true
+        },
+        {
+          "round_label": "Week 3",
+          "status": "MISS",
+          "odds": 10185.1,
+          "payout": 1028.51,
+          "losses": 8,
+          "complete": true
+        },
+        {
+          "round_label": "Week 4",
+          "status": "MISS",
+          "odds": 24882,
+          "payout": 2498.2,
+          "losses": 6,
+          "complete": true
+        },
+        {
+          "round_label": "Week 5",
+          "status": "MISS",
+          "odds": 13228,
+          "payout": 1332.8,
+          "losses": 3,
+          "complete": true
+        },
+        {
+          "round_label": "Week 5 Pt2",
+          "status": "MISS",
+          "odds": 22700,
+          "payout": 2280.0,
+          "losses": 1,
+          "complete": true
+        },
+        {
+          "round_label": "Week 6",
+          "status": "MISS",
+          "odds": 32170,
+          "payout": 3227.0,
+          "losses": 3,
+          "complete": true
+        },
+        {
+          "round_label": "Week 7",
+          "status": "MISS",
+          "odds": 44501,
+          "payout": 4460.1,
+          "losses": 4,
+          "complete": true
+        },
+        {
+          "round_label": "Week 8",
+          "status": "MISS",
+          "odds": 48654,
+          "payout": 4875.4,
+          "losses": 4,
+          "complete": true
+        },
+        {
+          "round_label": "Week 9",
+          "status": "MISS",
+          "odds": 18130,
+          "payout": 1823.0,
+          "losses": 3,
+          "complete": true
+        },
+        {
+          "round_label": "Week 10",
+          "status": "MISS",
+          "odds": 15582,
+          "payout": 1568.2,
+          "losses": 2,
+          "complete": true
+        },
+        {
+          "round_label": "Week 12",
+          "status": "MISS",
+          "odds": 41816,
+          "payout": 4191.6,
+          "losses": 5,
+          "complete": true
+        },
+        {
+          "round_label": "Week 12.2",
+          "status": "MISS",
+          "odds": 47570,
+          "payout": 4767.0,
+          "losses": 4,
+          "complete": false
+        },
+        {
+          "round_label": "Week 13",
+          "status": "MISS",
+          "odds": 34424,
+          "payout": 3452.4,
+          "losses": 1,
+          "complete": false
+        }
+      ],
+      "left_on_table": 43065.61,
+      "missed_rounds_with_odds": 14,
+      "missed_rounds_without_odds": 0,
+      "biggest_near_miss": {
+        "round_label": "Week 5 Pt2",
+        "losses": 1,
+        "payout": 2280.0
+      }
+    },
+    "sank": {
+      "by_member": [
+        {
+          "member": "Billy",
+          "count": 1
+        },
+        {
+          "member": "Avery",
+          "count": 0
+        },
+        {
+          "member": "Quilan",
+          "count": 0
+        },
+        {
+          "member": "Devon",
+          "count": 0
+        },
+        {
+          "member": "Brando",
+          "count": 0
+        },
+        {
+          "member": "Ethan",
+          "count": 0
+        },
+        {
+          "member": "Neil",
+          "count": 0
+        },
+        {
+          "member": "Nico",
+          "count": 0
+        },
+        {
+          "member": "Will",
+          "count": 0
+        },
+        {
+          "member": "Aiden",
+          "count": 0
+        }
+      ],
+      "one_leg_away": [
+        {
+          "round_label": "Week 5 Pt2",
+          "member": "Billy",
+          "text": "Jonathan Taylor anytime TD",
+          "odds": 22700,
+          "cost": 2280.0
+        }
+      ]
+    },
+    "leg_types": {
+      "types": [
+        "ML",
+        "Spread",
+        "Total",
+        "Prop",
+        "TD",
+        "Other"
+      ],
+      "overall": {
+        "ML": {
+          "w": 15,
+          "l": 6
+        },
+        "Spread": {
+          "w": 7,
+          "l": 8
+        },
+        "Total": {
+          "w": 1,
+          "l": 1
+        },
+        "Prop": {
+          "w": 32,
+          "l": 25
+        },
+        "TD": {
+          "w": 21,
+          "l": 13
+        },
+        "Other": {
+          "w": 2,
+          "l": 1
+        }
+      },
+      "by_member": [
+        {
+          "member": "Billy",
+          "ML": {
+            "w": 1,
+            "l": 0
+          },
+          "Spread": {
+            "w": 0,
+            "l": 0
+          },
+          "Total": {
+            "w": 0,
+            "l": 0
+          },
+          "Prop": {
+            "w": 2,
+            "l": 3
+          },
+          "TD": {
+            "w": 4,
+            "l": 2
+          },
+          "Other": {
+            "w": 0,
+            "l": 0
+          }
+        },
+        {
+          "member": "Avery",
+          "ML": {
+            "w": 0,
+            "l": 0
+          },
+          "Spread": {
+            "w": 3,
+            "l": 5
+          },
+          "Total": {
+            "w": 0,
+            "l": 0
+          },
+          "Prop": {
+            "w": 1,
+            "l": 0
+          },
+          "TD": {
+            "w": 4,
+            "l": 0
+          },
+          "Other": {
+            "w": 0,
+            "l": 0
+          }
+        },
+        {
+          "member": "Quilan",
+          "ML": {
+            "w": 0,
+            "l": 0
+          },
+          "Spread": {
+            "w": 0,
+            "l": 0
+          },
+          "Total": {
+            "w": 0,
+            "l": 0
+          },
+          "Prop": {
+            "w": 9,
+            "l": 2
+          },
+          "TD": {
+            "w": 0,
+            "l": 1
+          },
+          "Other": {
+            "w": 1,
+            "l": 1
+          }
+        },
+        {
+          "member": "Devon",
+          "ML": {
+            "w": 0,
+            "l": 1
+          },
+          "Spread": {
+            "w": 1,
+            "l": 0
+          },
+          "Total": {
+            "w": 0,
+            "l": 0
+          },
+          "Prop": {
+            "w": 2,
+            "l": 2
+          },
+          "TD": {
+            "w": 3,
+            "l": 4
+          },
+          "Other": {
+            "w": 0,
+            "l": 0
+          }
+        },
+        {
+          "member": "Brando",
+          "ML": {
+            "w": 0,
+            "l": 0
+          },
+          "Spread": {
+            "w": 0,
+            "l": 0
+          },
+          "Total": {
+            "w": 0,
+            "l": 0
+          },
+          "Prop": {
+            "w": 5,
+            "l": 3
+          },
+          "TD": {
+            "w": 3,
+            "l": 2
+          },
+          "Other": {
+            "w": 0,
+            "l": 0
+          }
+        },
+        {
+          "member": "Ethan",
+          "ML": {
+            "w": 1,
+            "l": 0
+          },
+          "Spread": {
+            "w": 0,
+            "l": 1
+          },
+          "Total": {
+            "w": 0,
+            "l": 0
+          },
+          "Prop": {
+            "w": 4,
+            "l": 4
+          },
+          "TD": {
+            "w": 2,
+            "l": 1
+          },
+          "Other": {
+            "w": 0,
+            "l": 0
+          }
+        },
+        {
+          "member": "Neil",
+          "ML": {
+            "w": 3,
+            "l": 1
+          },
+          "Spread": {
+            "w": 0,
+            "l": 0
+          },
+          "Total": {
+            "w": 0,
+            "l": 1
+          },
+          "Prop": {
+            "w": 4,
+            "l": 2
+          },
+          "TD": {
+            "w": 2,
+            "l": 1
+          },
+          "Other": {
+            "w": 0,
+            "l": 0
+          }
+        },
+        {
+          "member": "Nico",
+          "ML": {
+            "w": 5,
+            "l": 2
+          },
+          "Spread": {
+            "w": 2,
+            "l": 0
+          },
+          "Total": {
+            "w": 0,
+            "l": 0
+          },
+          "Prop": {
+            "w": 2,
+            "l": 1
+          },
+          "TD": {
+            "w": 0,
+            "l": 0
+          },
+          "Other": {
+            "w": 1,
+            "l": 0
+          }
+        },
+        {
+          "member": "Will",
+          "ML": {
+            "w": 0,
+            "l": 0
+          },
+          "Spread": {
+            "w": 0,
+            "l": 0
+          },
+          "Total": {
+            "w": 0,
+            "l": 0
+          },
+          "Prop": {
+            "w": 2,
+            "l": 6
+          },
+          "TD": {
+            "w": 3,
+            "l": 2
+          },
+          "Other": {
+            "w": 0,
+            "l": 0
+          }
+        },
+        {
+          "member": "Aiden",
+          "ML": {
+            "w": 5,
+            "l": 2
+          },
+          "Spread": {
+            "w": 1,
+            "l": 2
+          },
+          "Total": {
+            "w": 1,
+            "l": 0
+          },
+          "Prop": {
+            "w": 1,
+            "l": 2
+          },
+          "TD": {
+            "w": 0,
+            "l": 0
+          },
+          "Other": {
+            "w": 0,
+            "l": 0
+          }
+        }
+      ]
+    }
   },
   "rounds": [
     {
@@ -236,8 +724,8 @@
           "leg_id": "2026-w01-r1-brando",
           "member": "Brando",
           "text": "George Pickens o67.5 rec yds",
-          "verdict": "HIT",
-          "result": "W",
+          "verdict": "MISS",
+          "result": "L",
           "graded_by": "human",
           "agent": {
             "verdict": "MISS",
@@ -392,6 +880,7 @@
       "paid_by": "Quilan",
       "odds": 32248,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Quilan",
       "legs": [
         {
           "leg_id": "2026-w02-r1-billy",
@@ -653,6 +1142,7 @@
       "paid_by": "Aiden",
       "odds": 10185.1,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Aiden",
       "legs": [
         {
           "leg_id": "2026-w03-r1-billy",
@@ -914,6 +1404,7 @@
       "paid_by": "Avery",
       "odds": 24882,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Avery",
       "legs": [
         {
           "leg_id": "2026-w04-r1-billy",
@@ -1175,6 +1666,7 @@
       "paid_by": "Avery",
       "odds": 13228,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Avery",
       "legs": [
         {
           "leg_id": "2026-w05-r1-billy",
@@ -1255,8 +1747,8 @@
           "leg_id": "2026-w05-r1-devon",
           "member": "Devon",
           "text": "Kyren TD",
-          "verdict": "MISS",
-          "result": "L",
+          "verdict": "HIT",
+          "result": "W",
           "graded_by": "human",
           "agent": {
             "verdict": "HIT",
@@ -1280,8 +1772,8 @@
           "leg_id": "2026-w05-r1-brando",
           "member": "Brando",
           "text": "Malik Nabers 75+ rec yds",
-          "verdict": "MISS",
-          "result": "L",
+          "verdict": "HIT",
+          "result": "W",
           "graded_by": "human",
           "agent": {
             "verdict": "HIT",
@@ -1330,8 +1822,8 @@
           "leg_id": "2026-w05-r1-neil",
           "member": "Neil",
           "text": "Marvin Harrison Jr. o34.5 rec yds",
-          "verdict": "MISS",
-          "result": "L",
+          "verdict": "VOID",
+          "result": "W",
           "graded_by": "human",
           "agent": {
             "verdict": "VOID",
@@ -1380,8 +1872,8 @@
           "leg_id": "2026-w05-r1-will",
           "member": "Will",
           "text": "Bijan Robinson 125+ rush+rec yds",
-          "verdict": "HIT",
-          "result": "W",
+          "verdict": "MISS",
+          "result": "L",
           "graded_by": "human",
           "agent": {
             "verdict": "MISS",
@@ -1697,6 +2189,7 @@
       "paid_by": "Ethan",
       "odds": 32170,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Ethan",
       "legs": [
         {
           "leg_id": "2026-w06-r1-billy",
@@ -1958,6 +2451,7 @@
       "paid_by": "Devon",
       "odds": 44501,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Devon",
       "legs": [
         {
           "leg_id": "2026-w07-r1-billy",
@@ -2088,8 +2582,8 @@
           "leg_id": "2026-w07-r1-ethan",
           "member": "Ethan",
           "text": "Kenneth Walker o21.5 rec yds",
-          "verdict": "HIT",
-          "result": "W",
+          "verdict": "MISS",
+          "result": "L",
           "graded_by": "human",
           "agent": {
             "verdict": "MISS",
@@ -2219,6 +2713,7 @@
       "paid_by": "Avery",
       "odds": 48654,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Quilan",
       "legs": [
         {
           "leg_id": "2026-w08-r1-billy",
@@ -2480,6 +2975,7 @@
       "paid_by": "Avery",
       "odds": 18130,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Avery",
       "legs": [
         {
           "leg_id": "2026-w09-r1-billy",
@@ -2741,6 +3237,7 @@
       "paid_by": "Avery",
       "odds": 15582,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Avery",
       "legs": [
         {
           "leg_id": "2026-w10-r1-billy",
@@ -2965,7 +3462,7 @@
           "leg_id": "2026-w10-r1-aiden",
           "member": "Aiden",
           "text": "Drake Maye o1.5 pass TDs",
-          "verdict": "HIT",
+          "verdict": "VOID",
           "result": "W",
           "graded_by": "human",
           "agent": {
@@ -2996,6 +3493,7 @@
       "paid_by": "Will",
       "odds": null,
       "status": "PENDING",
+      "sleeper_lowest_scorer": "Will",
       "legs": [
         {
           "leg_id": "2026-w11-r1-billy",
@@ -3087,6 +3585,7 @@
       "paid_by": "Will",
       "odds": 41816,
       "status": "MISS",
+      "sleeper_lowest_scorer": "Will",
       "legs": [
         {
           "leg_id": "2026-w12-r1-billy",
@@ -3734,6 +4233,7 @@
       "paid_by": "Nico",
       "odds": null,
       "status": "PENDING",
+      "sleeper_lowest_scorer": "Nico",
       "legs": [
         {
           "leg_id": "2026-w14-r1-billy",

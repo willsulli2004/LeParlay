@@ -94,3 +94,23 @@ h3 { margin: 20px 0 8px; font-size: 0.95rem; }
 .plain-list { margin: 0; padding-left: 18px; font-size: 0.875rem; }
 #confusion th:first-child, #confusion td:first-child { color: var(--text); font-weight: 600; }
 .human-check { margin-top: 6px !important; padding-top: 6px; border-top: 1px solid var(--line); font-weight: 600; }
+
+/* Section links under the title */
+nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+nav a { font-size: 0.8rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 99px;
+        background: var(--card); color: var(--text); text-decoration: none; }
+section { scroll-margin-top: 8px; }
+section > .muted { margin: -4px 0 10px; }
+
+/* Sank the parlay bars */
+.bar-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 0.875rem; }
+.bar-name { flex: 0 0 64px; font-weight: 600; }
+.bar-track { flex: 1; height: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--loss); border-radius: 99px; }
+.bar-count { flex: 0 0 16px; text-align: right; font-variant-numeric: tabular-nums; }
+
+#payouts th:first-child, #payouts td:first-child,
+#leg-types th:first-child, #leg-types td:first-child { color: var(--text); font-weight: 600; }
+#paid-stats { margin-bottom: 8px; }
+.total-row td { font-weight: 700; }
+footer p { margin: 0 0 8px; }

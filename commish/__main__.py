@@ -6,7 +6,7 @@ import sys
 import anthropic
 import openpyxl
 
-from . import backtest, config, drive, grading, profanity, sheet, sheet_write, slips
+from . import backtest, config, drive, grading, profanity, recap, sheet, sheet_write, slips, sources
 
 
 def build_site(show_details=False):
@@ -57,7 +57,33 @@ def cmd_build(args):
     build_site()
 
 
+def week_number(text):
+    """A week number, or "last" for the most recent week whose games are all final."""
+    if text != "last":
+        return int(text)
+    week = sources.latest_final_week()
+    if week is None:
+        sys.exit("No finished week found yet.")
+    print(f"Most recent finished week: {week}")
+    return week
+
+
+def cmd_recap(args):
+    """Draft a group-chat message for one week into recaps/. Nothing is sent."""
+    week = week_number(args.week)
+    build_site()
+    season = json.loads(config.SEASON_JSON.read_text(encoding="utf-8"))
+    text = recap.build_recap(season, week, grading.lowest_scorer(week))
+    config.RECAP_DIR.mkdir(exist_ok=True)
+    path = config.RECAP_DIR / f"week-{week:02d}.txt"
+    path.write_text(text, encoding="utf-8")
+    print(f"\n{text}\nSaved to {path.relative_to(config.ROOT)}. Copy it into the group chat yourself.")
+
+
 def cmd_grade(args):
+    args.week = week_number(args.week)
+    if config.SHEET_ID and args.download:
+        sheet.download_sheet()
     grading.grade_week(args.week, include_graded=args.include_graded, fresh=args.fresh)
     print()
     build_site()
@@ -202,7 +228,8 @@ def main():
     p.set_defaults(func=cmd_build)
 
     p = commands.add_parser("grade", help="run the agent on a week's ungraded legs")
-    p.add_argument("--week", type=int, required=True)
+    p.add_argument("--week", required=True, help='a week number, or "last" for the latest finished week')
+    p.add_argument("--download", action="store_true", help="download the Google Sheet first")
     p.add_argument("--include-graded", action="store_true",
                    help="also grade legs a human already graded (the human result still wins)")
     p.add_argument("--fresh", action="store_true", help="ignore cached verdicts and ask the model again")
@@ -211,6 +238,10 @@ def main():
     p = commands.add_parser("review", help="decide the legs the agent queued for review")
     p.add_argument("--week", type=int, required=True)
     p.set_defaults(func=cmd_review)
+
+    p = commands.add_parser("recap", help="draft a group-chat recap for a week into recaps/")
+    p.add_argument("--week", required=True, help='a week number, or "last"')
+    p.set_defaults(func=cmd_recap)
 
     p = commands.add_parser("backtest", help="grade human-graded legs and compare with the sheet")
     p.add_argument("--weeks", default="1-13", help="a range like 1-13, or one week")

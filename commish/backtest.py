@@ -106,14 +106,36 @@ def run_backtest(weeks, fresh=False):
         })
     grading.save_json(config.VERDICTS, dict(sorted(verdicts.items())))
 
+    # Remember each week's lowest scorer, so the dashboard can show who should have paid.
+    week_results = grading.load_json(config.WEEK_RESULTS)
+    for week in weeks:
+        lowest = grading.lowest_scorer(week)
+        if lowest:
+            week_results[str(week)] = lowest
+    grading.save_json(config.WEEK_RESULTS, dict(sorted(week_results.items(), key=lambda kv: int(kv[0]))))
+
     payer_checks = check_payers(parsed, weeks)
     checked = [check for check in payer_checks if check["match"] is not None]
+    # Honesty check. Some sheet results were corrected (fix-results) after the agent
+    # flagged them and I confirmed them on the sportsbook slip. Those legs now
+    # "agree", but that agreement is circular, so the report also gives the
+    # score as it stood before any correction.
+    corrections = grading.load_json(config.RESULT_CORRECTIONS)
+    corrected = [row for row in rows if row["leg_id"] in corrections and row["bucket"] == "agree"]
+    summary = summarize(rows)
+    decided = summary["agent_decided"]
+    summary["corrected_after_agent_flag"] = len(corrected)
+    summary["agree_before_corrections"] = summary["agree"] - len(corrected)
+    summary["accuracy_before_corrections"] = (
+        (summary["agree"] - len(corrected)) / decided if decided else None)
+
     report = {
         "weeks": f"{min(weeks)}-{max(weeks)}",
         "model": config.MODEL,
         "prompt_version": agent.PROMPT_VERSION,
         "confidence_threshold": config.CONFIDENCE_THRESHOLD,
-        "summary": summarize(rows),
+        "summary": summary,
+        "corrected": [dict(row, human_check=corrections[row["leg_id"]].get("reason")) for row in corrected],
         "disagreements": [row for row in rows if row["bucket"] == "disagree"],
         "abstained": [row for row in rows if row["bucket"] == "abstained"],
         "no_line": [{"leg_id": row["leg_id"], "member": row["member"], "text": row["text"]}
@@ -141,6 +163,10 @@ def print_report(report):
     print(f"    abstained (sent to review): {s['agent_abstained']}")
     if s["accuracy"] is not None:
         print(f"Accuracy when it gave a verdict: {s['accuracy']:.1%} ({s['agree']}/{s['agent_decided']})")
+    if s.get("corrected_after_agent_flag"):
+        print(f"  of which {s['corrected_after_agent_flag']} agree only because the sheet was corrected after "
+              f"the agent flagged them. Before corrections: {s['accuracy_before_corrections']:.1%} "
+              f"({s['agree_before_corrections']}/{s['agent_decided']})")
     print("\nConfusion table (rows = sheet, columns = agent):")
     print("      " + "".join(f"{column:>14}" for column in AGENT_COLUMNS))
     for sheet_result, counts in s["confusion"].items():

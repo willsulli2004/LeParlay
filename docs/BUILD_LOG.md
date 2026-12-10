@@ -329,3 +329,47 @@ shown on the dashboard under each one)
   agreement, but that is partly circular, because six of the answers were
   corrected after the agent pointed at them. The honest headline numbers are
   the "After (slip lines)" column above, measured before any correction.
+
+## 2026-12-10: Milestone 4, stats, recap, polish, scheduled Action
+
+**Built**
+- `payouts.payout(odds, stake)`: the only place payout maths lives. Six tested
+  cases including the brief's +43166 -> $4,326.60 and "no odds -> None".
+- `stats.py` -> a `stats` block inside `season.json`: sank-the-parlay counts,
+  one-leg-away rounds with what the miss cost, payout per round, money left on
+  the table, biggest near-miss, hit rate by leg type per member.
+- `recap --week N` -> `recaps/week-NN.txt` (gitignored). Sends nothing.
+- `--week last` on `grade` and `recap`: the most recent week whose ESPN games
+  are all final.
+- Dashboard: five new sections, section links at the top, provenance footer.
+- `.github/workflows/weekly-grade.yml`: optional Tuesday run of
+  `grade --week last --download`, commits the JSON, then the Pages workflow
+  redeploys. It exits quietly until three repo secrets are added.
+
+**Decisions**
+- No Chart.js. The only chart is ten bars, drawn with plain CSS widths, so the
+  page still has zero dependencies and no network calls except its own JSON.
+- The recap uses no AI. It is filled in from `season.json`, so it cannot say
+  anything the dashboard doesn't. (An LLM-written recap would read better and
+  could invent a stat; for a message going to nine friends that's a bad trade.)
+- "One leg away" needs exactly one loss AND nine wins. A half-graded week with
+  one loss so far does not count.
+- Payouts are always on the $10 stake from the brief, even though one real slip
+  was a $25 bet. The page says "on the $10 stake".
+- Leg type comes from the agent's reading of the pick when there is one, and
+  from the text parser otherwise.
+
+**Bugs**
+- "Biggest near-miss" first showed Week 13, "1 leg short". Week 13 has one loss
+  and seven ungraded legs. The first version ranked by loss count without
+  checking the round was finished. Caught by looking at the rendered page, not
+  by a test; there is a test now.
+- Re-running the backtest after `fix-results` showed 98.4%. That number is
+  inflated: six legs agree only because the sheet was corrected after the agent
+  flagged them. The report now carries both, and the dashboard headline is the
+  pre-correction 93.5% (116/124) with the six corrected legs listed separately.
+
+**Not verified**
+- The scheduled Action has not run: it needs repo secrets only Will can add.
+- The Action cannot use the local cache, so each run re-downloads Sleeper/ESPN
+  data and pays for that week's ungraded legs (about 10 model calls).

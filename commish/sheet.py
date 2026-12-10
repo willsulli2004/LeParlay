@@ -13,6 +13,7 @@ import requests
 
 from . import config, profanity
 from .leaderboard import build_leaderboard, round_status
+from .stats import build_stats
 
 # "Week 1", "Week 5 Pt2", "Week 12.2"
 ROUND_LABEL = re.compile(r"^Week\s+(\d+)(?:\s*Pt\s*(\d+)|\.(\d+))?\s*$", re.IGNORECASE)
@@ -238,6 +239,7 @@ def public_season(parsed, display_overrides, verdicts=None, overrides=None, week
             "rounds_paid": paid_rounds,
             "total_spent": paid_rounds * config.BUY_IN,
         },
+        "stats": build_stats(rounds, parsed["members"], config.BUY_IN, config.LEGS_PER_ROUND),
         "rounds": rounds,
     }
     return season, flagged

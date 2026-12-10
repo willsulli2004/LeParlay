@@ -126,6 +126,12 @@ def test_backtest_summary_counts_every_leg_once():
     assert s["confusion"]["L"]["NEEDS_REVIEW"] == 0  # the no-line leg is not in the table
 
 
+def test_week_last_is_resolved_and_numbers_pass_through(monkeypatch):
+    from commish import __main__ as cli
+    monkeypatch.setattr(cli.sources, "latest_final_week", lambda: 13)
+    assert cli.week_number("last") == 13 and cli.week_number("7") == 7
+
+
 def test_parse_weeks():
     from commish.__main__ import parse_weeks
     assert parse_weeks("1-3") == [1, 2, 3] and parse_weeks("7") == [7]

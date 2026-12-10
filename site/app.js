@@ -29,7 +29,11 @@ function renderLeaderboard(season) {
 function renderRound(round) {
   const details = document.createElement("details");
   const summary = document.createElement("summary");
-  const payer = round.paid_by ? "Paid by " + round.paid_by : "No payer yet";
+  let payer = round.paid_by ? "Paid by " + round.paid_by : "No payer yet";
+  // Sleeper's lowest scorer the week before should be the payer. Say so when they differ.
+  if (round.sleeper_lowest_scorer && round.paid_by && round.sleeper_lowest_scorer !== round.paid_by) {
+    payer += " (Sleeper low score: " + round.sleeper_lowest_scorer + ")";
+  }
   summary.append(
     el("span", "round-title", round.round_label),
     el("span", "round-meta muted", payer),
@@ -110,7 +114,101 @@ function renderHeaderAndFooter(season) {
     " missed · $" + s.total_spent + " spent";
   const updated = new Date(season.data_updated);
   document.querySelector("#updated").textContent =
-    "Sheet last updated " + updated.toLocaleDateString(undefined, { dateStyle: "medium" }) + ".";
+    "Data last updated " + updated.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) + ".";
+  document.querySelector("#stake").textContent = season.buy_in;
+}
+
+// 4326.6 -> "$4,326.60"
+function money(amount) {
+  return "$" + amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function statBox(value, label) {
+  const box = el("div", "stat");
+  box.append(el("span", "stat-value", value), el("span", "stat-label", label));
+  return box;
+}
+
+function renderSank(stats) {
+  // One bar per member, sized against the highest count.
+  const bars = document.querySelector("#sank-bars");
+  const most = Math.max(1, ...stats.sank.by_member.map((row) => row.count));
+  for (const row of stats.sank.by_member) {
+    const line = el("div", "bar-row");
+    const track = el("div", "bar-track");
+    const fill = el("div", "bar-fill");
+    fill.style.width = (row.count / most) * 100 + "%";
+    track.append(fill);
+    line.append(el("span", "bar-name", row.member), track, el("span", "bar-count", row.count));
+    bars.append(line);
+  }
+
+  const list = document.querySelector("#one-leg-away");
+  if (stats.sank.one_leg_away.length === 0) {
+    list.append(el("p", "muted", "No parlay has missed by exactly one leg yet."));
+  }
+  for (const item of stats.sank.one_leg_away) {
+    const card = el("div", "note-card");
+    card.append(el("p", "note-title", item.round_label + " · " + item.member + " · " + item.text));
+    card.append(el("p", "", item.cost === null
+      ? "The only miss. Odds not recorded, so no dollar figure."
+      : item.member + "'s leg cost us " + money(item.cost) + "."));
+    list.append(card);
+  }
+}
+
+function renderPayouts(stats) {
+  const pay = stats.payouts;
+  document.querySelector("#paid-intro").textContent =
+    "What each parlay would have returned on the $" + stats.stake + " stake, from the odds recorded in the sheet.";
+  const boxes = document.querySelector("#paid-stats");
+  boxes.append(statBox(money(pay.left_on_table),
+    "left on the table across " + pay.missed_rounds_with_odds + " missed parlays"));
+  if (pay.biggest_near_miss) {
+    const near = pay.biggest_near_miss;
+    boxes.append(statBox(money(near.payout),
+      "biggest near-miss: " + near.round_label + ", " + near.losses + (near.losses === 1 ? " leg" : " legs") + " short"));
+  }
+  boxes.append(statBox(pay.missed_rounds_without_odds, "missed parlays with odds not recorded"));
+
+  const body = document.querySelector("#payouts tbody");
+  for (const row of pay.rounds) {
+    const tr = document.createElement("tr");
+    tr.append(
+      el("td", "left", row.round_label),
+      el("td", row.status, row.status),
+      el("td", row.odds === null ? "muted" : "", row.odds === null ? "–" : (row.odds > 0 ? "+" : "") + row.odds),
+      el("td", row.payout === null ? "muted" : "", row.payout === null ? "odds not recorded" : money(row.payout))
+    );
+    body.append(tr);
+  }
+}
+
+function renderLegTypes(stats) {
+  const data = stats.leg_types;
+  // Leave out a type nobody has picked, so the table stays narrow on a phone.
+  const types = data.types.filter((type) => data.overall[type].w + data.overall[type].l > 0);
+  const table = document.querySelector("#leg-types");
+  const head = document.createElement("tr");
+  head.append(el("th", "left", "Member"));
+  for (const type of types) head.append(el("th", "", type));
+  table.append(head);
+
+  const cell = (record) => (record.w + record.l === 0 ? "–" : record.w + "-" + record.l);
+  for (const row of data.by_member) {
+    const tr = document.createElement("tr");
+    tr.append(el("td", "left", row.member));
+    for (const type of types) tr.append(el("td", "", cell(row[type])));
+    table.append(tr);
+  }
+  const total = document.createElement("tr");
+  total.className = "total-row";
+  total.append(el("td", "left", "Everyone"));
+  for (const type of types) {
+    const record = data.overall[type];
+    total.append(el("td", "", Math.round((record.w / (record.w + record.l)) * 100) + "%"));
+  }
+  table.append(total);
 }
 
 // One card per leg in the report card lists.
@@ -133,9 +231,11 @@ function renderReportCard(report) {
     " had no line written down, so it was not asked about those. A push or void counts as a win.";
 
   const stats = document.querySelector("#report-stats");
-  const accuracy = s.accuracy === null ? "–" : (s.accuracy * 100).toFixed(1) + "%";
+  // Headline = the score before any sheet result was corrected on the agent's say-so.
+  const before = s.accuracy_before_corrections;
+  const accuracy = before === null || before === undefined ? "–" : (before * 100).toFixed(1) + "%";
   for (const [value, label] of [
-    [accuracy, "agreed with us when it gave a verdict (" + s.agree + " of " + s.agent_decided + ")"],
+    [accuracy, "agreed with our sheet when it gave a verdict (" + s.agree_before_corrections + " of " + s.agent_decided + ")"],
     [s.disagree, "disagreements"],
     [s.agent_abstained, "sent to human review"],
   ]) {
@@ -156,6 +256,17 @@ function renderReportCard(report) {
     tr.append(el("td", "left", sheetResult));
     for (const column of columns) tr.append(el("td", "", s.confusion[sheetResult][column]));
     table.append(tr);
+  }
+
+  const corrected = document.querySelector("#corrected");
+  if (report.corrected.length > 0) {
+    document.querySelector("#corrected-intro").textContent =
+      "The agent disagreed with our sheet on these " + report.corrected.length +
+      " legs. We checked each against the sportsbook's own bet slip, the sheet was wrong, and it has " +
+      "been corrected. They are not counted in the score above.";
+    for (const row of report.corrected) corrected.append(noteCard(row));
+  } else {
+    document.querySelector("#corrected-block").hidden = true;
   }
 
   const disagreements = document.querySelector("#disagreements");
@@ -193,6 +304,9 @@ fetch("data/season.json")
     renderHeaderAndFooter(season);
     renderLeaderboard(season);
     renderRounds(season);
+    renderSank(season.stats);
+    renderPayouts(season.stats);
+    renderLegTypes(season.stats);
   })
   .catch((error) => {
     document.querySelector("#summary").textContent = "Could not load the data (" + error.message + ").";

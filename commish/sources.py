@@ -103,6 +103,14 @@ def scoreboard(week):
     return games
 
 
+def latest_final_week():
+    """The most recent week whose games are all finished (used by `--week last`)."""
+    for week in range(nfl_state()["week"], 0, -1):
+        if week_is_final(week):
+            return week
+    return None
+
+
 def week_is_final(week):
     games = scoreboard(week)
     return bool(games) and all(game["final"] for game in games)

@@ -1,7 +1,67 @@
 {
+  "1": {
+    "lowest_scorer": "Quilan",
+    "points": 95.22,
+    "pays_for_week": 2
+  },
+  "2": {
+    "lowest_scorer": "Aiden",
+    "points": 76.3,
+    "pays_for_week": 3
+  },
+  "3": {
+    "lowest_scorer": "Avery",
+    "points": 96.84,
+    "pays_for_week": 4
+  },
+  "4": {
+    "lowest_scorer": "Avery",
+    "points": 79.98,
+    "pays_for_week": 5
+  },
+  "5": {
+    "lowest_scorer": "Ethan",
+    "points": 84.32,
+    "pays_for_week": 6
+  },
+  "6": {
+    "lowest_scorer": "Devon",
+    "points": 76.32,
+    "pays_for_week": 7
+  },
+  "7": {
+    "lowest_scorer": "Quilan",
+    "points": 90.52,
+    "pays_for_week": 8
+  },
+  "8": {
+    "lowest_scorer": "Avery",
+    "points": 83.2,
+    "pays_for_week": 9
+  },
+  "9": {
+    "lowest_scorer": "Avery",
+    "points": 104.8,
+    "pays_for_week": 10
+  },
+  "10": {
+    "lowest_scorer": "Will",
+    "points": 99.54,
+    "pays_for_week": 11
+  },
+  "11": {
+    "lowest_scorer": "Will",
+    "points": 84.06,
+    "pays_for_week": 12
+  },
   "12": {
     "lowest_scorer": "Avery",
     "points": 87.52,
     "pays_for_week": 13
+  },
+  "13": {
+    "lowest_scorer": "Nico",
+    "points": 69.76,
+    "pays_for_week": 14
   }
 }

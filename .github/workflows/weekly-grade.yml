@@ -1,0 +1,53 @@
+# Optional: grades the latest finished week every Tuesday and republishes the site.
+# It does nothing until these repository secrets exist (Settings > Secrets and variables > Actions):
+#   ANTHROPIC_API_KEY   - the Claude API key
+#   SLEEPER_LEAGUE_ID   - the fantasy league id
+#   SHEET_ID            - the Google Sheet id (the sheet must be viewable by link)
+# Secrets are never printed, and nothing here writes to the Google Sheet.
+name: Weekly grade
+
+on:
+  schedule:
+    - cron: "0 15 * * 2"   # Tuesdays 15:00 UTC, after Monday Night Football
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit the new verdicts and site data
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SLEEPER_LEAGUE_ID: ${{ secrets.SLEEPER_LEAGUE_ID }}
+      SHEET_ID: ${{ secrets.SHEET_ID }}
+    steps:
+      - name: Stop quietly if the secrets are not set up
+        id: check
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$SLEEPER_LEAGUE_ID" ] || [ -z "$SHEET_ID" ]; then
+            echo "Secrets missing: skipping. See the comment at the top of this file."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        if: steps.check.outputs.ready == 'true'
+      - uses: actions/setup-python@v7
+        if: steps.check.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+      - name: Grade the latest finished week
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          pip install -r requirements.txt
+          python -m commish grade --week last --download
+      - name: Commit the results
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          git config user.name "LeParlay Commish"
+          git config user.email "actions@users.noreply.github.com"
+          # Only the public outputs. data/raw/ (the sheet) is gitignored and stays out.
+          git add data/verdicts.json data/week_results.json data/aliases.json site/data
+          git diff --cached --quiet || git commit -m "Weekly grade"
+          git push

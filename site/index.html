@@ -11,10 +11,18 @@
   <header>
     <h1>LeParlay</h1>
     <p id="summary" class="muted">Loading…</p>
+    <nav>
+      <a href="#leaderboard-section">Board</a>
+      <a href="#weeks-section">Weeks</a>
+      <a href="#sank-section">Sank it</a>
+      <a href="#paid-section">Payouts</a>
+      <a href="#types-section">Leg types</a>
+      <a href="#report-card">Agent</a>
+    </nav>
   </header>
 
   <main>
-    <section>
+    <section id="leaderboard-section">
       <h2>Leaderboard</h2>
       <div class="table-scroll">
         <table id="leaderboard">
@@ -29,9 +37,36 @@
       </div>
     </section>
 
-    <section>
+    <section id="weeks-section">
       <h2>Weeks</h2>
+      <p class="muted">Tap a week to open it. Tap a leg marked ▾ to see how the agent graded it.</p>
       <div id="rounds"></div>
+    </section>
+
+    <section id="sank-section">
+      <h2>Sank the parlay</h2>
+      <p class="muted">Times a member's leg was the only miss in a parlay.</p>
+      <div id="sank-bars"></div>
+      <h3>One leg away</h3>
+      <div id="one-leg-away"></div>
+    </section>
+
+    <section id="paid-section">
+      <h2>What it would have paid</h2>
+      <p class="muted" id="paid-intro"></p>
+      <div class="stat-row" id="paid-stats"></div>
+      <div class="table-scroll">
+        <table id="payouts">
+          <thead><tr><th class="left">Parlay</th><th>Result</th><th>Odds</th><th>Would pay</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="types-section">
+      <h2>Hit rate by leg type</h2>
+      <p class="muted">Wins-losses for each kind of pick. A push or void counts as a win.</p>
+      <div class="table-scroll"><table id="leg-types"></table></div>
     </section>
 
     <section id="report-card" hidden>
@@ -40,7 +75,12 @@
       <div class="stat-row" id="report-stats"></div>
       <h3>Sheet vs agent</h3>
       <div class="table-scroll"><table id="confusion"></table></div>
-      <h3>Where the agent and the sheet disagree</h3>
+      <div id="corrected-block">
+        <h3>Sheet mistakes the agent caught</h3>
+        <p class="muted" id="corrected-intro"></p>
+        <div id="corrected"></div>
+      </div>
+      <h3>Where the agent and the sheet still disagree</h3>
       <div id="disagreements"></div>
       <h3>Legs the agent would not call</h3>
       <div id="abstained"></div>
@@ -51,7 +91,12 @@
   </main>
 
   <footer class="muted">
-    <p>Real results from our league's parlay sheet. <span id="updated"></span></p>
+    <p><strong>Where this comes from.</strong> These are real results from our league, not sample data.
+      Picks, results, payers and parlay odds come from our league's Google Sheet. Fantasy scores come
+      from Sleeper. The agent grades legs using Sleeper's weekly player stats and ESPN's final scores.
+      Payouts are worked out on a $<span id="stake"></span> stake from the recorded odds; nothing here
+      is an estimate, and no money moves through this site.</p>
+    <p id="updated"></p>
   </footer>
 
   <script src="app.js"></script>

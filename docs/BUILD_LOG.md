@@ -373,3 +373,32 @@ shown on the dashboard under each one)
 - The scheduled Action has not run: it needs repo secrets only Will can add.
 - The Action cannot use the local cache, so each run re-downloads Sleeper/ESPN
   data and pays for that week's ungraded legs (about 10 model calls).
+
+## 2026-12-10: Milestone 5, docs and safety pass
+
+- Wrote `README.md`, `ARCHITECTURE.md`, `LIMITS.md`, `SAFETY_CHECKLIST.md`.
+- Secret scan over the working tree and all of git history: by pattern, and by
+  the real values from `.env` and the service-account key (compared in memory,
+  never printed). Zero hits. Column D comments: zero hits anywhere.
+- Measured cost instead of estimating it: four real legs, 3 model calls each,
+  about $0.024 a leg. (My guess before measuring was $0.04.)
+- Test fixtures used the league's actual joke pick text. Swapped for made-up
+  names; the crude words stay in the filter's tests because that is what they test.
+- `DATA_SOURCES.md` still said the small stats endpoint was in use and that the
+  league endpoints were unconfirmed. Both were out of date; fixed.
+
+**What the AI got wrong across the whole build (for the demo)**
+1. Diagnosed a GitHub Pages outage as stale action versions. A re-run fixed it.
+2. Wrote a test helper that silently dropped the bad input the test was about.
+3. First player resolver missed Justin Jefferson for "JJ", the brief's own example.
+4. Trusted a file extension for image type; real phone screenshots broke it.
+5. Parsed "90.5+" as "90 or more".
+6. Let one failed slip throw away eleven paid-for readings (no caching).
+7. Left a stale display override that fed the agent an old pick after the sheet
+   was corrected.
+8. Ranked "biggest near-miss" without checking the week was fully graded.
+9. Reported a 98.4% backtest score that was inflated by corrections the agent
+   itself had prompted. Now the pre-correction 93.5% is the headline.
+10. The agent itself: graded a leg MISS that the sportsbook had voided.
+Most were caught by running against real data or looking at the real page, not
+by the tests written alongside the code.

@@ -45,7 +45,8 @@ identical line in ESPN's box score.
 
 A richer variant, `GET https://api.sleeper.com/stats/nfl/{season}/{week}?season_type=regular`
 (2.1 MB), returns a list with the same stats plus `team`, `opponent`, `date` and
-`game_id` per row. We use the smaller one unless we need the opponent.
+`game_id` per row. **This is the one the code uses** (changed in Milestone 2),
+because it records which team a player was on that week.
 
 ### 4. ESPN: scoreboard (final scores)
 `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}` (~140 KB)
@@ -68,7 +69,9 @@ Used only as a cross-check or fallback, because it costs one request per game.
 
 ## Gaps and gotchas
 
-1. **League endpoints not confirmed yet.** `GET /v1/league/{league_id}/matchups/{week}`,
+1. **League endpoints: confirmed in Milestone 1** with the real league id
+   (matchups return `roster_id` and `points`; rosters and users as expected).
+   Original note: league endpoints not confirmed yet. `GET /v1/league/{league_id}/matchups/{week}`,
    `/users` and `/rosters` need the real league id. A fake id returns 404, so the
    route exists, but the response shape for *our* league is unverified until
    `SLEEPER_LEAGUE_ID` is set. Nothing gets built on it before that.

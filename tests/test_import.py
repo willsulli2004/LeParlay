@@ -108,9 +108,9 @@ def test_leaderboard_ties_share_a_rank():
 
 def test_profanity_filter():
     assert profanity.find_crude("Baker over pass yards") == []  # "ass" inside "pass" is fine
-    assert profanity.mask("Wilson(fuck you)TD") == "Wilson(f*** you)TD"
-    text, words = profanity.clean_for_display("x", "Michael Penis TD", {"x": "Michael Penix TD"})
-    assert text == "Michael Penix TD" and words == ["penis"]
+    assert profanity.mask("Smith(fuck you)TD") == "Smith(f*** you)TD"
+    text, words = profanity.clean_for_display("x", "Some Penis TD", {"x": "Some Player TD"})
+    assert text == "Some Player TD" and words == ["penis"]
 
 
 def test_public_season_has_no_raw_or_crude_text(tmp_path):
